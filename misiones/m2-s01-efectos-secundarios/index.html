@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Efectos secundarios · Simulador</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%2361dafb' stroke-width='16' stroke-dasharray='18 8'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%2361dafb'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="../../assets/css/fuentes.css">
+    <link rel="stylesheet" href="../../assets/css/base.css">
+    <link rel="stylesheet" href="../../assets/css/mision.css">
+    <link rel="stylesheet" href="../../assets/css/guia.css">
+    <link rel="stylesheet" href="mision.css">
+</head>
+<body class="mision" data-raiz="../../">
+<div id="fondo-espacio"></div>
+<a class="saltar" href="#escenario">Saltar al contenido</a>
+<div class="aviso-pantalla">La ventana es muy angosta. Agrándala o ponla en pantalla completa para jugar la misión.</div>
+
+<div class="capa app">
+    <header class="hud">
+        <a class="hud-volver" href="../../index.html">← Hangar</a>
+        <div class="hud-titulo">Efectos secundarios <small>Módulo 2 · Semana 1</small></div>
+        <div class="hud-progreso"><div class="hud-barra"><span></span></div><span class="hud-paso">1 / 11</span></div>
+        <div class="hud-xp"><b>0</b> XP</div>
+        <button class="hud-sonido" title="Sonido (efectos y música)" aria-label="Silenciar todo el sonido"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button class="hud-musica" title="Música de fondo" aria-label="Encender la música"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 17V5l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.7" fill="currentColor"/><circle cx="17.5" cy="15.5" r="2.7" fill="currentColor"/></svg></button>
+        <input class="hud-vol" type="range" min="0" max="50" value="14" title="Volumen de la música" aria-label="Volumen de la música">
+    </header>
+
+    <main class="escenario" id="escenario" tabindex="-1">
+
+        <!-- ===================== PORTADA ===================== -->
+        <section class="slide" id="s-portada" data-emote="hola"
+            data-nova="Cadete, la tienda ya muestra productos y carrito, pero todo lo que pasa fuera de la pantalla le falta: la pestaña, el aviso que se borra solo, la tecla Escape. Hoy lo resolvemos con useEffect. Avanza con el botón o con la flecha →.">
+            <div class="portada">
+                <div class="mision-num">MÓDULO 2 · SEMANA 1</div>
+                <h1>Efectos secundarios</h1>
+                <p class="lead">El Mercado Orbital de Nova necesita cambiar el título de la pestaña, borrar un aviso a los 2,5 segundos y cerrar el carrito con una tecla. Todo eso va en <code class="inline">useEffect</code>.</p>
+                <ol class="ruta" aria-label="Pasos de la misión">
+                    <li>Render y efecto</li><li>useEffect</li><li>Dependencias</li><li>Limpieza</li><li>Teclado</li><li>StrictMode</li><li>Errores típicos</li>
+                </ol>
+                <div class="portada-datos">
+                    <div class="dato"><b>20–25 min</b><span>tiempo sugerido (el reloj de arriba cuenta)</span></div>
+                    <div class="dato"><b><span data-total-retos>0</span> retos</b><span>para ganar XP</span></div>
+                    <div class="dato"><b>3 ★</b><span>al final según tu XP</span></div>
+                </div>
+                <p class="prereq"><b>Antes de empezar:</b> basta con el Módulo 1 (componentes, props, useState, listas y estado compartido). <code class="inline">useEffect</code> se explica desde cero.</p>
+                <div class="portada-botones">
+                    <button class="btn" data-siguiente>Empezar →</button>
+                    <button class="btn btn-sec" data-musica-toggle data-texto-off="Encender música (mejor con audífonos)" data-texto-on="Música encendida · apagar" aria-pressed="false">Encender música (mejor con audífonos)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== TUTORIAL ===================== -->
+        <section class="slide" id="s-tutorial" data-reto data-emote="tip"
+            data-ayuda="Pulsa el botón que brilla. Después haz clic en la ficha carrito, luego en el hueco, y pulsa Comprobar."
+            data-nova="Antes de empezar, un minuto de práctica. Lo que brilla en amarillo es lo siguiente que debes tocar, y el globito amarillo te dice qué hacer. Haz los dos retos de la derecha."
+            data-nova-fin="Eso es todo. En cada reto, sigue el brillo amarillo y los pasos numerados. Si fallas dos veces aparece «Ver solución»; el botón Pista de abajo te repite qué hacer.">
+            <div class="marco">
+                <span class="etiqueta">ANTES DE EMPEZAR · CÓMO SE JUEGA</span>
+                <h2>Calentamiento de un minuto</h2>
+                <div class="dos-col">
+                    <ul class="leyenda">
+                        <li><b class="etq brillo">Brillo amarillo</b><span>Es lo siguiente que debes tocar. El globito te dice qué hacer.</span></li>
+                        <li><b class="etq">RETO 1 DE 2</b><span>Los retos se hacen en orden. El que todavía no toca se ve apagado.</span></li>
+                        <li><b class="etq">Pista</b><span>Botón de abajo a la derecha. Te repite qué hacer en la slide.</span></li>
+                        <li><b class="etq">Ver solución</b><span>Aparece después de dos errores en un reto. Da menos XP.</span></li>
+                        <li><b class="etq">← →</b><span>Las flechas del teclado cambian de slide. «Siguiente» se activa al terminar los retos.</span></li>
+                    </ul>
+                    <div>
+                        <div class="reto-caja reto-texto tarea reto-fila" id="reto-tut-1" data-xp="5" style="margin:0 0 14px">
+                            <ol class="pasos"><li>Pulsa el botón que brilla.</li></ol>
+                            <button class="btn" id="tut-btn" data-guia="clic aquí">Probar el botón</button>
+                        </div>
+                        <div class="w-huecos reto-caja" data-xp="5" data-pista="La ficha correcta es `carrito`: es la lista de productos que el panel necesita.">
+                            <ol class="pasos">
+                                <li>Haz clic en la ficha <b>carrito</b> y luego en el hueco. También puedes arrastrarla.</li>
+                                <li>Pulsa <b>Comprobar</b>.</li>
+                            </ol>
+                            <script type="text/x-jsx">
+                                <PanelCarrito items={[[carrito]]} />
+                            </script>
+                            <div class="fichas">
+                                <span class="ficha">aviso</span>
+                                <span class="ficha">carrito</span>
+                            </div>
+                            <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 1. RENDER Y EFECTO ===================== -->
+        <section class="slide" id="s-efecto" data-reto data-emote="idea"
+            data-ayuda="Arrastra cada ficha a su caja, o haz clic en la ficha y luego en la caja. Después pulsa Comprobar y responde la pregunta."
+            data-nova="Paso 1: el cuerpo de un componente solo calcula qué se ve. Lo que toca algo afuera de React (la pestaña, un timer, una tecla) se llama efecto secundario. Clasifica."
+            data-nova-fin="El render calcula y devuelve JSX. Todo lo que cambia algo fuera del componente va en un efecto, que React ejecuta después de pintar.">
+            <div class="marco">
+                <span class="etiqueta">PASO 1 · RENDER Y EFECTO</span>
+                <h2>Calcular es una cosa; tocar el mundo de afuera es otra</h2>
+                <div class="dos-col">
+                    <div class="w-clasificar reto-caja" data-xp="15"
+                        data-pista="Pregúntate si la línea solo calcula o devuelve algo de la pantalla (render), o si cambia algo que está fuera del componente: la pestaña, un timer, la ventana (efecto).">
+                        <p class="w-ayuda">Arrastra cada ficha a su caja, o haz clic en la ficha y luego en la caja.</p>
+                        <div class="clasif-pool">
+                            <span class="item" data-cat="render">Sumar con reduce</span>
+                            <span class="item" data-cat="efecto">Cambiar document.title</span>
+                            <span class="item" data-cat="render">Armar el JSX</span>
+                            <span class="item" data-cat="efecto">Escuchar una tecla</span>
+                            <span class="item" data-cat="render">Filtrar con filter</span>
+                            <span class="item" data-cat="efecto">Arrancar un setTimeout</span>
+                        </div>
+                        <div class="cubos">
+                            <div class="cubo" data-cat="render"><h4>Render (calcula)</h4><div class="cubo-zona"></div></div>
+                            <div class="cubo" data-cat="efecto"><h4>Efecto (toca afuera)</h4><div class="cubo-zona"></div></div>
+                        </div>
+                        <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                    </div>
+                    <div>
+                        <div class="nota" id="ef-nota">
+                            <h3>Dos zonas en un componente</h3>
+                            <p>El <b>cuerpo</b> corre en cada render, y puede correr muchas veces. Ahí solo se calcula.</p>
+                            <p>El <b>efecto</b> corre después de que React pintó la pantalla. Ahí va lo que toca algo de afuera.</p>
+                        </div>
+                        <div class="w-quiz reto-caja oculto" id="quiz-ef" data-xp="10" style="margin-top:12px">
+                            <p class="w-pregunta">Un compañero escribe <code class="inline">document.title = "Mercado"</code> suelto en el cuerpo de <code class="inline">App</code>. ¿Qué problema tiene?</p>
+                            <div class="w-opciones tres">
+                                <button class="w-opcion" data-ok>El cuerpo corre en cada render y debe limitarse a calcular; lo que toca afuera va en un efecto</button>
+                                <button class="w-opcion" data-pista="document.title existe y se puede asignar. No hay error: el problema es dónde está escrita la línea.">document.title no existe dentro de React</button>
+                                <button class="w-opcion" data-pista="React no frena esa línea ni muestra error. Sigue el orden de la nota de la izquierda: el cuerpo calcula.">React lanza un error y la app se cae</button>
+                            </div>
+                            <p class="w-explica">React puede ejecutar el cuerpo varias veces. Por eso lo que toca afuera se mueve a <code class="inline">useEffect</code>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 2. USEEFFECT ===================== -->
+        <section class="slide" id="s-titulo" data-reto data-emote="tip"
+            data-ayuda="Completa los dos huecos con las fichas y pulsa Comprobar. Después pulsa «Agregar al carrito» tres veces y mira la pestaña."
+            data-nova="Paso 2: `useEffect` recibe una función y un arreglo. La función es el efecto: aquí cambia el título de la pestaña. El arreglo dice cuándo volver a correrlo. Completa los huecos."
+            data-nova-fin="`useEffect(función, [totalUnidades])`: React pinta la pantalla, luego corre la función, y la repite solo cuando `totalUnidades` cambia. Esto es el Ticket 1 del ejercicio.">
+            <div class="marco">
+                <span class="etiqueta">PASO 2 · USEEFFECT</span>
+                <h2>La pestaña muestra cuántas unidades hay</h2>
+                <div class="dos-col">
+                    <div>
+                        <div class="w-huecos reto-caja" data-xp="15"
+                            data-pista="El hook se llama `useEffect`. El título usa `totalUnidades`, así que ese valor va en el arreglo del final.">
+                            <ol class="pasos"><li>Pon una ficha en cada hueco y pulsa <b>Comprobar</b>.</li></ol>
+                            <script type="text/x-jsx">
+                                [[useEffect]](() => {
+                                    document.title = `(${totalUnidades}) Mercado Orbital`;
+                                }, [ [[totalUnidades]] ]);
+                            </script>
+                            <div class="fichas">
+                                <span class="ficha">useState</span>
+                                <span class="ficha">aviso</span>
+                                <span class="ficha">useEffect</span>
+                                <span class="ficha">totalUnidades</span>
+                            </div>
+                            <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                        </div>
+                        <div class="nota" id="ti-nota" style="margin-top:12px">
+                            <h3>Cómo se lee</h3>
+                            <p>Primera parte: la función con el efecto. Segunda parte: el arreglo de dependencias, con los valores que el efecto usa.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="reto-caja reto-texto tarea oculto" id="reto-ti" data-xp="5" style="margin:0">
+                            <ol class="pasos"><li>Pulsa <b>Agregar al carrito</b> tres veces y mira el título de la pestaña.</li></ol>
+                            <div class="pantalla">
+                                <div class="pantalla-barra"><i></i><i></i><i></i> localhost:5173</div>
+                                <div class="pantalla-cuerpo columna">
+                                    <div class="pestana"><span class="pestana-ico"></span><span id="ti-titulo">Mercado Orbital</span></div>
+                                    <button class="boton-tarjeta suelto" id="ti-btn" data-guia="pulsa Agregar al carrito">Agregar al carrito</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 3. DEPENDENCIAS ===================== -->
+        <section class="slide" id="s-deps" data-reto data-emote="advertencia"
+            data-ayuda="Pulsa «[totalUnidades]» para elegir esa opción. Después pulsa «Abrir carrito» tres veces y mira la consola. Al final responde la pregunta."
+            data-nova="Paso 3: el arreglo manda. Sin arreglo, el efecto corre tras cada render. Con `[]`, solo al montar. Con `[totalUnidades]`, cuando ese valor cambia. Prueba las tres y mira la consola."
+            data-nova-fin="Abrir el carrito repinta el componente, pero `totalUnidades` no cambió: el efecto no corre. Con `[]` el título se queda en el valor del primer render; con el arreglo correcto, se actualiza solo cuando toca.">
+            <div class="marco">
+                <span class="etiqueta">PASO 3 · DEPENDENCIAS</span>
+                <h2>El arreglo decide cuándo corre el efecto</h2>
+                <div class="dos-col">
+                    <div>
+                        <div class="reto-caja reto-texto tarea" id="reto-de" data-xp="15" style="margin:0">
+                            <ol class="pasos">
+                                <li>Elige <b>[totalUnidades]</b>.</li>
+                                <li>Pulsa <b>Abrir carrito</b> tres veces y compara con la consola.</li>
+                            </ol>
+                            <div class="ch-botones" id="de-modos">
+                                <button class="btn btn-sec" data-modo="ninguno">Sin arreglo</button>
+                                <button class="btn btn-sec" data-modo="vacio">[ ]</button>
+                                <button class="btn btn-sec" data-modo="total" data-guia="elige esta opción">[totalUnidades]</button>
+                            </div>
+                            <div class="pantalla">
+                                <div class="pantalla-barra"><i></i><i></i><i></i> localhost:5173</div>
+                                <div class="pantalla-cuerpo columna">
+                                    <div class="pestana"><span class="pestana-ico"></span><span id="de-titulo">Mercado Orbital</span></div>
+                                    <div class="ch-botones">
+                                        <button class="boton-tarjeta suelto" id="de-agregar">Agregar al carrito</button>
+                                        <button class="boton-tarjeta suelto sec" id="de-abrir" data-guia="pulsa Abrir carrito">Abrir carrito</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="consola-log" id="de-consola"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <pre class="codigo codigo-chico" id="de-codigo" data-listo="1"></pre>
+                        <div class="w-quiz reto-caja oculto" id="quiz-de" data-xp="10" style="margin-top:12px">
+                            <p class="w-pregunta">Con <code class="inline">[ ]</code> agregas tres productos. ¿Qué dice la pestaña?</p>
+                            <div class="w-opciones tres">
+                                <button class="w-opcion" data-ok>(0) Mercado Orbital: el efecto solo corrió al montar</button>
+                                <button class="w-opcion" data-pista="Para que subiera a (3), el efecto tendría que volver a correr, y con [ ] no lo hace.">(3) Mercado Orbital</button>
+                                <button class="w-opcion" data-pista="El efecto sí corrió una vez, al montar, y dejó el título en (0).">Se queda en Mercado Orbital, sin número</button>
+                            </div>
+                            <p class="w-explica">El arreglo vacío corre el efecto una sola vez, con los valores del primer render. Por eso <code class="inline">totalUnidades</code> debe ir en el arreglo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 4. LIMPIEZA ===================== -->
+        <section class="slide" id="s-aviso" data-reto data-emote="recuerda"
+            data-ayuda="Completa los dos huecos y pulsa Comprobar. Después pulsa «Agregar Motor de iones» dos veces seguidas y espera a que el aviso desaparezca."
+            data-nova="Paso 4: un efecto puede devolver una función de limpieza. React la corre antes de repetir el efecto y al desmontar. Aquí cancela el timer anterior. Completa los huecos."
+            data-nova-fin="Cada `setTimeout` guarda su `id`. La limpieza lo cancela con `clearTimeout(id)`, así que el timer viejo no borra un aviso nuevo. Es el Ticket 2 del ejercicio.">
+            <div class="marco">
+                <span class="etiqueta">PASO 4 · LIMPIEZA</span>
+                <h2>El aviso se borra solo, sin timers sueltos</h2>
+                <div class="dos-col">
+                    <div>
+                        <div class="w-huecos reto-caja" data-xp="15"
+                            data-pista="Para cancelar un setTimeout se usa `clearTimeout`. El efecto depende de `aviso`: cada aviso nuevo reinicia el timer.">
+                            <ol class="pasos"><li>Pon una ficha en cada hueco y pulsa <b>Comprobar</b>.</li></ol>
+                            <script type="text/x-jsx">
+                                useEffect(() => {
+                                    if (aviso === "") return;
+                                    const id = setTimeout(() => setAviso(""), 2500);
+                                    return () => [[clearTimeout]](id);
+                                }, [ [[aviso]] ]);
+                            </script>
+                            <div class="fichas">
+                                <span class="ficha">clearInterval</span>
+                                <span class="ficha">aviso</span>
+                                <span class="ficha">clearTimeout</span>
+                                <span class="ficha">carrito</span>
+                            </div>
+                            <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                        </div>
+                        <div class="nota" id="av-nota" style="margin-top:12px">
+                            <h3>Qué devuelve el efecto</h3>
+                            <p>El <code class="inline">return</code> del efecto es una función. React la ejecuta antes de volver a correr el efecto y cuando el componente desaparece.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="reto-caja reto-texto tarea oculto" id="reto-av" data-xp="10" style="margin:0">
+                            <ol class="pasos"><li>Pulsa <b>Agregar Motor de iones</b> dos veces seguidas.</li><li>Espera a que el aviso desaparezca.</li></ol>
+                            <div class="pantalla">
+                                <div class="pantalla-barra"><i></i><i></i><i></i> localhost:5173</div>
+                                <div class="pantalla-cuerpo columna">
+                                    <button class="boton-tarjeta suelto" id="av-btn" data-guia="pulsa Agregar">Agregar Motor de iones</button>
+                                    <div class="aviso-mini" id="av-aviso"></div>
+                                </div>
+                            </div>
+                            <div class="consola-log" id="av-consola"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 5. TECLADO ===================== -->
+        <section class="slide" id="s-teclado" data-reto data-emote="idea"
+            data-ayuda="Completa los dos huecos y pulsa Comprobar. Después pulsa «Abrir carrito» y cierra el panel con la tecla Escape. Al final responde la pregunta."
+            data-nova="Paso 5: escuchar una tecla de la ventana es un efecto. Se suscribe al montar con `addEventListener` y la limpieza la quita con `removeEventListener`. Completa los huecos."
+            data-nova-fin="Sin la limpieza, cada vez que el componente se monta queda un oyente más en `window`. La limpieza lo quita. Es el Ticket 3 del ejercicio, y el extra de la tecla C usa la misma forma.">
+            <div class="marco">
+                <span class="etiqueta">PASO 5 · TECLADO</span>
+                <h2>Escape cierra el carrito</h2>
+                <div class="dos-col">
+                    <div>
+                        <div class="w-huecos reto-caja" data-xp="15"
+                            data-pista="Se suscribe con `addEventListener` y se desuscribe con `removeEventListener`. Los dos reciben el mismo evento y la misma función.">
+                            <ol class="pasos"><li>Pon una ficha en cada hueco y pulsa <b>Comprobar</b>.</li></ol>
+                            <script type="text/x-jsx">
+                                useEffect(() => {
+                                    function manejarTecla(e) {
+                                        if (e.key === "Escape") setCarritoAbierto(false);
+                                    }
+                                    window.[[addEventListener]]("keydown", manejarTecla);
+                                    return () => window.[[removeEventListener]]("keydown", manejarTecla);
+                                }, []);
+                            </script>
+                            <div class="fichas">
+                                <span class="ficha">removeEventListener</span>
+                                <span class="ficha">setTimeout</span>
+                                <span class="ficha">addEventListener</span>
+                                <span class="ficha">clearTimeout</span>
+                            </div>
+                            <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="reto-caja reto-texto tarea oculto" id="reto-te" data-xp="5" style="margin:0">
+                            <ol class="pasos"><li>Pulsa <b>Abrir carrito</b>.</li><li>Pulsa la tecla <b>Escape</b> de tu teclado.</li></ol>
+                            <div class="pantalla">
+                                <div class="pantalla-barra"><i></i><i></i><i></i> localhost:5173</div>
+                                <div class="pantalla-cuerpo columna">
+                                    <button class="boton-tarjeta suelto" id="te-abrir" data-guia="pulsa Abrir carrito">Abrir carrito</button>
+                                    <div class="panel-mini oculto" id="te-panel">
+                                        <b>Carrito</b>
+                                        <span>1 x Motor de iones</span>
+                                        <span class="mini-ayuda">Pulsa Escape para cerrar</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-quiz reto-caja oculto" id="quiz-te" data-xp="10" style="margin-top:12px">
+                            <p class="w-pregunta">¿Por qué este efecto lleva <code class="inline">[ ]</code> y no <code class="inline">[carritoAbierto]</code>?</p>
+                            <div class="w-opciones tres">
+                                <button class="w-opcion" data-ok>Solo llama a setCarritoAbierto; no lee el valor de carritoAbierto</button>
+                                <button class="w-opcion" data-pista="Un arreglo vacío es válido. Lo que importa es qué valores lee la función del efecto.">Porque un efecto de teclado siempre va con arreglo vacío</button>
+                                <button class="w-opcion" data-pista="Con [carritoAbierto] funcionaría, pero quitaría y pondría el oyente en cada cambio sin necesidad.">Porque [carritoAbierto] da error</button>
+                            </div>
+                            <p class="w-explica">Si el manejador leyera <code class="inline">carritoAbierto</code> (como el extra de la tecla C), ese valor tendría que ir en el arreglo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 6. STRICTMODE ===================== -->
+        <section class="slide" id="s-strict" data-reto data-emote="advertencia"
+            data-ayuda="Pulsa «Montar en desarrollo» y después «Montar en producción». Compara las dos consolas y responde la pregunta."
+            data-nova="Paso 6: en desarrollo, `StrictMode` monta el componente, lo desmonta y lo monta otra vez para comprobar que tu limpieza funciona. En producción no pasa. Compara las dos consolas."
+            data-nova-fin="Ver «encendido, apagado, encendido» en desarrollo es normal: StrictMode prueba la limpieza. Si el efecto no tuviera limpieza, ahí aparecería el timer o el oyente duplicado.">
+            <div class="marco">
+                <span class="etiqueta">PASO 6 · STRICTMODE</span>
+                <h2>En desarrollo el efecto corre dos veces al montar</h2>
+                <div class="dos-col">
+                    <div>
+                        <div class="reto-caja reto-texto tarea" id="reto-st" data-xp="10" style="margin:0">
+                            <ol class="pasos"><li>Pulsa <b>Montar en desarrollo</b>.</li><li>Pulsa <b>Montar en producción</b> y compara las consolas.</li></ol>
+                            <div class="ch-botones">
+                                <button class="btn" id="st-dev" data-guia="pulsa Montar en desarrollo">Montar en desarrollo</button>
+                                <button class="btn btn-sec" id="st-prod">Montar en producción</button>
+                            </div>
+                            <div class="consola-log" id="st-dev-consola"></div>
+                            <div class="consola-log" id="st-prod-consola"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <pre class="codigo codigo-chico" id="st-codigo" data-listo="1"></pre>
+                        <div class="w-quiz reto-caja oculto" id="quiz-st" data-xp="10" style="margin-top:12px">
+                            <p class="w-pregunta">En desarrollo ves «encendido, apagado, encendido». ¿Qué significa?</p>
+                            <div class="w-opciones tres">
+                                <button class="w-opcion" data-ok>StrictMode monta, desmonta y vuelve a montar para probar la limpieza</button>
+                                <button class="w-opcion" data-pista="Tiene arreglo de dependencias. Y en producción la consola mostró una sola vez «encendido».">Al efecto le falta el arreglo de dependencias</button>
+                                <button class="w-opcion" data-pista="Mira la consola de producción: ahí solo corre una vez. El doble montaje es solo en desarrollo.">Es un bug que también ocurre en producción</button>
+                            </div>
+                            <p class="w-explica">El doble montaje es solo de desarrollo y sirve para detectar limpiezas que faltan. En producción el efecto corre una vez.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 7. ERRORES TÍPICOS ===================== -->
+        <section class="slide" id="s-bugs" data-reto data-emote="oops"
+            data-ayuda="En cada fragmento hay una línea con el error. Haz clic en ella (con teclado: Tab y Enter)."
+            data-nova="Paso 7: tres efectos que fallan por una línea. Un timer que se apaga al instante, un oyente que nunca se quita y un título que no cambia. Marca la línea del error en cada uno."
+            data-nova-fin="Revisa siempre tres cosas: que la limpieza sea una función, que quite lo mismo que puso y que el arreglo incluya lo que el efecto usa.">
+            <div class="marco">
+                <span class="etiqueta">PASO 7 · ERRORES TÍPICOS</span>
+                <h2>Encuentra la línea con el error</h2>
+                <ol class="pasos" style="margin:0 0 8px"><li>Haz clic en la línea con el error de cada fragmento (con teclado: Tab y Enter).</li></ol>
+                <div class="bug-grid tres-bugs">
+                    <div class="w-bug reto-caja" data-xp="10" data-pista="Una de las líneas ejecuta clearInterval en el momento, en vez de guardarlo para después. Mira qué sigue a return.">
+                        <p class="w-pregunta">1 · El cronómetro se apaga al instante</p>
+                        <div class="codigo bug-codigo">
+                            <div class="bug-linea">useEffect(() =&gt; {</div>
+                            <div class="bug-linea">    const id = setInterval(tic, 1000);</div>
+                            <div class="bug-linea" data-bug>    return clearInterval(id);</div>
+                            <div class="bug-linea">}, []);</div>
+                        </div>
+                        <p class="w-explica"><code class="inline">return clearInterval(id)</code> ejecuta la cancelación de una vez y devuelve <code class="inline">undefined</code>. La limpieza es una función: <code class="inline">return () =&gt; clearInterval(id)</code>.</p>
+                    </div>
+                    <div class="w-bug reto-caja" data-xp="10" data-pista="Esa línea está bien. Revisa qué evento quita la limpieza y cuál puso el efecto.">
+                        <p class="w-pregunta">2 · La tecla sigue activa tras cerrar el panel</p>
+                        <div class="codigo bug-codigo">
+                            <div class="bug-linea">useEffect(() =&gt; {</div>
+                            <div class="bug-linea">    window.addEventListener("keydown", cerrar);</div>
+                            <div class="bug-linea" data-bug>    return () =&gt; window.removeEventListener("keyup", cerrar);</div>
+                            <div class="bug-linea">}, []);</div>
+                        </div>
+                        <p class="w-explica">El efecto agrega <code class="inline">keydown</code> y la limpieza quita <code class="inline">keyup</code>: no son el mismo oyente, así que el de <code class="inline">keydown</code> queda activo.</p>
+                    </div>
+                    <div class="w-bug reto-caja" data-xp="10" data-pista="Esa línea está bien. El título usa totalUnidades: mira qué trae el arreglo.">
+                        <p class="w-pregunta">3 · El título se queda en (0)</p>
+                        <div class="codigo bug-codigo">
+                            <div class="bug-linea">useEffect(() =&gt; {</div>
+                            <div class="bug-linea">    document.title = `(${totalUnidades}) Mercado Orbital`;</div>
+                            <div class="bug-linea" data-bug>}, []);</div>
+                        </div>
+                        <p class="w-explica">Con <code class="inline">[ ]</code> el efecto corre solo al montar, con <code class="inline">totalUnidades</code> en 0. Falta <code class="inline">[totalUnidades]</code>.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== COMPLETO ===================== -->
+        <section class="slide" id="s-completo" data-emote="celebra"
+            data-nova="Este es el Mercado Orbital con sus tres efectos. Agrega productos y mira la pestaña, deja que el aviso se borre solo, abre el carrito y ciérralo con Escape.">
+            <div class="marco">
+                <span class="etiqueta">TU COMPONENTE</span>
+                <h2>El Mercado Orbital de Nova, con sus efectos</h2>
+                <div class="col-ancha">
+                    <pre class="codigo codigo-chico" id="completo-codigo" data-listo="1"></pre>
+                    <div class="pantalla">
+                        <div class="pantalla-barra"><i></i><i></i><i></i> localhost:5173</div>
+                        <div class="pantalla-cuerpo columna">
+                            <div class="pestana"><span class="pestana-ico"></span><span id="co-titulo">Mercado Orbital</span></div>
+                            <div class="ch-botones">
+                                <button class="boton-tarjeta suelto" id="co-a1">Motor de iones</button>
+                                <button class="boton-tarjeta suelto" id="co-a2">Escudo deflector</button>
+                                <button class="boton-tarjeta suelto sec" id="co-abrir">Abrir carrito</button>
+                            </div>
+                            <div class="aviso-mini" id="co-aviso"></div>
+                            <div class="panel-mini oculto" id="co-panel">
+                                <b>Carrito</b>
+                                <span id="co-lista"></span>
+                                <span class="mini-ayuda">Pulsa Escape para cerrar</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== FINAL ===================== -->
+        <section class="slide" id="s-final" data-final data-emote="celebra"
+            data-nova="¡Misión completa! En el ejercicio MO-101 aplicas esto al Mercado Orbital: la pestaña con las unidades del carrito, el aviso que se borra a los 2,5 segundos y la tecla Escape para cerrar el panel.">
+            <div class="marco final">
+                <span class="etiqueta">MISIÓN COMPLETA</span>
+                <h2>Efectos secundarios</h2>
+                <div class="final-estrellas"></div>
+                <div class="final-xp"></div>
+                <p class="mini-ayuda" style="margin:2px 0 0">Tiempo: <b data-tiempo-final>0:00</b></p>
+                <a class="btn" href="../../index.html" style="text-decoration:none;display:inline-block;margin-top:10px">← Volver al hangar</a>
+                <p class="receta-titulo">Tu lista de repaso para el ejercicio de la semana</p>
+                <div class="checklist">
+                    <div title="Volver a este paso" data-ir="s-efecto">1 · El render calcula; lo que toca afuera va en un efecto.</div>
+                    <div title="Volver a este paso" data-ir="s-titulo">2 · <code class="inline">useEffect(función, [dependencias])</code> corre después de pintar.</div>
+                    <div title="Volver a este paso" data-ir="s-deps">3 · Sin arreglo, cada render. <code class="inline">[ ]</code>, al montar. <code class="inline">[x]</code>, cuando x cambia.</div>
+                    <div title="Volver a este paso" data-ir="s-aviso">4 · La limpieza es una función: <code class="inline">return () =&gt; clearTimeout(id)</code>.</div>
+                    <div title="Volver a este paso" data-ir="s-teclado">5 · Teclado: <code class="inline">addEventListener</code> y, en la limpieza, <code class="inline">removeEventListener</code>.</div>
+                    <div title="Volver a este paso" data-ir="s-strict">6 · En desarrollo, StrictMode monta, desmonta y monta de nuevo.</div>
+                    <div title="Volver a este paso" data-ir="s-bugs">7 · Limpieza como función, mismo evento y arreglo completo.</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="nova-dock">
+        <div class="nova-retrato"></div>
+        <div class="nova-globo"><b>NOVA</b><p class="nova-texto"></p></div>
+        <div class="nav">
+            <button class="btn btn-sec nav-anterior" aria-label="Slide anterior">←</button>
+            <button class="btn btn-sec nav-pista" hidden>Pista</button>
+            <button class="btn nav-siguiente">Siguiente →</button>
+        </div>
+    </footer>
+</div>
+
+<script src="../../assets/vendor/three.min.js"></script>
+<script src="../../assets/js/fondo-espacio.js"></script>
+<script src="../../assets/js/audio.js"></script>
+<script src="../../assets/js/motor.js"></script>
+<script src="../../assets/js/guia.js"></script>
+<script src="mision.js"></script>
+</body>
+</html>
