@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Datos de afuera · Simulador</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%2361dafb' stroke-width='16' stroke-dasharray='18 8'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%2361dafb'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="../../assets/css/fuentes.css">
+    <link rel="stylesheet" href="../../assets/css/base.css">
+    <link rel="stylesheet" href="../../assets/css/mision.css">
+    <link rel="stylesheet" href="../../assets/css/guia.css">
+    <link rel="stylesheet" href="mision.css">
+</head>
+<body class="mision" data-raiz="../../">
+<div id="fondo-espacio"></div>
+<a class="saltar" href="#escenario">Saltar al contenido</a>
+<div class="aviso-pantalla">La ventana es muy angosta. Agrándala o ponla en pantalla completa para jugar la misión.</div>
+
+<div class="capa app">
+    <header class="hud">
+        <a class="hud-volver" href="../../index.html">← Hangar</a>
+        <div class="hud-titulo">Datos de afuera <small>Módulo 2 · Semana 2</small></div>
+        <div class="hud-progreso"><div class="hud-barra"><span></span></div><span class="hud-paso">1 / 13</span></div>
+        <div class="hud-xp"><b>0</b> XP</div>
+        <button class="hud-sonido" title="Sonido (efectos y música)" aria-label="Silenciar todo el sonido"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button class="hud-musica" title="Música de fondo" aria-label="Encender la música"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 17V5l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.7" fill="currentColor"/><circle cx="17.5" cy="15.5" r="2.7" fill="currentColor"/></svg></button>
+        <input class="hud-vol" type="range" min="0" max="50" value="14" title="Volumen de la música" aria-label="Volumen de la música">
+    </header>
+
+    <main class="escenario" id="escenario" tabindex="-1">
+
+        <!-- ===================== PORTADA ===================== -->
+        <section class="slide" id="s-portada" data-emote="hola"
+            data-nova="Cadete, el almacén central ya publica el catálogo en el servidor de la estación, pero el Mercado Orbital sigue leyendo un archivo escrito a mano. Hoy la tienda pide los datos de afuera. Avanza con el botón o con la flecha →.">
+            <div class="portada">
+                <div class="mision-num">MÓDULO 2 · SEMANA 2</div>
+                <h1>Datos de afuera</h1>
+                <p class="lead">El catálogo del Mercado Orbital sale del código y llega del servidor con <code class="inline">fetch</code> dentro de <code class="inline">useEffect</code>. Mientras llega, la tienda muestra uno de cuatro estados: cargando, error, vacío o éxito.</p>
+                <ol class="ruta" aria-label="Pasos de la misión">
+                    <li>Recuerda</li><li>fetch y await</li><li>El efecto</li><li>Pedidos sin fin</li><li>Cargando</li><li>response.ok</li><li>try, catch, finally</li><li>Vacío</li><li>Los cuatro estados</li><li>Reintentar</li>
+                </ol>
+                <div class="portada-datos">
+                    <div class="dato"><b>20–25 min</b><span>tiempo sugerido (el reloj de arriba cuenta)</span></div>
+                    <div class="dato"><b><span data-total-retos>0</span> retos</b><span>para ganar XP</span></div>
+                    <div class="dato"><b>3 ★</b><span>al final según tu XP</span></div>
+                </div>
+                <p class="prereq"><b>Antes de empezar:</b> basta con la Misión 38 (<code class="inline">useEffect</code> y su arreglo de dependencias). <code class="inline">fetch</code> y <code class="inline">await</code> se repasan desde cero.</p>
+                <div class="portada-botones">
+                    <button class="btn" data-siguiente>Empezar →</button>
+                    <button class="btn btn-sec" data-musica-toggle data-texto-off="Encender música (mejor con audífonos)" data-texto-on="Música encendida · apagar" aria-pressed="false">Encender música (mejor con audífonos)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== TUTORIAL ===================== -->
+        <section class="slide" id="s-tutorial" data-reto data-emote="tip"
+            data-ayuda="Pulsa el botón que brilla. Después haz clic en la ficha productos, luego en el hueco, y pulsa Comprobar."
+            data-nova="Antes de empezar, un minuto de práctica. Lo que brilla en amarillo es lo siguiente que debes tocar, y el globito amarillo te dice qué hacer. Haz los dos retos de la derecha."
+            data-nova-fin="Eso es todo. En cada reto, sigue el brillo amarillo y los pasos numerados. Si fallas dos veces aparece «Ver solución»; el botón Pista de abajo te repite qué hacer.">
+            <div class="marco">
+                <span class="etiqueta">ANTES DE EMPEZAR · CÓMO SE JUEGA</span>
+                <h2>Calentamiento de un minuto</h2>
+                <div class="dos-col">
+                    <ul class="leyenda">
+                        <li><b class="etq brillo">Brillo amarillo</b><span>Es lo siguiente que debes tocar. El globito te dice qué hacer.</span></li>
+                        <li><b class="etq">RETO 1 DE 2</b><span>Los retos se hacen en orden. El que todavía no toca se ve apagado.</span></li>
+                        <li><b class="etq">Pista</b><span>Botón de abajo a la derecha. Te repite qué hacer en la slide.</span></li>
+                        <li><b class="etq">Ver solución</b><span>Aparece después de dos errores en un reto. Da menos XP.</span></li>
+                        <li><b class="etq">← →</b><span>Las flechas del teclado cambian de slide. «Siguiente» se activa al terminar los retos.</span></li>
+                    </ul>
+                    <div>
+                        <div class="reto-caja reto-texto tarea reto-fila" id="reto-tut-1" data-xp="5" style="margin:0 0 14px">
+                            <ol class="pasos"><li>Pulsa el botón que brilla.</li></ol>
+                            <button class="btn" id="tut-btn" data-guia="clic aquí">Probar el botón</button>
+                        </div>
+                        <div class="w-huecos reto-caja" data-xp="5" data-pista="La ficha correcta es `productos`: es el arreglo que el catálogo necesita pintar.">
+                            <ol class="pasos">
+                                <li>Haz clic en la ficha <b>productos</b> y luego en el hueco. También puedes arrastrarla.</li>
+                                <li>Pulsa <b>Comprobar</b>.</li>
+                            </ol>
+                            <script type="text/x-jsx">
+                                <Catalogo productos={[[productos]]} />
+                            </script>
+                            <div class="fichas">
+                                <span class="ficha">carrito</span>
+                                <span class="ficha">productos</span>
+                            </div>
+                            <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 1. RECUERDA ===================== -->
+        <section class="slide" id="s-recuerda" data-reto data-emote="recuerda"
+            data-ayuda="Lee el código de la izquierda y responde la pregunta de la derecha: elige cuándo corre un efecto con arreglo vacío."
+            data-nova="Paso 1: hoy el catálogo vive en `productos.js`, escrito a mano. Si el almacén central publica un repuesto nuevo, la tienda no se entera. Antes de arreglarlo, un repaso de la Misión 38: responde la pregunta."
+            data-nova-fin="Eso. Un efecto con `[]` corre una sola vez, al montar. Ahí va a vivir el pedido al servidor de la estación.">
+            <div class="marco">
+                <span class="etiqueta">PASO 1 · RECUERDA</span>
+                <h2>El catálogo está pegado al código</h2>
+                <div class="dos-col">
+                    <div>
+                        <script type="text/x-jsx" class="codigo-chico">
+                            // src/data/productos.js  (hoy)
+                            export const productos = [
+                                { id: 1, nombre: "Motor de iones", precio: 1200 },
+                                { id: 2, nombre: "Escudo deflector", precio: 950 },
+                                // ... 6 más, escritos a mano
+                            ];
+                        </script>
+                        <div class="nota" style="margin-top:12px">
+                            <h3>El problema</h3>
+                            <p>El almacén central ya publica el catálogo en <code class="inline">/api/productos.json</code>, el servidor de la estación. Cada repuesto nuevo que suben no aparece en la tienda hasta que alguien edita el código y vuelve a publicar la app.</p>
+                            <p>Hoy la tienda va a <b>pedir</b> el catálogo al servidor cuando aparece en pantalla. Eso es un efecto.</p>
+                        </div>
+                    </div>
+                    <div class="w-quiz reto-caja" id="quiz-rec" data-xp="10">
+                        <p class="w-pregunta">Misión 38: un efecto con <code class="inline">useEffect(fn, [ ])</code>, ¿cuándo corre?</p>
+                        <div class="w-opciones">
+                            <button class="w-opcion" data-ok>Una sola vez, cuando el componente aparece en pantalla (al montar)</button>
+                            <button class="w-opcion" data-pista="Eso pasa cuando el efecto no tiene arreglo. Con el arreglo vacío React no tiene nada que comparar entre renders.">En cada render del componente</button>
+                            <button class="w-opcion" data-pista="Para eso el arreglo tendría que traer el valor: [productos]. El arreglo vacío no sigue a ningún valor.">Cada vez que productos cambia</button>
+                        </div>
+                        <p class="w-explica">Con <code class="inline">[ ]</code> el efecto corre al montar y no se repite. Un pedido al servidor que sale una vez va justo ahí.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 2. FETCH Y AWAIT ===================== -->
+        <section class="slide" id="s-fetch" data-reto data-emote="tip"
+            data-ayuda="Completa los tres huecos con las fichas y pulsa Comprobar. Las dos líneas que tardan llevan await."
+            data-nova="Paso 2: `fetch` recibe la URL, manda la petición y devuelve una promesa con la respuesta. `response.json()` abre esa respuesta y la convierte en el arreglo. Las dos tardan, así que las dos llevan `await`. Completa los huecos."
+            data-nova-fin="`fetch` devuelve `response`, la respuesta cerrada. `response.json()` la abre: sale el mismo arreglo que tenían en `productos.js`, pero ahora viene del servidor.">
+            <div class="marco">
+                <span class="etiqueta">PASO 2 · FETCH Y AWAIT</span>
+                <h2>Dos líneas que tardan</h2>
+                <div class="dos-col">
+                    <div class="w-huecos reto-caja" data-xp="15"
+                        data-pista="La petición la hace `fetch`. La respuesta se abre con `json`. Las dos líneas tardan, así que la segunda también lleva `await`.">
+                        <ol class="pasos"><li>Pon una ficha en cada hueco y pulsa <b>Comprobar</b>.</li></ol>
+                        <script type="text/x-jsx">
+                            const URL_CATALOGO = "/api/productos.json";
+
+                            async function cargarCatalogo() {
+                                const response = await [[fetch]](URL_CATALOGO);
+                                const datos = [[await]] response.[[json]]();
+                                console.log(datos);
+                            }
+                        </script>
+                        <div class="fichas">
+                            <span class="ficha">json</span>
+                            <span class="ficha">then</span>
+                            <span class="ficha">fetch</span>
+                            <span class="ficha">text</span>
+                            <span class="ficha">await</span>
+                        </div>
+                        <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                    </div>
+                    <div>
+                        <div class="pantalla">
+                            <div class="pantalla-barra"><i></i><i></i><i></i> localhost:5173/api/productos.json</div>
+                            <div class="pantalla-cuerpo columna">
+                                <pre class="json-crudo">[
+  { "id": 1, "nombre": "Motor de iones", "precio": 1200 },
+  { "id": 2, "nombre": "Escudo deflector", "precio": 950 },
+  { "id": 3, "nombre": "Batería de plasma", "precio": 480 },
+  ...
+]</pre>
+                            </div>
+                        </div>
+                        <div class="nota" style="margin-top:12px">
+                            <h3>El servidor de la estación</h3>
+                            <p>Las URL que empiezan con <code class="inline">/api/</code> las responde Vite con un retraso de casi un segundo, como un servidor real. Si abres esa dirección en el navegador ves el JSON tal cual llega.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 3. EL EFECTO ===================== -->
+        <section class="slide" id="s-efecto" data-reto data-emote="idea"
+            data-ayuda="Elige la forma correcta de llamar al pedido. Después pulsa «Cargar página» y espera a que llegue la respuesta."
+            data-nova="Paso 3: pedir datos toca la red y tarda: es un efecto. Va en `useEffect` con `[]`. Pero el efecto no puede ser `async`: la función `async` se escribe aparte y el efecto solo la llama. Elige la forma correcta."
+            data-nova-fin="Tres cosas en orden: React pinta `0 repuestos`, el efecto manda el pedido y, casi un segundo después, `setProductos(datos)` repinta con `8 repuestos`. Los dos pedidos de Network son StrictMode en desarrollo.">
+            <div class="marco">
+                <span class="etiqueta">PASO 3 · EL EFECTO</span>
+                <h2>El pedido vive en un efecto con <code class="inline">[ ]</code></h2>
+                <div class="dos-col">
+                    <div>
+                        <div class="w-quiz reto-caja" id="quiz-ef" data-xp="15">
+                            <p class="w-pregunta">¿Cuál es la forma correcta de mandar el pedido una sola vez?</p>
+                            <div class="w-opciones">
+                                <button class="w-opcion" data-ok><code class="inline">async function cargarCatalogo() {...}</code> aparte, y <code class="inline">useEffect(() =&gt; { cargarCatalogo(); }, [])</code></button>
+                                <button class="w-opcion" data-pista="useEffect espera que su función devuelva una limpieza o nada. Una función async devuelve una promesa, y eso rompe la regla. La función async va aparte."><code class="inline">useEffect(async () =&gt; { const datos = await ...; setProductos(datos); }, [])</code></button>
+                                <button class="w-opcion" data-pista="Sin efecto, el cuerpo de App corre en cada render y cada render manda otro pedido. En el siguiente paso lo ves con contador."><code class="inline">cargarCatalogo();</code> suelto en el cuerpo de <code class="inline">App</code>, sin useEffect</button>
+                            </div>
+                            <p class="w-explica">El efecto solo llama a <code class="inline">cargarCatalogo()</code>. Por eso no necesita ser <code class="inline">async</code>.</p>
+                        </div>
+                        <pre class="codigo codigo-chico" id="ef-codigo" data-listo="1" style="margin-top:10px"></pre>
+                    </div>
+                    <div>
+                        <div class="reto-caja reto-texto tarea oculto" id="reto-ef" data-xp="10" style="margin:0">
+                            <ol class="pasos"><li>Pulsa <b>Cargar página</b> y mira la pantalla y la pestaña Network.</li><li>Espera a que llegue la respuesta.</li></ol>
+                            <button class="btn" id="ef-btn" data-guia="pulsa Cargar página">Cargar página</button>
+                            <div class="pantalla">
+                                <div class="pantalla-barra"><i></i><i></i><i></i> localhost:5173</div>
+                                <div class="pantalla-cuerpo columna" id="ef-pantalla"><span class="hueco-texto">Aquí aparece lo que pinta App.</span></div>
+                            </div>
+                            <div class="consola-log red" id="ef-network"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 4. PEDIDOS SIN FIN ===================== -->
+        <section class="slide" id="s-loop" data-reto data-emote="oops"
+            data-ayuda="Pulsa «Cargar página» y mira el contador. Cuando lleve 5 pedidos o más, pulsa «Detener». Después responde la pregunta."
+            data-nova="Paso 4: el error clásico. Un compañero llamó a `cargarCatalogo()` en el cuerpo de `App`, sin efecto. Carga la página, mira el contador y detén el desastre cuando lleve cinco pedidos."
+            data-nova-fin="Cada render manda un pedido, cada respuesta llama a `setProductos` con un arreglo nuevo, y cada cambio de estado hace otro render. El `fetch` siempre va dentro del `useEffect`.">
+            <div class="marco">
+                <span class="etiqueta">PASO 4 · PEDIDOS SIN FIN</span>
+                <h2>El fetch suelto en el cuerpo de <code class="inline">App</code></h2>
+                <div class="dos-col">
+                    <div>
+                        <div class="reto-caja reto-texto tarea" id="reto-lo" data-xp="10" style="margin:0">
+                            <ol class="pasos"><li>Pulsa <b>Cargar página</b> y mira el contador.</li><li>Cuando lleve <b>5 pedidos</b> o más, pulsa <b>Detener</b>.</li></ol>
+                            <div class="ch-botones">
+                                <button class="btn" id="lo-cargar" data-guia="pulsa Cargar página">Cargar página</button>
+                                <button class="btn btn-sec" id="lo-detener" disabled>Detener</button>
+                            </div>
+                            <p class="contador" id="lo-contador">Renders: <b>0</b> · Pedidos: <b>0</b></p>
+                            <div class="consola-log red" id="lo-network"></div>
+                            <p class="mini-ayuda">Contado en producción. En desarrollo, StrictMode duplica cada uno.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <pre class="codigo codigo-chico" id="lo-codigo" data-listo="1"></pre>
+                        <div class="w-quiz reto-caja oculto" id="quiz-lo" data-xp="10" style="margin-top:12px">
+                            <p class="w-pregunta">¿Por qué no se detiene solo?</p>
+                            <div class="w-opciones">
+                                <button class="w-opcion" data-ok>Cada respuesta llama a setProductos con un arreglo nuevo, eso repinta App, y el cuerpo manda otro pedido</button>
+                                <button class="w-opcion" data-pista="El servidor responde una vez por pedido. Mira el contador: hay un pedido por cada render, y el render es lo que se repite.">El servidor responde muchas veces a un solo pedido</button>
+                                <button class="w-opcion" data-pista="fetch pide una vez y listo. Lo que se repite es el cuerpo de App, que corre en cada render y vuelve a llamar a cargarCatalogo().">fetch reintenta solo hasta que llega el arreglo completo</button>
+                            </div>
+                            <p class="w-explica">Render, pedido, respuesta, <code class="inline">setProductos</code>, render. Con el efecto y <code class="inline">[ ]</code> el pedido sale una vez.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 5. CARGANDO ===================== -->
+        <section class="slide" id="s-cargando" data-reto data-emote="tip"
+            data-ayuda="Elige el valor inicial de cargando. Después pulsa «Recargar» y mira la pantalla: primero «Pedido en camino» y luego la lista."
+            data-nova="Paso 5: durante casi un segundo la tienda muestra `0 repuestos` y nada se mueve. Para eso existe el estado `cargando`. ¿Con qué valor arranca? Elige y luego recarga la pantalla."
+            data-nova-fin="`cargando` arranca en `true` porque el pedido sale apenas aparece `App`. En `Catalogo`, `if (cargando) return <Cargando />` corta la función antes del `map`. Es el Ticket 2 del ejercicio.">
+            <div class="marco">
+                <span class="etiqueta">PASO 5 · CARGANDO</span>
+                <h2>Mientras llega: «Pedido en camino»</h2>
+                <div class="dos-col">
+                    <div>
+                        <div class="w-quiz reto-caja" id="quiz-ca" data-xp="15">
+                            <p class="w-pregunta">¿Con qué valor arranca <code class="inline">cargando</code>?</p>
+                            <div class="w-opciones">
+                                <button class="w-opcion" data-ok><code class="inline">useState(true)</code>: el pedido sale apenas aparece App, así que ya está cargando en el primer render</button>
+                                <button class="w-opcion" data-pista="Con false, el primer render muestra el catálogo vacío un instante y luego aparece «Pedido en camino». Ese parpadeo se ve feo."><code class="inline">useState(false)</code>: todavía no ha pasado nada</button>
+                                <button class="w-opcion" data-pista="cargando es sí o no: un booleano. El arreglo es productos, que sí arranca en []."><code class="inline">useState([])</code>: igual que productos</button>
+                            </div>
+                            <p class="w-explica"><code class="inline">setCargando(false)</code> va después de guardar los datos. Entre medias, <code class="inline">Catalogo</code> pinta <code class="inline">&lt;Cargando /&gt;</code>.</p>
+                        </div>
+                        <pre class="codigo codigo-chico" id="ca-codigo" data-listo="1" style="margin-top:10px"></pre>
+                    </div>
+                    <div>
+                        <div class="reto-caja reto-texto tarea oculto" id="reto-ca" data-xp="10" style="margin:0">
+                            <ol class="pasos"><li>Pulsa <b>Recargar</b>.</li><li>Mira que primero sale «Pedido en camino» y luego la lista.</li></ol>
+                            <button class="btn" id="ca-btn" data-guia="pulsa Recargar">Recargar</button>
+                            <div class="pantalla">
+                                <div class="pantalla-barra"><i></i><i></i><i></i> localhost:5173</div>
+                                <div class="pantalla-cuerpo columna" id="ca-pantalla"><span class="hueco-texto">Aquí aparece lo que pinta Catalogo.</span></div>
+                            </div>
+                            <p class="estado-vivo" id="ca-estado">cargando: <b>true</b> · productos.length: <b>0</b></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 6. RESPONSE.OK ===================== -->
+        <section class="slide" id="s-ok" data-reto data-emote="advertencia"
+            data-ayuda="Responde qué pasa con un 404 sin el if. Después completa los dos huecos del código y pulsa Comprobar."
+            data-nova="Paso 6: la URL puede estar mal o el servidor caído. `fetch` solo lanza error cuando no logra conectarse. Si el servidor responde 404, para `fetch` todo salió bien: hay respuesta. Responde qué pasa entonces."
+            data-nova-fin="Por eso se revisa `response.ok` a mano, igual que en JavaScript. Es `false` con 404 o 500, y el `throw` manda el error al `catch` con un mensaje que sí se entiende: `El servidor respondió 404`.">
+            <div class="marco">
+                <span class="etiqueta">PASO 6 · RESPONSE.OK</span>
+                <h2><code class="inline">fetch</code> no falla con un 404</h2>
+                <div class="dos-col">
+                    <div>
+                        <div class="w-quiz reto-caja" id="quiz-ok" data-xp="15">
+                            <p class="w-pregunta">La URL es <code class="inline">/api/productos-roto.json</code> y el servidor responde <b>404</b>. Sin el <code class="inline">if (!response.ok)</code>, ¿qué pasa?</p>
+                            <div class="w-opciones">
+                                <button class="w-opcion" data-ok>fetch no se queja; response.json() falla porque el cuerpo no es JSON, y ese error raro es el que llega al catch</button>
+                                <button class="w-opcion" data-pista="fetch solo falla si no logra conectarse. Con 404 hubo respuesta, así que fetch la devuelve sin error.">fetch lanza el error del 404 y el catch lo recibe tal cual</button>
+                                <button class="w-opcion" data-pista="El cuerpo de un 404 no es un arreglo. response.json() no llega a devolver nada: lanza un error antes de setProductos.">setProductos recibe un arreglo vacío y la tienda dice «Sin stock»</button>
+                            </div>
+                            <p class="w-explica">Con el <code class="inline">if</code>, el <code class="inline">throw</code> salta al <code class="inline">catch</code> con un mensaje que explica el 404.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="w-huecos reto-caja oculto" id="huecos-ok" data-xp="15"
+                            data-pista="Lo que se revisa es `response.ok` (true o false). El número del error que va en el mensaje es `response.status`.">
+                            <ol class="pasos"><li>Pon una ficha en cada hueco y pulsa <b>Comprobar</b>.</li></ol>
+                            <script type="text/x-jsx">
+                                const response = await fetch(URL_CATALOGO);
+
+                                if (![[response.ok]]) {
+                                    throw new Error(`El servidor respondió ${ [[response.status]] }`);
+                                }
+
+                                const datos = await response.json();
+                            </script>
+                            <div class="fichas">
+                                <span class="ficha">response.status</span>
+                                <span class="ficha">response.json</span>
+                                <span class="ficha">response.ok</span>
+                                <span class="ficha">datos.length</span>
+                            </div>
+                            <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                        </div>
+                        <div class="nota" id="ok-nota">
+                            <h3>Dos clases de fallo</h3>
+                            <p><b>Sin conexión</b> (servidor apagado, sin red): <code class="inline">fetch</code> lanza el error solo.</p>
+                            <p><b>Respuesta con error</b> (404, 500): <code class="inline">fetch</code> devuelve <code class="inline">response</code> normal, con <code class="inline">response.ok</code> en <code class="inline">false</code>. Ese caso lo revisas tú.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 7. TRY / CATCH / FINALLY ===================== -->
+        <section class="slide" id="s-try" data-reto data-emote="idea"
+            data-ayuda="Arrastra cada línea a su bloque (try, catch o finally), o haz clic en la ficha y luego en la caja. Después pulsa Comprobar."
+            data-nova="Paso 7: `try` envuelve lo que puede fallar. Si `fetch` no conecta o el `throw` salta, la ejecución va al `catch`, que guarda el mensaje en `error`. `finally` corre siempre. Pon cada línea en su bloque."
+            data-nova-fin="`setCargando(false)` va en `finally` una sola vez: con éxito o con error, el pedido terminó. `setError(e.message)` en el `catch` guarda el texto que va a ver el cliente.">
+            <div class="marco">
+                <span class="etiqueta">PASO 7 · TRY, CATCH, FINALLY</span>
+                <h2>Dónde va cada línea</h2>
+                <div class="dos-col">
+                    <div class="w-clasificar reto-caja" data-xp="15"
+                        data-pista="En `try` va todo lo que puede fallar: el fetch, el if con throw, el json y guardar los datos. En `catch` solo se guarda el mensaje. En `finally` se apaga cargando, pase lo que pase.">
+                        <ol class="pasos"><li>Lleva cada ficha a su bloque: arrastra, o haz clic en la ficha y luego en la caja.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+                        <div class="clasif-pool">
+                            <span class="item" data-cat="catch">setError(e.message)</span>
+                            <span class="item" data-cat="try">await fetch(URL_CATALOGO)</span>
+                            <span class="item" data-cat="finally">setCargando(false)</span>
+                            <span class="item" data-cat="try">if (!response.ok) throw ...</span>
+                            <span class="item" data-cat="try">setProductos(datos)</span>
+                            <span class="item" data-cat="try">await response.json()</span>
+                        </div>
+                        <div class="cubos tres">
+                            <div class="cubo" data-cat="try"><h4>try</h4><div class="cubo-zona"></div></div>
+                            <div class="cubo" data-cat="catch"><h4>catch (e)</h4><div class="cubo-zona"></div></div>
+                            <div class="cubo" data-cat="finally"><h4>finally</h4><div class="cubo-zona"></div></div>
+                        </div>
+                        <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                    </div>
+                    <div>
+                        <pre class="codigo codigo-chico" id="try-codigo" data-listo="1"></pre>
+                        <div class="nota" style="margin-top:10px">
+                            <h3>Por qué finally</h3>
+                            <p>Sin <code class="inline">finally</code>, <code class="inline">setCargando(false)</code> tendría que escribirse dos veces: al final del <code class="inline">try</code> y al final del <code class="inline">catch</code>. En <code class="inline">finally</code> va una vez y corre siempre.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 8. VACÍO ===================== -->
+        <section class="slide" id="s-vacio" data-reto data-emote="recuerda"
+            data-ayuda="Completa los tres huecos de la condición del estado vacío y pulsa Comprobar."
+            data-nova="Paso 8: falta un caso. El servidor respondió bien y mandó `[]`: el almacén no tiene stock. Si `Catalogo` hace el `map` con `[]`, la pantalla queda en blanco sin explicación. Completa el `return` temprano del vacío."
+            data-nova-fin="Un `return` temprano es lo mismo que el `return null` del `Aviso` cuando el mensaje está vacío: el componente decide qué pintar antes del JSX grande. Es el Ticket 4 del ejercicio.">
+            <div class="marco">
+                <span class="etiqueta">PASO 8 · VACÍO</span>
+                <h2>Respondió bien, pero sin repuestos</h2>
+                <div class="dos-col">
+                    <div class="w-huecos reto-caja" data-xp="15"
+                        data-pista="Un arreglo sin elementos tiene `length` igual a `0`. El componente del kit para ese caso se llama `CatalogoVacio`.">
+                        <ol class="pasos"><li>Pon una ficha en cada hueco y pulsa <b>Comprobar</b>.</li></ol>
+                        <script type="text/x-jsx">
+                            function Catalogo({ productos, cargando, error, onReintentar, onAgregar }) {
+                                // ...cargando y error van antes
+
+                                if (productos.[[length]] === [[0]]) return <[[CatalogoVacio]] />;
+
+                                return (
+                                    <main className="catalogo">
+                                        {productos.map((producto) => (
+                                            <TarjetaProducto key={producto.id} producto={producto} onAgregar={onAgregar} />
+                                        ))}
+                                    </main>
+                                );
+                            }
+                        </script>
+                        <div class="fichas">
+                            <span class="ficha">Cargando</span>
+                            <span class="ficha">0</span>
+                            <span class="ficha">CatalogoVacio</span>
+                            <span class="ficha">length</span>
+                            <span class="ficha">size</span>
+                        </div>
+                        <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                    </div>
+                    <div>
+                        <div class="pantalla">
+                            <div class="pantalla-barra"><i></i><i></i><i></i> localhost:5173 · /api/productos-vacio.json</div>
+                            <div class="pantalla-cuerpo columna" id="va-pantalla"></div>
+                        </div>
+                        <div class="nota" style="margin-top:12px">
+                            <h3>Para probarlo en el ejercicio</h3>
+                            <p>Cambia <code class="inline">URL_CATALOGO</code> por <code class="inline">/api/productos-vacio.json</code>: el servidor responde <code class="inline">200</code> con <code class="inline">[]</code>. La petición salió bien: el catálogo simplemente está sin stock.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 9. LOS CUATRO ESTADOS ===================== -->
+        <section class="slide" id="s-orden" data-reto data-emote="advertencia"
+            data-ayuda="Ordena los cuatro return de Catalogo: cargando, error, vacío y éxito. Arrastra las líneas, o haz clic en una y luego en otra para intercambiarlas. Después pulsa Comprobar."
+            data-nova="Paso 9: `Catalogo` pinta uno de cuatro estados, nunca dos. El orden de los `if` importa: mientras carga, `productos` también es `[]`. Ordena los cuatro `return`."
+            data-nova-fin="Cargando, error, vacío, éxito. Si el vacío fuera primero, la tienda diría «Sin stock» durante el segundo que tarda el pedido. Y con error, `productos` sigue en `[]`: el error gana antes.">
+            <div class="marco">
+                <span class="etiqueta">PASO 9 · LOS CUATRO ESTADOS</span>
+                <h2>El orden de los <code class="inline">if</code> en <code class="inline">Catalogo</code></h2>
+                <div class="col-ancha">
+                    <div class="w-ordenar reto-caja" data-xp="15"
+                        data-pista="Primero `cargando`: mientras el pedido viaja no se sabe nada más. Después `error`. El vacío va tercero, porque con error o cargando `productos` también es `[]`. El `map` va último.">
+                        <ol class="pasos"><li>Arrastra las líneas, o haz clic en una y luego en otra para intercambiarlas.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+                        <ol class="lineas lineas-estados">
+                            <li class="linea" data-pos="1">if (cargando) return &lt;Cargando /&gt;;</li>
+                            <li class="linea" data-pos="2">if (error !== "") return &lt;ErrorCatalogo mensaje={error} onReintentar={onReintentar} /&gt;;</li>
+                            <li class="linea" data-pos="3">if (productos.length === 0) return &lt;CatalogoVacio /&gt;;</li>
+                            <li class="linea" data-pos="4">return &lt;main className="catalogo"&gt;{productos.map(...)}&lt;/main&gt;;</li>
+                        </ol>
+                        <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                    </div>
+                    <div>
+                        <table class="tabla-estados">
+                            <thead><tr><th>Estado</th><th>Condición</th><th>Qué pinta</th></tr></thead>
+                            <tbody>
+                                <tr><td>Cargando</td><td><code class="inline">cargando === true</code></td><td><code class="inline">&lt;Cargando /&gt;</code></td></tr>
+                                <tr><td>Error</td><td><code class="inline">error !== ""</code></td><td><code class="inline">&lt;ErrorCatalogo /&gt;</code> con reintentar</td></tr>
+                                <tr><td>Vacío</td><td><code class="inline">productos.length === 0</code></td><td><code class="inline">&lt;CatalogoVacio /&gt;</code></td></tr>
+                                <tr><td>Éxito</td><td>lo demás</td><td>el <code class="inline">map</code> de tarjetas</td></tr>
+                            </tbody>
+                        </table>
+                        <div class="nota" style="margin-top:10px">
+                            <h3>Por qué el vacío no puede ir primero</h3>
+                            <p>Mientras carga, <code class="inline">productos</code> es <code class="inline">[]</code>. Si el vacío se revisara antes que <code class="inline">cargando</code>, la tienda diría «Sin stock» un segundo y luego aparecería la lista.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 10. REINTENTAR ===================== -->
+        <section class="slide" id="s-reintentar" data-reto data-emote="tip"
+            data-ayuda="Pulsa «Cargar página» con el almacén caído, mira el error. Pulsa «Reparar almacén» y después «Reintentar» dentro de la pantalla."
+            data-nova="Paso 10: `ErrorCatalogo` trae un botón Reintentar. `onReintentar` es `cargarCatalogo`, la misma función del efecto. Prueba la tienda con el almacén caído, repáralo y reintenta."
+            data-nova-fin="Al pulsar Reintentar el pedido sale otra vez: `setCargando(true)` y `setError('')` al inicio de `cargarCatalogo` limpian el intento anterior. En el ejercicio escribes esto en `App.jsx` y `Catalogo.jsx`.">
+            <div class="marco">
+                <span class="etiqueta">PASO 10 · REINTENTAR</span>
+                <h2>El mismo pedido, otra vez</h2>
+                <div class="dos-col">
+                    <div>
+                        <div class="reto-caja reto-texto tarea" id="reto-re" data-xp="10" style="margin:0">
+                            <ol class="pasos">
+                                <li>Pulsa <b>Cargar página</b>. El almacén está caído: mira el error.</li>
+                                <li>Pulsa <b>Reparar almacén</b>.</li>
+                                <li>Pulsa <b>Reintentar</b> dentro de la pantalla.</li>
+                            </ol>
+                            <div class="ch-botones">
+                                <button class="btn" id="re-cargar" data-guia="pulsa Cargar página">Cargar página</button>
+                                <button class="btn btn-sec" id="re-reparar" data-guia="luego, repara el almacén">Reparar almacén</button>
+                                <span class="chip-servidor caido" id="re-servidor">Almacén central: caído</span>
+                            </div>
+                            <div class="pantalla">
+                                <div class="pantalla-barra"><i></i><i></i><i></i> localhost:5173</div>
+                                <div class="pantalla-cuerpo columna" id="re-pantalla"><span class="hueco-texto">Aquí aparece lo que pinta Catalogo.</span></div>
+                            </div>
+                            <p class="estado-vivo" id="re-estado">cargando: <b>true</b> · error: <b>""</b></p>
+                        </div>
+                    </div>
+                    <div>
+                        <pre class="codigo codigo-chico" id="re-codigo" data-listo="1"></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== FINAL ===================== -->
+        <section class="slide" id="s-final" data-final data-emote="celebra"
+            data-nova="¡Misión completa! En el ejercicio MO-201 aplicas esto al Mercado Orbital 2.0: el catálogo llega del servidor, se ve cargando, el error muestra su mensaje con Reintentar y el vacío avisa sin stock. En la tarea, cada ficha de repuesto hace su propio fetch.">
+            <div class="marco final">
+                <span class="etiqueta">MISIÓN COMPLETA</span>
+                <h2>Datos de afuera</h2>
+                <div class="final-estrellas"></div>
+                <div class="final-xp"></div>
+                <p class="mini-ayuda" style="margin:2px 0 0">Tiempo: <b data-tiempo-final>0:00</b></p>
+                <a class="btn" href="../../index.html" style="text-decoration:none;display:inline-block;margin-top:10px">← Volver al hangar</a>
+                <p class="receta-titulo">Tu lista de repaso para el ejercicio de la semana</p>
+                <div class="checklist">
+                    <div title="Volver a este paso" data-ir="s-recuerda">1 · El pedido al servidor es un efecto con <code class="inline">[ ]</code>: sale una vez, al montar.</div>
+                    <div title="Volver a este paso" data-ir="s-fetch">2 · <code class="inline">await fetch(url)</code> da <code class="inline">response</code>; <code class="inline">await response.json()</code> da los datos.</div>
+                    <div title="Volver a este paso" data-ir="s-efecto">3 · La función <code class="inline">async</code> va aparte; el efecto solo la llama.</div>
+                    <div title="Volver a este paso" data-ir="s-loop">4 · Fetch suelto en el cuerpo: render, pedido, set, render. Pedidos sin fin.</div>
+                    <div title="Volver a este paso" data-ir="s-cargando">5 · <code class="inline">cargando</code> arranca en <code class="inline">true</code> y <code class="inline">if (cargando) return &lt;Cargando /&gt;</code>.</div>
+                    <div title="Volver a este paso" data-ir="s-ok">6 · <code class="inline">fetch</code> no falla con 404: revisa <code class="inline">response.ok</code> y lanza con <code class="inline">throw</code>.</div>
+                    <div title="Volver a este paso" data-ir="s-try">7 · <code class="inline">catch</code> guarda <code class="inline">e.message</code>; <code class="inline">finally</code> apaga cargando.</div>
+                    <div title="Volver a este paso" data-ir="s-vacio">8 · <code class="inline">productos.length === 0</code> pinta <code class="inline">&lt;CatalogoVacio /&gt;</code>.</div>
+                    <div title="Volver a este paso" data-ir="s-orden">9 · Orden de los <code class="inline">if</code>: cargando, error, vacío, éxito.</div>
+                    <div title="Volver a este paso" data-ir="s-reintentar">10 · <code class="inline">onReintentar={cargarCatalogo}</code> vuelve a mandar el pedido.</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="nova-dock">
+        <div class="nova-retrato"></div>
+        <div class="nova-globo"><b>NOVA</b><p class="nova-texto"></p></div>
+        <div class="nav">
+            <button class="btn btn-sec nav-anterior" aria-label="Slide anterior">←</button>
+            <button class="btn btn-sec nav-pista" hidden>Pista</button>
+            <button class="btn nav-siguiente">Siguiente →</button>
+        </div>
+    </footer>
+</div>
+
+<script src="../../assets/vendor/three.min.js"></script>
+<script src="../../assets/js/fondo-espacio.js"></script>
+<script src="../../assets/js/audio.js"></script>
+<script src="../../assets/js/motor.js"></script>
+<script src="../../assets/js/guia.js"></script>
+<script src="mision.js"></script>
+</body>
+</html>
