@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Múltiples vistas · Simulador</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%2361dafb' stroke-width='16' stroke-dasharray='18 8'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%2361dafb'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="../../assets/css/fuentes.css">
+    <link rel="stylesheet" href="../../assets/css/base.css">
+    <link rel="stylesheet" href="../../assets/css/mision.css">
+    <link rel="stylesheet" href="../../assets/css/guia.css">
+    <link rel="stylesheet" href="mision.css">
+</head>
+<body class="mision" data-raiz="../../">
+<div id="fondo-espacio"></div>
+<a class="saltar" href="#escenario">Saltar al contenido</a>
+<div class="aviso-pantalla">La ventana es muy angosta. Agrándala o ponla en pantalla completa para jugar la misión.</div>
+
+<div class="capa app">
+    <header class="hud">
+        <a class="hud-volver" href="../../index.html">← Hangar</a>
+        <div class="hud-titulo">Múltiples vistas <small>Módulo 2 · Semana 3</small></div>
+        <div class="hud-progreso"><div class="hud-barra"><span></span></div><span class="hud-paso">1 / 13</span></div>
+        <div class="hud-xp"><b>0</b> XP</div>
+        <button class="hud-sonido" title="Sonido (efectos y música)" aria-label="Silenciar todo el sonido"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button class="hud-musica" title="Música de fondo" aria-label="Encender la música"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 17V5l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.7" fill="currentColor"/><circle cx="17.5" cy="15.5" r="2.7" fill="currentColor"/></svg></button>
+        <input class="hud-vol" type="range" min="0" max="50" value="14" title="Volumen de la música" aria-label="Volumen de la música">
+    </header>
+
+    <main class="escenario" id="escenario" tabindex="-1">
+
+        <!-- ===================== PORTADA ===================== -->
+        <section class="slide" id="s-portada" data-emote="hola"
+            data-nova="Cadete, el Mercado Orbital tiene todo en una sola pantalla y la dirección nunca cambia. Hoy lo convertimos en una app con páginas, paso a paso. Si faltaste a la presentación, aquí queda explicado desde cero. Avanza con el botón o con la flecha →.">
+            <div class="portada">
+                <div class="mision-num">MÓDULO 2 · SEMANA 3</div>
+                <h1>Múltiples vistas</h1>
+                <p class="lead">El Mercado Orbital pasa de una pantalla a tres páginas: inicio, catálogo y taller, cada una con su propia dirección. Se arma con <code class="inline">React Router</code>, un paso por slide, sobre el mismo proyecto.</p>
+                <ol class="ruta" aria-label="Pasos de la misión">
+                    <li>BrowserRouter</li><li>Routes y Route</li><li>Link</li><li>NavLink</li><li>Layout y Outlet</li><li>Rutas hijas</li><li>La 404</li><li>pages y components</li><li>Layout por sección</li><li>end</li>
+                </ol>
+                <div class="portada-datos">
+                    <div class="dato"><b>20–25 min</b><span>tiempo sugerido (el reloj de arriba cuenta)</span></div>
+                    <div class="dato"><b><span data-total-retos>0</span> retos</b><span>para ganar XP</span></div>
+                    <div class="dato"><b>3 estrellas</b><span>al final según tu XP</span></div>
+                </div>
+                <p class="prereq"><b>Antes de empezar:</b> basta con saber componentes, props y <code class="inline">useState</code>. React Router se explica desde cero, así que la misión sirve igual si faltaste a la presentación.</p>
+                <div class="portada-botones">
+                    <button class="btn" data-siguiente>Empezar →</button>
+                    <button class="btn btn-sec" data-musica-toggle data-texto-off="Encender música (mejor con audífonos)" data-texto-on="Música encendida · apagar" aria-pressed="false">Encender música (mejor con audífonos)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== TUTORIAL ===================== -->
+        <section class="slide" id="s-tutorial" data-reto data-emote="tip"
+            data-ayuda="Pulsa el botón que brilla. Después haz clic en la ficha productos, luego en el hueco, y pulsa Comprobar."
+            data-nova="Antes de empezar, un minuto de práctica. Lo que brilla en amarillo es lo siguiente que debes tocar, y el globito amarillo te dice qué hacer. Haz los dos retos de la derecha."
+            data-nova-fin="Eso es todo. En cada reto, sigue el brillo amarillo y los pasos numerados. Si fallas dos veces aparece «Ver solución»; el botón Pista de abajo te repite qué hacer.">
+            <div class="marco">
+                <span class="etiqueta">ANTES DE EMPEZAR · CÓMO SE JUEGA</span>
+                <h2>Calentamiento de un minuto</h2>
+                <div class="dos-col">
+                    <ul class="leyenda">
+                        <li><b class="etq brillo">Brillo amarillo</b><span>Es lo siguiente que debes tocar. El globito te dice qué hacer.</span></li>
+                        <li><b class="etq">RETO 1 DE 2</b><span>Los retos se hacen en orden. El que todavía no toca se ve apagado.</span></li>
+                        <li><b class="etq">Pista</b><span>Botón de abajo a la derecha. Te repite qué hacer en la slide.</span></li>
+                        <li><b class="etq">Ver solución</b><span>Aparece después de dos errores en un reto. Da menos XP.</span></li>
+                        <li><b class="etq">← →</b><span>Las flechas del teclado cambian de slide. «Siguiente» se activa al terminar los retos.</span></li>
+                    </ul>
+                    <div>
+                        <div class="reto-caja reto-texto tarea reto-fila" id="reto-tut-1" data-xp="5" style="margin:0 0 14px">
+                            <ol class="pasos"><li>Pulsa el botón que brilla.</li></ol>
+                            <button class="btn" id="tut-btn" data-guia="clic aquí">Probar el botón</button>
+                        </div>
+                        <div class="w-huecos reto-caja" data-xp="5" data-pista="La ficha correcta es `productos`: es el arreglo que el catálogo necesita pintar.">
+                            <ol class="pasos">
+                                <li>Haz clic en la ficha <b>productos</b> y luego en el hueco. También puedes arrastrarla.</li>
+                                <li>Pulsa <b>Comprobar</b>.</li>
+                            </ol>
+                            <script type="text/x-jsx">
+                                <Catalogo productos={[[productos]]} />
+                            </script>
+                            <div class="fichas">
+                                <span class="ficha">carrito</span>
+                                <span class="ficha">productos</span>
+                            </div>
+                            <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 1. BROWSERROUTER ===================== -->
+        <section class="slide" id="s-router" data-reto data-emote="advertencia"
+            data-ayuda="Lee el error de la consola: dice que Routes no encontró un Router. Elige la opción que lo arregla."
+            data-nova="Paso 1: React Router es un paquete aparte: `pnpm add react-router@7`. `App` ya usa `Routes` y la pantalla queda en blanco. Lee el error de la consola y elige cómo arreglarlo."
+            data-nova-fin="`BrowserRouter` vigila la barra de direcciones y le avisa a `Routes` cuando cambia. Va una sola vez, envolviendo `<App />` en `main.jsx`. Es parte del Ticket 1 del ejercicio.">
+            <div class="marco">
+                <span class="etiqueta">PASO 1 · UNA URL PARA CADA PÁGINA</span>
+                <h2>La tienda queda en blanco</h2>
+                <div class="dos-col">
+                    <div>
+                        <pre class="codigo codigo-chico" id="rt-codigo" data-listo="1"></pre>
+                        <div class="pantalla sim" style="margin-top:10px">
+                            <div class="pantalla-barra"><i></i><i></i><i></i> <span class="barra-url">localhost:5173<b>/</b></span></div>
+                            <div class="pantalla-cuerpo columna sim-cuerpo" id="rt-cuerpo"></div>
+                        </div>
+                        <div class="consola-log error" id="rt-consola" role="log" aria-live="polite"></div>
+                    </div>
+                    <div class="w-quiz reto-caja" id="quiz-rt" data-xp="15">
+                        <ol class="pasos"><li>Lee el error de la consola y elige una opción.</li></ol>
+                        <p class="w-pregunta">¿Cómo se arregla?</p>
+                        <div class="w-opciones">
+                            <button class="w-opcion" data-ok>Envolver <code class="inline">&lt;App /&gt;</code> con <code class="inline">&lt;BrowserRouter&gt;</code> en <code class="inline">main.jsx</code>, de <code class="inline">"react-router"</code></button>
+                            <button class="w-opcion" data-pista="Routes y Route necesitan un Router por encima: no lo reemplazan. Routes ya está en App y por eso aparece el error.">Envolver <code class="inline">&lt;App /&gt;</code> con <code class="inline">&lt;Routes&gt;</code> en <code class="inline">main.jsx</code>, para que lea la barra de direcciones</button>
+                            <button class="w-opcion" data-pista="Routes y Route necesitan un Router por encima. Una Route suelta en main.jsx no vigila la dirección.">Envolver <code class="inline">&lt;App /&gt;</code> con <code class="inline">&lt;Route path="/"&gt;</code> en <code class="inline">main.jsx</code>, para cubrir todas las direcciones</button>
+                            <button class="w-opcion" data-pista="El paquete sí está instalado: si no, el import de Routes fallaría antes. El error dice que Routes no encontró un Router por encima.">Volver a instalar el paquete con <code class="inline">pnpm add react-router@7</code> y reiniciar <code class="inline">pnpm dev</code> para que lo note</button>
+                        </div>
+                        <p class="w-explica"><code class="inline">BrowserRouter</code> lee la URL del navegador y se la pasa a <code class="inline">Routes</code>. Va una vez, en <code class="inline">main.jsx</code>, envolviendo a <code class="inline">App</code>.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 2. ROUTES Y ROUTE ===================== -->
+        <section class="slide" id="s-rutas" data-reto data-emote="idea"
+            data-ayuda="Pon una ficha en cada hueco y pulsa Comprobar. La Route del catálogo necesita su dirección, /catalogo, y el JSX que se pinta."
+            data-nova="Paso 2: cada página es una `Route` con un `path` (la dirección) y un `element` (el JSX que se pinta ahí). `Routes` revisa la URL y pinta solo la `Route` que coincide. Completa la ruta del catálogo."
+            data-nova-fin="En `/` se pinta `PaginaInicio` y en `/catalogo`, `PaginaCatalogo`. Las props van dentro del JSX de `element`, como siempre. El estado y el `fetch` siguen en `App`. Prueba las dos direcciones.">
+            <div class="marco">
+                <span class="etiqueta">PASO 2 · ROUTES Y ROUTE</span>
+                <h2>Una <code class="inline">Route</code> por página</h2>
+                <div class="col-ancha">
+                    <div class="w-huecos reto-caja" id="huecos-ru" data-xp="15"
+                        data-pista="Cada hueco tiene su ficha: `path` va con la dirección entre comillas y `element` con el JSX entre llaves.">
+                        <ol class="pasos"><li>Completa la Route del catálogo: se abre en la dirección <b>/catalogo</b>.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+                        <script type="text/x-jsx">
+                            import { Routes, Route } from "react-router";
+
+                            // App.jsx, dentro del return:
+                            <Routes>
+                                <Route path="/" element={<PaginaInicio />} />
+                                <Route
+                                    [[path]]="[[/catalogo]]"
+                                    [[element]]={<PaginaCatalogo productos={productos} />}
+                                />
+                            </Routes>
+                        </script>
+                        <div class="fichas">
+                            <span class="ficha">element</span>
+                            <span class="ficha">to</span>
+                            <span class="ficha">/catalogo</span>
+                            <span class="ficha">path</span>
+                            <span class="ficha">component</span>
+                            <span class="ficha">/productos</span>
+                        </div>
+                        <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                    </div>
+                    <div>
+                        <div class="nota" id="ru-nota">
+                            <h3>Cómo decide Routes</h3>
+                            <p><code class="inline">Routes</code> compara la URL con el <code class="inline">path</code> de cada <code class="inline">Route</code> y pinta el <code class="inline">element</code> de la que coincide. Las demás no se pintan.</p>
+                            <p>Con la dirección <code class="inline">/</code>, la primera ruta del código pinta <code class="inline">PaginaInicio</code>.</p>
+                        </div>
+                        <div class="oculto" id="ru-sim">
+                            <div class="pantalla sim">
+                                <div class="pantalla-barra"><i></i><i></i><i></i> <span class="barra-url">localhost:5173<b id="ru-url">/</b></span></div>
+                                <div class="pantalla-cuerpo columna sim-cuerpo" id="ru-cuerpo"></div>
+                            </div>
+                            <div class="ch-botones sim-botones">
+                                <span class="mini-ayuda">Ir a la dirección:</span>
+                                <button class="btn btn-sec" data-ir-ruta="/">/</button>
+                                <button class="btn btn-sec" data-ir-ruta="/catalogo">/catalogo</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 3. LINK ===================== -->
+        <section class="slide" id="s-link" data-reto data-emote="advertencia"
+            data-ayuda="Pulsa Agregar repuesto dos veces. Luego pulsa el enlace a href y mira el carrito. Vuelve a agregar y prueba el enlace Link."
+            data-nova="Paso 3: para ir de una página a otra se usa `Link`, con la dirección en `to`. Un `<a href>` normal también lleva a la dirección, pero algo cambia. Agrega repuestos y prueba cada enlace: mira qué pasa con el carrito."
+            data-nova-fin="Con `Link` la URL cambia y el estado de `App` sigue en memoria: el carrito se conserva. Con `<a href>` el navegador recarga la página y el carrito vuelve a 0. En el ejercicio, el menú usa enlaces de React Router.">
+            <div class="marco">
+                <span class="etiqueta">PASO 3 · MOVERSE SIN RECARGAR</span>
+                <h2><code class="inline">Link</code> o <code class="inline">&lt;a href&gt;</code>: mira el carrito</h2>
+                <div class="dos-col">
+                    <div class="reto-caja reto-texto tarea" id="reto-li" data-xp="10" style="margin:0">
+                        <ol class="pasos">
+                            <li>Pulsa <b>Agregar repuesto</b> dos veces: el carrito marca 2.</li>
+                            <li>Pulsa el enlace <b>a href · Catálogo</b> y mira el carrito.</li>
+                            <li>Agrega dos de nuevo y pulsa <b>Link · Taller</b>.</li>
+                        </ol>
+                        <button class="btn" id="li-agregar" data-guia="1 · agrega un repuesto">Agregar repuesto</button>
+                        <div class="pantalla sim" id="li-pantalla" style="margin-top:8px">
+                            <div class="pantalla-barra"><i></i><i></i><i></i> <span class="barra-url">localhost:5173<b id="li-url">/</b></span></div>
+                            <div class="mt-enc">
+                                <span class="mt-marca">Mercado Orbital</span>
+                                <span class="mt-nav">
+                                    <a href="/catalogo" class="mt-enlace" id="li-a" data-guia="2 · prueba el enlace a href">a href · Catálogo</a>
+                                    <a href="/taller" class="mt-enlace" id="li-link" data-guia="3 · prueba el enlace Link">Link · Taller</a>
+                                </span>
+                                <span class="mt-carrito">Carrito: <b id="li-carrito">0</b></span>
+                            </div>
+                            <div class="pantalla-cuerpo columna sim-cuerpo" id="li-cuerpo"></div>
+                            <div class="recarga" id="li-recarga" aria-hidden="true"><span class="anillo"></span><span>Cargando la página...</span></div>
+                        </div>
+                    </div>
+                    <div>
+                        <pre class="codigo codigo-chico" id="li-codigo" data-listo="1"></pre>
+                        <div class="w-quiz reto-caja oculto" id="quiz-li" data-xp="15" style="margin-top:12px">
+                            <ol class="pasos"><li>Elige la explicación.</li></ol>
+                            <p class="w-pregunta">¿Por qué el carrito volvió a 0 con <code class="inline">&lt;a href&gt;</code>?</p>
+                            <div class="w-opciones">
+                                <button class="w-opcion" data-ok>El navegador recargó la página: React arrancó de cero y <code class="inline">useState</code> volvió al valor inicial</button>
+                                <button class="w-opcion" data-pista="Con Link la URL también cambió y el carrito siguió ahí. Lo que cambia entre los dos enlaces es la recarga.">Porque la URL cambió a <code class="inline">/catalogo</code> y React desmonta <code class="inline">App</code> cada vez que la URL cambia de página</button>
+                                <button class="w-opcion" data-pista="El servidor de desarrollo responde el mismo index.html para cualquier dirección, así que la ruta sí se pinta. Lo que falla es la recarga.">Porque un <code class="inline">&lt;a&gt;</code> no puede apuntar a una ruta de React Router y reinicia el estado</button>
+                                <button class="w-opcion" data-pista="Link no guarda nada en ningún lado. El carrito sigue porque la página no se recargó y la memoria de App no se tocó.">Porque <code class="inline">Link</code> guarda el carrito en <code class="inline">localStorage</code> antes de navegar y el <code class="inline">&lt;a&gt;</code> no</button>
+                            </div>
+                            <p class="w-explica">Recarga: el JavaScript arranca de cero y el estado se pierde. <code class="inline">Link</code> cambia la URL sin pedir la página.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 4. NAVLINK ===================== -->
+        <section class="slide" id="s-navlink" data-reto data-emote="idea"
+            data-ayuda="Elige qué enlaces reciben la clase active cuando la URL es /catalogo. Después pulsa Catálogo y Taller en el menú de la derecha y mira el código."
+            data-nova="Paso 4: `NavLink` funciona como `Link` y además sabe si su ruta es la actual: entonces recibe la clase `active` y `aria-current=&quot;page&quot;`. El CSS la usa para resaltar la pestaña. Predice qué enlaces quedan activos."
+            data-nova-fin="`active` se calcula con la URL actual: aunque el cliente escriba la dirección a mano, el enlace se marca. En `/catalogo` solo queda activo Catálogo; el de `/` se marca únicamente en la portada. Es el Ticket 2 del ejercicio: el menú del `Encabezado`.">
+            <div class="marco">
+                <span class="etiqueta">PASO 4 · NAVLINK</span>
+                <h2><code class="inline">NavLink</code> marca la página actual</h2>
+                <div class="dos-col">
+                    <div>
+                        <script type="text/x-jsx" class="codigo-chico">
+                            import { NavLink } from "react-router";
+                            <nav className="navegacion">
+                                <NavLink to="/">Inicio</NavLink>
+                                <NavLink to="/catalogo">Catálogo</NavLink>
+                                <NavLink to="/taller">Taller</NavLink>
+                            </nav>
+                        </script>
+                        <div class="w-quiz reto-caja" id="quiz-nl" data-xp="15" style="margin-top:12px">
+                            <ol class="pasos"><li>Elige qué enlaces reciben <code class="inline">active</code>.</li></ol>
+                            <p class="w-pregunta">El cliente abre <code class="inline">/catalogo</code>. ¿Cuáles reciben la clase <code class="inline">active</code>?</p>
+                            <div class="w-opciones">
+                                <button class="w-opcion" data-ok>Solo Catálogo: <code class="inline">to="/"</code> se marca únicamente en la portada</button>
+                                <button class="w-opcion" data-pista="to=&quot;/&quot; es un caso especial: React Router lo marca activo solo cuando la URL es exactamente /.">Inicio y Catálogo, porque <code class="inline">/catalogo</code> empieza por <code class="inline">/</code> igual que Inicio</button>
+                                <button class="w-opcion" data-pista="active se calcula con la URL actual: si el cliente escribe /catalogo en la barra, Catálogo también queda activo sin ningún clic.">Ninguno, hasta que el cliente hace clic en un enlace del menú</button>
+                                <button class="w-opcion" data-pista="NavLink compara el to de cada enlace con la URL actual. Solo los que coinciden reciben active.">Los tres, porque todos están en el mismo <code class="inline">nav</code> del encabezado</button>
+                            </div>
+                            <p class="w-explica"><code class="inline">NavLink</code> compara su <code class="inline">to</code> con la URL actual. <code class="inline">to="/"</code> solo coincide con <code class="inline">/</code>.</p>
+                        </div>
+                    </div>
+                    <div class="reto-caja reto-texto tarea oculto" id="reto-nl" data-xp="10" style="margin:0">
+                        <ol class="pasos">
+                            <li>Pulsa <b>Catálogo</b> en el menú y mira qué línea recibe <code class="inline">active</code>.</li>
+                            <li>Pulsa <b>Taller</b> y mira el cambio.</li>
+                        </ol>
+                        <div class="pantalla sim">
+                            <div class="pantalla-barra"><i></i><i></i><i></i> <span class="barra-url">localhost:5173<b id="nl-url">/</b></span></div>
+                            <div class="mt-enc">
+                                <span class="mt-marca">Mercado Orbital</span>
+                                <span class="mt-nav" id="nl-nav">
+                                    <a href="/" class="mt-enlace" data-to="/">Inicio</a>
+                                    <a href="/catalogo" class="mt-enlace" data-to="/catalogo" data-guia="pulsa Catálogo">Catálogo</a>
+                                    <a href="/taller" class="mt-enlace" data-to="/taller" data-guia="ahora pulsa Taller">Taller</a>
+                                </span>
+                            </div>
+                        </div>
+                        <pre class="codigo codigo-chico" id="nl-dom" data-listo="1" style="margin-top:8px"></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 5. LAYOUT Y OUTLET ===================== -->
+        <section class="slide" id="s-layout" data-reto data-emote="tip"
+            data-ayuda="Pon Outlet en los dos huecos (el import y el hueco de la página) y pulsa Comprobar. Después responde la pregunta."
+            data-nova="Paso 5: el encabezado tiene que verse en todas las páginas. En vez de copiarlo en cada una, va en un layout: un componente con lo fijo y un hueco para la página. El hueco se llama `Outlet`. Completa `LayoutTienda`."
+            data-nova-fin="El layout se queda montado y solo cambia lo que hay en su hueco; la página que se deja se desmonta. Por eso el `fetch` del catálogo, que ya vive en `App` desde la semana pasada, se queda ahí. Ticket 3.">
+            <div class="marco">
+                <span class="etiqueta">PASO 5 · LAYOUT Y OUTLET</span>
+                <h2>Lo que se repite va en un layout</h2>
+                <div class="col-ancha">
+                    <div class="w-huecos reto-caja" id="huecos-la" data-xp="15"
+                        data-pista="El componente de React Router que marca dónde se pinta la página hija se llama Outlet. Se importa y se usa con ese mismo nombre.">
+                        <ol class="pasos"><li>Pon <b>Outlet</b> en el import y en el hueco de la página.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+                        <script type="text/x-jsx">
+                            import { [[Outlet]] } from "react-router";
+                            import Encabezado from "./Encabezado.jsx";
+
+                            function LayoutTienda({ totalUnidades, onAbrirCarrito }) {
+                                return (
+                                    <div className="app">
+                                        <Encabezado totalUnidades={totalUnidades}
+                                            onAbrirCarrito={onAbrirCarrito} />
+                                        <[[Outlet]] />
+                                    </div>
+                                );
+                            }
+                        </script>
+                        <div class="fichas">
+                            <span class="ficha">Children</span>
+                            <span class="ficha">Outlet</span>
+                            <span class="ficha">Slot</span>
+                            <span class="ficha">Outlet</span>
+                        </div>
+                        <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                    </div>
+                    <div>
+                        <div class="diagrama" id="la-diagrama">
+                            <div class="dg-fijo">Encabezado <small>(se repite en todas las páginas)</small></div>
+                            <div class="dg-hueco">Aquí entra la página:<br><span>PaginaInicio</span> <span>PaginaCatalogo</span> <span>PaginaTaller</span></div>
+                        </div>
+                        <div class="w-quiz reto-caja oculto" id="quiz-la" data-xp="15" style="margin-top:10px">
+                            <ol class="pasos"><li>Elige qué pasa al cambiar de página.</li></ol>
+                            <p class="w-pregunta">El cliente está en <code class="inline">/catalogo</code> y pulsa Taller. ¿Qué pasa?</p>
+                            <div class="w-opciones">
+                                <button class="w-opcion" data-ok><code class="inline">LayoutTienda</code> sigue montado; <code class="inline">PaginaCatalogo</code> se desmonta y <code class="inline">PaginaTaller</code> entra en el hueco</button>
+                                <button class="w-opcion" data-pista="El layout sigue ahí: su ruta padre sigue coincidiendo. Solo cambia la página hija.">El layout y las dos páginas se montan otra vez desde cero, por ser una página nueva</button>
+                                <button class="w-opcion" data-pista="Routes pinta una sola página hija a la vez. La que se deja se desmonta y pierde su estado."><code class="inline">PaginaCatalogo</code> sigue montada pero escondida detrás de <code class="inline">PaginaTaller</code>, así conserva su estado</button>
+                                <button class="w-opcion" data-pista="Eso lo hace un a href. Con Link o NavLink, React Router cambia la URL sin recargar.">El navegador pide <code class="inline">/taller</code> al servidor y recarga todo, así que <code class="inline">App</code> empieza de cero</button>
+                            </div>
+                            <p class="w-explica">Cambia lo que hay en el hueco; el layout se queda. Lo que vive en <code class="inline">App</code> no se reinicia.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 6. RUTAS HIJAS ===================== -->
+        <section class="slide" id="s-hijas" data-reto data-emote="tip"
+            data-ayuda="Completa los tres huecos para que se cumpla la tabla de la derecha: el padre pinta el layout, una hija sirve la dirección /, otra la del catálogo."
+            data-nova="Paso 6: en `App`, las páginas son hijas de una `Route` con `element` que pinta el layout. Sin `path`, no agrega nada a la URL. Las hijas van sin `/` inicial y la de la dirección `/` se marca con `index`. Completa las rutas."
+            data-nova-fin="`index` marca la hija que se pinta en la dirección del padre, aquí `/`. La `Route` sin `path` solo envuelve: no agrega nada a la URL. Con esto armas las rutas del Ticket 3 del ejercicio.">
+            <div class="marco">
+                <span class="etiqueta">PASO 6 · RUTAS HIJAS</span>
+                <h2>El layout envuelve a las páginas</h2>
+                <div class="col-ancha">
+                    <div class="w-huecos reto-caja" id="huecos-hi" data-xp="15"
+                        data-pista="La Route que pinta el layout recibe un `element`. La hija de la dirección `/` se marca con `index`. La del catálogo lleva su dirección sin barra inicial: `catalogo`.">
+                        <ol class="pasos"><li>Completa los tres huecos para que se cumpla la tabla.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+                        <script type="text/x-jsx">
+                            <Routes>
+                                <Route [[element]]={<LayoutTienda totalUnidades={totalUnidades} />}>
+                                    <Route [[index]] element={<PaginaInicio />} />
+                                    <Route
+                                        path="[[catalogo]]"
+                                        element={<PaginaCatalogo productos={productos} />}
+                                    />
+                                    <Route path="taller" element={<PaginaTaller />} />
+                                </Route>
+                            </Routes>
+                        </script>
+                        <div class="fichas">
+                            <span class="ficha">index</span>
+                            <span class="ficha">component</span>
+                            <span class="ficha">element</span>
+                            <span class="ficha">inicio</span>
+                            <span class="ficha">catalogo</span>
+                            <span class="ficha">default</span>
+                        </div>
+                        <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                    </div>
+                    <div>
+                        <table class="tabla-estados" id="hi-tabla">
+                            <thead><tr><th>Dirección</th><th>Qué se ve</th></tr></thead>
+                            <tbody>
+                                <tr><td><code class="inline">/</code></td><td>LayoutTienda con PaginaInicio</td></tr>
+                                <tr><td><code class="inline">/catalogo</code></td><td>LayoutTienda con PaginaCatalogo</td></tr>
+                                <tr><td><code class="inline">/taller</code></td><td>LayoutTienda con PaginaTaller</td></tr>
+                            </tbody>
+                        </table>
+                        <div class="oculto" id="hi-sim">
+                            <div class="pantalla sim">
+                                <div class="pantalla-barra"><i></i><i></i><i></i> <span class="barra-url">localhost:5173<b id="hi-url">/</b></span></div>
+                                <div class="pantalla-cuerpo columna sim-cuerpo" id="hi-cuerpo"></div>
+                            </div>
+                            <p class="mini-ayuda" style="margin-top:6px">Usa el menú: el encabezado no se mueve y la página cambia.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 7. LA 404 ===================== -->
+        <section class="slide" id="s-404" data-reto data-emote="oops"
+            data-ayuda="Escribe /repuestos-gratis en la barra de direcciones y pulsa Ir. Mira la pantalla y la consola. Después completa la ruta que atrapa esas direcciones."
+            data-nova="Paso 7: si alguien escribe una dirección que ninguna `Route` cubre, `Routes` no pinta nada. Escribe una dirección inventada en la barra y pulsa Ir: mira la pantalla y la consola. El Mercado Orbital todavía no tiene ruta para ella."
+            data-nova-fin="`path=&quot;*&quot;` coincide con cualquier dirección, pero gana solo si nada más coincide, aunque esté primero. Va al final y dentro del layout, para que el encabezado siga visible. Es el Ticket 4 del ejercicio.">
+            <div class="marco">
+                <span class="etiqueta">PASO 7 · LA PÁGINA 404</span>
+                <h2>Direcciones que no existen</h2>
+                <div class="dos-col">
+                    <div class="reto-caja reto-texto tarea" id="reto-404" data-xp="10" style="margin:0">
+                        <ol class="pasos">
+                            <li>Escribe <b>/repuestos-gratis</b> en la barra de direcciones y pulsa <b>Ir</b>.</li>
+                            <li>Mira la pantalla y la consola.</li>
+                        </ol>
+                        <div class="pantalla sim">
+                            <div class="pantalla-barra"><i></i><i></i><i></i> <span class="barra-url">localhost:5173<input type="text" id="nf-input" value="/" aria-label="Dirección" spellcheck="false" autocomplete="off" data-guia="escribe /repuestos-gratis"></span><button class="btn boton-ir" id="nf-ir" data-guia="pulsa Ir">Ir</button></div>
+                            <div class="pantalla-cuerpo columna sim-cuerpo" id="nf-cuerpo"></div>
+                        </div>
+                        <div class="consola-log" id="nf-consola" role="log" aria-live="polite"></div>
+                    </div>
+                    <div class="w-huecos reto-caja oculto" id="huecos-nf" data-xp="15"
+                        data-pista="La ruta que coincide con cualquier dirección usa un asterisco como path, y pinta la página que avisa que no existe.">
+                        <ol class="pasos"><li>Completa la ruta que atrapa cualquier dirección.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+                        <script type="text/x-jsx">
+                            <Route element={<LayoutTienda totalUnidades={totalUnidades} />}>
+                                <Route index element={<PaginaInicio />} />
+                                <Route path="catalogo" element={<PaginaCatalogo />} />
+                                <Route path="taller" element={<PaginaTaller />} />
+                                <Route path="[[*]]" element={<[[PaginaNoEncontrada]] />} />
+                            </Route>
+                        </script>
+                        <div class="fichas">
+                            <span class="ficha">/404</span>
+                            <span class="ficha">PaginaInicio</span>
+                            <span class="ficha">*</span>
+                            <span class="ficha">error</span>
+                            <span class="ficha">PaginaNoEncontrada</span>
+                        </div>
+                        <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 8. PAGES Y COMPONENTS ===================== -->
+        <section class="slide" id="s-carpetas" data-reto data-emote="idea"
+            data-ayuda="Arrastra cada archivo a su carpeta, o haz clic en la ficha y luego en la caja. Pregúntate si el archivo tiene su propia dirección. Después pulsa Comprobar."
+            data-nova="Paso 8: con rutas, `src/` se ordena en dos carpetas. En `pages/` va un componente por dirección. En `components/` van las piezas con que se arman las páginas. Pregúntate: ¿tiene su propia URL? Clasifica."
+            data-nova-fin="Es página lo que una `Route` pinta en una dirección propia, incluida `PaginaNoEncontrada`. `LayoutTienda` también lo pinta una `Route`, pero sin dirección propia: va en `components/`. En el ejercicio el kit ya trae `pages/` armada.">
+            <div class="marco">
+                <span class="etiqueta">PASO 8 · PAGES Y COMPONENTS</span>
+                <h2>¿Página o componente?</h2>
+                <div class="dos-col">
+                    <div class="w-clasificar reto-caja" data-xp="15"
+                        data-pista="PaginaNoEncontrada también es página: la pinta una Route, aunque su dirección sea cualquiera. LayoutTienda lo pinta una Route pero no tiene dirección propia: va en components/.">
+                        <ol class="pasos"><li>Lleva cada archivo a su carpeta: arrastra, o clic en la ficha y luego en la caja.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+                        <div class="clasif-pool">
+                            <span class="item" data-cat="components">Encabezado</span>
+                            <span class="item" data-cat="pages">PaginaTaller</span>
+                            <span class="item" data-cat="components">LayoutTienda</span>
+                            <span class="item" data-cat="pages">PaginaInicio</span>
+                            <span class="item" data-cat="components">TarjetaProducto</span>
+                            <span class="item" data-cat="pages">PaginaNoEncontrada</span>
+                            <span class="item" data-cat="components">Catalogo</span>
+                            <span class="item" data-cat="pages">PaginaCatalogo</span>
+                            <span class="item" data-cat="components">PanelCarrito</span>
+                            <span class="item" data-cat="components">Aviso</span>
+                        </div>
+                        <div class="cubos">
+                            <div class="cubo" data-cat="pages"><h4>src/pages/</h4><div class="cubo-zona"></div></div>
+                            <div class="cubo" data-cat="components"><h4>src/components/</h4><div class="cubo-zona"></div></div>
+                        </div>
+                        <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                    </div>
+                    <div>
+                        <div class="nota" id="ca-nota">
+                            <h3>La pregunta para decidir</h3>
+                            <p>¿Tiene su propia dirección? Si una <code class="inline">Route</code> lo pinta en una URL suya, es una <b>página</b>.</p>
+                            <p>Si aparece dentro de varias páginas, o envuelve a varias, es un <b>componente</b>.</p>
+                        </div>
+                        <pre class="codigo codigo-chico oculto" id="ca-arbol" data-listo="1"></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 9. LAYOUT POR SECCIÓN ===================== -->
+        <section class="slide" id="s-seccion" data-reto data-emote="tip"
+            data-ayuda="Lee las rutas. La Route de soporte tiene path y su propio layout. Elige qué se pinta en /soporte/envios."
+            data-nova="Paso 9: una sección puede tener su propio layout, como soporte con menú lateral. Esta vez la `Route` del layout sí lleva `path`, y sus hijas cuelgan de él. Lee las rutas y responde qué se pinta."
+            data-nova-fin="La `Route` con `path=&quot;soporte&quot;` pone `/soporte` delante de sus hijas y pinta `LayoutSoporte`. `PaginaEnvios` queda en `/soporte/envios`, dentro del `Outlet` de ese layout. En la tarea haces lo mismo con `/hangar`.">
+            <div class="marco">
+                <span class="etiqueta">PASO 9 · LAYOUT POR SECCIÓN</span>
+                <h2>Una sección con su propio layout</h2>
+                <div class="col-ancha">
+                    <div>
+                        <script type="text/x-jsx" class="codigo-chico">
+                            <Routes>
+                                <Route element={<LayoutTienda totalUnidades={totalUnidades} />}>
+                                    <Route index element={<PaginaInicio />} />
+                                    {/* catalogo, taller y * */}
+                                </Route>
+
+                                <Route path="soporte" element={<LayoutSoporte />}>
+                                    <Route index element={<PaginaSoporte />} />
+                                    <Route path="envios" element={<PaginaEnvios />} />
+                                </Route>
+                            </Routes>
+                        </script>
+                    </div>
+                    <div class="w-quiz reto-caja" id="quiz-se" data-xp="15">
+                        <ol class="pasos"><li>Lee las rutas y elige una opción.</li></ol>
+                        <p class="w-pregunta">El cliente abre <code class="inline">/soporte/envios</code>. ¿Qué se pinta?</p>
+                        <div class="w-opciones">
+                            <button class="w-opcion" data-ok><code class="inline">PaginaEnvios</code> dentro del <code class="inline">Outlet</code> de <code class="inline">LayoutSoporte</code>, sin el encabezado de la tienda</button>
+                            <button class="w-opcion" data-pista="React Router elige por la dirección, sin importar el orden de la lista. /soporte/envios solo coincide con la rama de soporte, que trae su propio layout."><code class="inline">PaginaEnvios</code> dentro de <code class="inline">LayoutTienda</code>, porque ese layout va primero en la lista de rutas</button>
+                            <button class="w-opcion" data-pista="El asterisco solo gana si ninguna otra ruta coincide. Aquí /soporte/envios sí coincide con una."><code class="inline">PaginaNoEncontrada</code>, porque la dirección no está dentro de <code class="inline">LayoutTienda</code> y no coincide</button>
+                            <button class="w-opcion" data-pista="La Route padre de soporte tiene element: pinta LayoutSoporte, y sus hijas entran en el Outlet de ese layout."><code class="inline">PaginaEnvios</code> sola, sin ningún layout, porque es hija y no tiene <code class="inline">element</code> propio</button>
+                        </div>
+                        <p class="w-explica">El <code class="inline">path="soporte"</code> del padre se suma al de la hija: <code class="inline">/soporte/envios</code>.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 10. END ===================== -->
+        <section class="slide" id="s-end" data-reto data-emote="advertencia"
+            data-ayuda="Mira el menú: en /soporte/envios quedan dos enlaces resaltados. Pon en el hueco la prop que limita un enlace a su dirección exacta y pulsa Comprobar."
+            data-nova="Paso 10: en `/soporte/envios` el menú resalta dos enlaces: `/soporte` también queda activo porque la dirección empieza igual. La prop `end` limita el enlace a su dirección exacta. Completa el hueco y mira el menú."
+            data-nova-fin="Con `end`, `NavLink to=&quot;/soporte&quot;` solo se marca en `/soporte`. Pasa con cualquier enlace a una dirección que tiene otras debajo. En la tarea lo usas en el menú lateral del hangar.">
+            <div class="marco">
+                <span class="etiqueta">PASO 10 · NAVLINK CON END</span>
+                <h2>Dos enlaces activos a la vez</h2>
+                <div class="dos-col">
+                    <div class="w-huecos reto-caja" id="huecos-en" data-xp="15"
+                        data-pista="La prop que limita un NavLink a su dirección exacta se llama end.">
+                        <ol class="pasos"><li>Pon en el hueco la prop que limita el enlace a <b>/soporte</b> exacto.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+                        <script type="text/x-jsx">
+                            <nav className="menu-soporte">
+                                <NavLink to="/soporte" [[end]]>Inicio de soporte</NavLink>
+                                <NavLink to="/soporte/envios">Envíos</NavLink>
+                            </nav>
+                        </script>
+                        <div class="fichas">
+                            <span class="ficha">exact</span>
+                            <span class="ficha">end</span>
+                            <span class="ficha">index</span>
+                            <span class="ficha">caseSensitive</span>
+                            <span class="ficha">replace</span>
+                        </div>
+                        <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                    </div>
+                    <div>
+                        <div class="pantalla sim">
+                            <div class="pantalla-barra"><i></i><i></i><i></i> <span class="barra-url">localhost:5173<b id="en-url">/soporte/envios</b></span></div>
+                            <div class="pantalla-cuerpo sim-lateral" id="en-cuerpo"></div>
+                        </div>
+                        <p class="mini-ayuda" style="margin-top:6px">Menú lateral de <code class="inline">LayoutSoporte</code>. Pulsa los enlaces para cambiar de página.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== FINAL ===================== -->
+        <section class="slide" id="s-final" data-final data-emote="celebra"
+            data-nova="¡Misión completa! En el ejercicio MO-301 aplicas esto al Mercado Orbital 3.0: instalas `react-router`, envuelves `App` con `BrowserRouter`, armas rutas con `Routes` y `Route`, el menú con `NavLink`, `LayoutTienda` con `Outlet` y la 404. En la tarea creas `/hangar`.">
+            <div class="marco final">
+                <span class="etiqueta">MISIÓN COMPLETA</span>
+                <h2>Múltiples vistas</h2>
+                <div class="final-estrellas"></div>
+                <div class="final-xp"></div>
+                <p class="mini-ayuda" style="margin:2px 0 0">Tiempo: <b data-tiempo-final>0:00</b></p>
+                <a class="btn" href="../../index.html" style="text-decoration:none;display:inline-block;margin-top:10px">← Volver al hangar</a>
+                <p class="receta-titulo">Tu lista de repaso para el ejercicio de la semana</p>
+                <div class="checklist">
+                    <div title="Volver a este paso" data-ir="s-router">1 · <code class="inline">pnpm add react-router@7</code> y <code class="inline">BrowserRouter</code> envolviendo a <code class="inline">App</code>.</div>
+                    <div title="Volver a este paso" data-ir="s-rutas">2 · <code class="inline">Routes</code> pinta la <code class="inline">Route</code> cuyo <code class="inline">path</code> coincide con la URL.</div>
+                    <div title="Volver a este paso" data-ir="s-link">3 · <code class="inline">Link</code> no recarga; <code class="inline">&lt;a href&gt;</code> recarga y pierde el estado.</div>
+                    <div title="Volver a este paso" data-ir="s-navlink">4 · <code class="inline">NavLink</code> marca la página actual con <code class="inline">active</code>.</div>
+                    <div title="Volver a este paso" data-ir="s-layout">5 · El layout pinta lo fijo y la página entra en <code class="inline">&lt;Outlet /&gt;</code>.</div>
+                    <div title="Volver a este paso" data-ir="s-hijas">6 · Hijas de una <code class="inline">Route</code> sin <code class="inline">path</code>; <code class="inline">index</code> es la de <code class="inline">/</code>.</div>
+                    <div title="Volver a este paso" data-ir="s-404">7 · <code class="inline">path="*"</code> atrapa las direcciones que no existen.</div>
+                    <div title="Volver a este paso" data-ir="s-carpetas">8 · <code class="inline">pages/</code> si tiene dirección; <code class="inline">components/</code> si es una pieza.</div>
+                    <div title="Volver a este paso" data-ir="s-seccion">9 · Una <code class="inline">Route</code> con <code class="inline">path</code> y layout propio es una sección.</div>
+                    <div title="Volver a este paso" data-ir="s-end">10 · <code class="inline">end</code>: el <code class="inline">NavLink</code> se activa solo en su dirección exacta.</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="nova-dock">
+        <div class="nova-retrato"></div>
+        <div class="nova-globo"><b>NOVA</b><p class="nova-texto"></p></div>
+        <div class="nav">
+            <button class="btn btn-sec nav-anterior" aria-label="Slide anterior">←</button>
+            <button class="btn btn-sec nav-pista" hidden>Pista</button>
+            <button class="btn nav-siguiente">Siguiente →</button>
+        </div>
+    </footer>
+</div>
+
+<script src="../../assets/vendor/three.min.js"></script>
+<script src="../../assets/js/fondo-espacio.js"></script>
+<script src="../../assets/js/audio.js"></script>
+<script src="../../assets/js/motor.js"></script>
+<script src="../../assets/js/guia.js"></script>
+<script src="mision.js"></script>
+</body>
+</html>
