@@ -10,6 +10,7 @@ const ABRE = {
   "m2-s01-efectos-secundarios": "2026-11-08T17:00:00-05:00",
   "m2-s02-datos-de-afuera": "2026-11-15T17:00:00-05:00",
   "m2-s03-multiples-vistas": "2026-11-22T17:00:00-05:00",
+  "m2-s04-rutas-con-datos": "2026-11-29T17:00:00-05:00",
 };
 
 // La clave del profe vive solo en la variable de entorno PROFE_PASSWORD de Vercel.

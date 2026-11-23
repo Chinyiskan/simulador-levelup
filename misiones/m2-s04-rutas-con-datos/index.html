@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rutas con datos · Simulador</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%2361dafb' stroke-width='16' stroke-dasharray='18 8'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%2361dafb'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="../../assets/css/fuentes.css">
+    <link rel="stylesheet" href="../../assets/css/base.css">
+    <link rel="stylesheet" href="../../assets/css/mision.css">
+    <link rel="stylesheet" href="../../assets/css/guia.css">
+    <link rel="stylesheet" href="mision.css">
+</head>
+<body class="mision" data-raiz="../../">
+<div id="fondo-espacio"></div>
+<a class="saltar" href="#escenario">Saltar al contenido</a>
+<div class="aviso-pantalla">La ventana es muy angosta. Agrándala o ponla en pantalla completa para jugar la misión.</div>
+
+<div class="capa app">
+    <header class="hud">
+        <a class="hud-volver" href="../../index.html">← Hangar</a>
+        <div class="hud-titulo">Rutas con datos <small>Módulo 2 · Semana 4</small></div>
+        <div class="hud-progreso"><div class="hud-barra"><span></span></div><span class="hud-paso">1 / 12</span></div>
+        <div class="hud-xp"><b>0</b> XP</div>
+        <button class="hud-sonido" title="Sonido (efectos y música)" aria-label="Silenciar todo el sonido"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button class="hud-musica" title="Música de fondo" aria-label="Encender la música"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 17V5l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.7" fill="currentColor"/><circle cx="17.5" cy="15.5" r="2.7" fill="currentColor"/></svg></button>
+        <input class="hud-vol" type="range" min="0" max="50" value="14" title="Volumen de la música" aria-label="Volumen de la música">
+    </header>
+
+    <main class="escenario" id="escenario" tabindex="-1">
+
+        <!-- ===================== PORTADA ===================== -->
+        <section class="slide" id="s-portada" data-emote="hola"
+            data-nova="Cadete, hoy cada pieza del Mercado Orbital tiene su propia dirección y su propia página. Armamos `PaginaProducto` juntos, una línea por slide, y al final la usas en el ejercicio. Avanza con el botón o con la flecha →.">
+            <div class="portada">
+                <div class="mision-num">MÓDULO 2 · SEMANA 4</div>
+                <h1>Rutas con datos</h1>
+                <p class="lead">Hoy cada pieza sale del panel del catálogo y tiene su propia dirección, como <code class="inline">/producto/3</code>. Nova arma <code class="inline">PaginaProducto</code> línea por línea con <code class="inline">React Router</code>, sobre el mismo proyecto.</p>
+                <ol class="ruta" aria-label="Pasos de la misión">
+                    <li>Ruta con :id</li><li>useParams</li><li>El id es texto</li><li>Link por pieza</li><li>fetch con id</li><li>[id]</li><li>find y Number</li><li>useNavigate</li><li>useSearchParams</li>
+                </ol>
+                <div class="portada-datos">
+                    <div class="dato"><b>20–25 min</b><span>tiempo sugerido (el reloj de arriba cuenta)</span></div>
+                    <div class="dato"><b><span data-total-retos>0</span> retos</b><span>para ganar XP</span></div>
+                    <div class="dato"><b>3 estrellas</b><span>al final según tu XP</span></div>
+                </div>
+                <p class="prereq"><b>Antes de empezar:</b> basta con conocer <code class="inline">Route</code>, <code class="inline">Link</code> y el <code class="inline">fetch</code> con sus estados. Lo que se necesita de las semanas anteriores se recuerda en cada paso.</p>
+                <div class="portada-botones">
+                    <button class="btn" data-siguiente>Empezar →</button>
+                    <button class="btn btn-sec" data-musica-toggle data-texto-off="Encender música (mejor con audífonos)" data-texto-on="Música encendida · apagar" aria-pressed="false">Encender música (mejor con audífonos)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== TUTORIAL ===================== -->
+        <section class="slide" id="s-tutorial" data-reto data-emote="tip"
+            data-ayuda="Pulsa el botón que brilla. Después haz clic en la ficha producto, luego en el hueco, y pulsa Comprobar."
+            data-nova="Antes de empezar, un minuto de práctica. Lo que brilla en amarillo es lo siguiente que debes tocar, y el globito amarillo te dice qué hacer. Haz los dos retos de la derecha."
+            data-nova-fin="Eso es todo. En cada reto, sigue el brillo amarillo y los pasos numerados. Si fallas dos veces aparece «Ver solución»; el botón Pista de abajo te repite qué hacer.">
+            <div class="marco">
+                <span class="etiqueta">ANTES DE EMPEZAR · CÓMO SE JUEGA</span>
+                <h2>Calentamiento de un minuto</h2>
+                <div class="dos-col">
+                    <ul class="leyenda">
+                        <li><b class="etq brillo">Brillo amarillo</b><span>Es lo siguiente que debes tocar. El globito te dice qué hacer.</span></li>
+                        <li><b class="etq">RETO 1 DE 2</b><span>Los retos se hacen en orden. El que todavía no toca se ve apagado.</span></li>
+                        <li><b class="etq">Pista</b><span>Botón de abajo a la derecha. Te repite qué hacer en la slide.</span></li>
+                        <li><b class="etq">Ver solución</b><span>Aparece después de dos errores en un reto. Da menos XP.</span></li>
+                        <li><b class="etq">← →</b><span>Las flechas del teclado cambian de slide. «Siguiente» se activa al terminar los retos.</span></li>
+                    </ul>
+                    <div>
+                        <div class="reto-caja reto-texto tarea reto-fila" id="reto-tut-1" data-xp="5" style="margin:0 0 14px">
+                            <ol class="pasos"><li>Pulsa el botón que brilla.</li></ol>
+                            <button class="btn" id="tut-btn" data-guia="clic aquí">Probar el botón</button>
+                        </div>
+                        <div class="w-huecos reto-caja" data-xp="5" data-pista="La ficha correcta es `producto`: la tarjeta recibe una sola pieza.">
+                            <ol class="pasos">
+                                <li>Haz clic en la ficha <b>producto</b> y luego en el hueco. También puedes arrastrarla.</li>
+                                <li>Pulsa <b>Comprobar</b>.</li>
+                            </ol>
+                            <script type="text/x-jsx">
+                                <TarjetaProducto producto={[[producto]]} />
+                            </script>
+                            <div class="fichas">
+                                <span class="ficha">producto</span>
+                                <span class="ficha">productos</span>
+                            </div>
+                            <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 1. RUTA CON :id ===================== -->
+        <section class="slide" id="s-ruta" data-reto data-emote="idea"
+            data-ayuda="Pon en el hueco la dirección con el parámetro: producto, una barra y el nombre con dos puntos delante. Pulsa Comprobar. Después prueba las direcciones de la derecha."
+            data-nova="Paso 1: una sola `Route` sirve para todas las piezas. Lo que cambia es un parámetro: un nombre con dos puntos delante. Completa el `path` que sirve a `/producto/3` y a `/producto/8`."
+            data-nova-fin="`producto/:id` coincide con `/producto/3`, `/producto/8` y cualquier valor después de `/producto/`. Sin ese valor no coincide, y la dirección cae en la ruta `*`. Es el Ticket 1 del ejercicio.">
+            <div class="marco">
+                <span class="etiqueta">PASO 1 · UNA RUTA PARA TODAS LAS PIEZAS</span>
+                <h2>Un parámetro en la ruta</h2>
+                <div class="col-ancha">
+                    <div class="w-huecos reto-caja" id="huecos-ru" data-xp="15"
+                        data-pista="El path lleva la parte fija, una barra y el parámetro. El parámetro se escribe con dos puntos y un nombre: `:id`.">
+                        <ol class="pasos"><li>Completa el <b>path</b> para que una sola ruta sirva a <b>/producto/3</b> y a <b>/producto/8</b>.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+                        <script type="text/x-jsx">
+                            <Route element={<LayoutTienda totalUnidades={totalUnidades} />}>
+                                <Route index element={<PaginaInicio />} />
+                                <Route
+                                    path="[[producto/:id]]"
+                                    element={<PaginaProducto productos={productos} />}
+                                />
+                                <Route path="*" element={<PaginaNoEncontrada />} />
+                            </Route>
+                        </script>
+                        <div class="fichas">
+                            <span class="ficha">producto/3</span>
+                            <span class="ficha">producto/:id</span>
+                            <span class="ficha">producto/id</span>
+                            <span class="ficha">producto/{id}</span>
+                        </div>
+                        <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                    </div>
+                    <div>
+                        <div class="nota" id="ru-nota">
+                            <h3>Los casilleros del Hangar 3</h3>
+                            <p>Todos los casilleros tienen la misma forma; el número pintado en la puerta dice cuál abrir.</p>
+                            <p>La página es la misma para todas las piezas. Lo que cambia es el número que viene en la dirección.</p>
+                        </div>
+                        <div class="w-quiz reto-caja oculto" id="quiz-ru" data-xp="15">
+                            <ol class="pasos">
+                                <li>Pulsa <b>/producto/3</b> y <b>/producto</b> y elige la explicación.</li>
+                            </ol>
+                            <div class="pantalla sim">
+                                <div class="pantalla-barra"><i></i><i></i><i></i> <span class="barra-url">localhost:5173<b id="ru-url">/producto/3</b></span></div>
+                                <div class="pantalla-cuerpo columna sim-cuerpo" id="ru-cuerpo"></div>
+                            </div>
+                            <div class="ch-botones sim-botones">
+                                <button class="btn btn-sec" data-ir-ruta="/producto/3" data-guia="1 · prueba /producto/3">/producto/3</button>
+                                <button class="btn btn-sec" data-ir-ruta="/producto/8">/producto/8</button>
+                                <button class="btn btn-sec" data-ir-ruta="/producto" data-guia="2 · prueba /producto">/producto</button>
+                            </div>
+                            <p class="w-pregunta">¿Por qué <code class="inline">/producto</code> pinta <code class="inline">PaginaNoEncontrada</code>?</p>
+                            <div class="w-opciones">
+                                <button class="w-opcion" data-ok>Falta el valor después de <code class="inline">/producto/</code>: la ruta no coincide y gana <code class="inline">*</code></button>
+                                <button class="w-opcion" data-pista="La ruta no mira los enlaces: compara la URL con cada path. Cualquier dirección que coincida se pinta, tenga o no un Link.">No hay ningún <code class="inline">Link</code> hacia <code class="inline">/producto</code></button>
+                                <button class="w-opcion" data-pista="En desarrollo, Vite entrega el mismo index.html para cualquier dirección; la 404 la pinta React Router con la ruta *.">El servidor no tiene un archivo <code class="inline">/producto</code> y responde 404</button>
+                                <button class="w-opcion" data-pista="PaginaProducto ni siquiera se pinta: su ruta no coincide con la dirección. No llega a ejecutarse useParams.">Se pinta <code class="inline">PaginaProducto</code> sin id y <code class="inline">useParams</code> salta a la 404</button>
+                            </div>
+                            <p class="w-explica">El parámetro es obligatorio: sin valor, la ruta <code class="inline">producto/:id</code> no coincide y se pinta la que tiene <code class="inline">*</code>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 2. useParams ===================== -->
+        <section class="slide" id="s-params" data-reto data-emote="tip"
+            data-ayuda="Completa los tres huecos: el hook de React Router que lee los parámetros (dos veces) y el nombre que va entre llaves, igual al de la ruta. Pulsa Comprobar."
+            data-nova="Paso 2: dentro de la página, `useParams` devuelve un objeto con los parámetros de la URL. Se saca el que interesa con destructuring, y el nombre entre llaves es el mismo que va después de los dos puntos en la ruta."
+            data-nova-fin="En `/producto/3`, `useParams()` devuelve `{ id: &quot;3&quot; }`. Con `const { piezaId } = useParams();` el valor sería `undefined`, porque la ruta dice `:id`. Esta línea es parte del Ticket 1 del ejercicio.">
+            <div class="marco">
+                <span class="etiqueta">PASO 2 · LEER EL PARÁMETRO</span>
+                <h2>Leer el parámetro con un hook</h2>
+                <div class="col-ancha">
+                    <div class="w-huecos reto-caja" id="huecos-pa" data-xp="15"
+                        data-pista="El hook se llama use + Params, en plural. El nombre entre llaves tiene que ser el mismo de la ruta: producto/:id.">
+                        <ol class="pasos"><li>Completa el import, el nombre entre llaves y la llamada al hook.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+                        <script type="text/x-jsx">
+                            // App.jsx: <Route path="producto/:id" element={<PaginaProducto />} />
+
+                            import { [[useParams]] } from "react-router";
+
+                            function PaginaProducto({ productos, onAgregar }) {
+                                const { [[id]] } = [[useParams]]();
+
+                                // aquí se arma la ficha de la pieza
+                            }
+                        </script>
+                        <div class="fichas">
+                            <span class="ficha">useParams</span>
+                            <span class="ficha">piezaId</span>
+                            <span class="ficha">useParam</span>
+                            <span class="ficha">id</span>
+                            <span class="ficha">useParams</span>
+                            <span class="ficha">useRoute</span>
+                        </div>
+                        <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                    </div>
+                    <div>
+                        <div class="nota" id="pa-nota">
+                            <h3>Lo que guarda la URL</h3>
+                            <p>Con la dirección <code class="inline">/producto/3</code> y la ruta <code class="inline">producto/:id</code>, React Router guarda el 3 con el nombre que va después de los dos puntos.</p>
+                            <p>El hook devuelve un objeto con ese nombre y su valor.</p>
+                        </div>
+                        <div class="oculto" id="pa-sim">
+                            <div class="pantalla sim">
+                                <div class="pantalla-barra"><i></i><i></i><i></i> <span class="barra-url">localhost:5173<b id="pa-url">/producto/3</b></span></div>
+                                <div class="pantalla-cuerpo columna sim-cuerpo" id="pa-cuerpo"></div>
+                            </div>
+                            <div class="ch-botones sim-botones">
+                                <span class="mini-ayuda">Ir a la dirección:</span>
+                                <button class="btn btn-sec" data-ir-ruta="/producto/3">/producto/3</button>
+                                <button class="btn btn-sec" data-ir-ruta="/producto/7">/producto/7</button>
+                            </div>
+                            <pre class="codigo codigo-chico" id="pa-obj" data-listo="1" style="margin-top:8px"></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 3. EL id ES TEXTO ===================== -->
+        <section class="slide" id="s-texto" data-reto data-emote="advertencia"
+            data-ayuda="Lee las tres líneas de la izquierda. El catálogo guarda el id como número y la URL lo entrega como texto. Elige qué vale producto."
+            data-nova="Paso 3: `useParams` siempre entrega texto. En `/producto/3`, `id` vale `&quot;3&quot;` entre comillas, y en el catálogo el id es el número 3. Predice qué devuelve `find` con esas dos cosas."
+            data-nova-fin="`&quot;3&quot; === 3` da `false`: `===` compara también el tipo y no lanza ningún error. `find` no encuentra nada y devuelve `undefined`. Con `Number(id)` el texto pasa a número y la comparación funciona.">
+            <div class="marco">
+                <span class="etiqueta">PASO 3 · EL ID LLEGA COMO TEXTO</span>
+                <h2>El <code class="inline">id</code> de la URL es texto</h2>
+                <div class="dos-col">
+                    <div>
+                        <pre class="codigo" id="tx-codigo" data-listo="1"></pre>
+                        <div class="consola-log oculto" id="tx-consola" role="log" aria-live="polite"></div>
+                    </div>
+                    <div class="w-quiz reto-caja" id="quiz-tx" data-xp="15">
+                        <ol class="pasos"><li>Lee las tres líneas de código.</li><li>Elige qué vale <code class="inline">producto</code>.</li></ol>
+                        <p class="w-pregunta">El catálogo tiene <code class="inline">{ id: 3, nombre: "Batería de plasma" }</code> y la URL es <code class="inline">/producto/3</code>. ¿Qué vale <code class="inline">producto</code>?</p>
+                        <div class="w-opciones">
+                            <button class="w-opcion" data-ok><code class="inline">undefined</code>: <code class="inline">id</code> es el texto <code class="inline">"3"</code> y <code class="inline">3 === "3"</code> da <code class="inline">false</code></button>
+                            <button class="w-opcion" data-pista="useParams siempre entrega texto, aunque en la URL parezca un número. El 3 de la URL llega como &quot;3&quot;.">La Batería de plasma, porque React Router convierte el <code class="inline">3</code> de la URL en número</button>
+                            <button class="w-opcion" data-pista="=== no lanza error al comparar tipos distintos: solo da false. find recorre todo el arreglo y no encuentra nada.">Un error de React: no se puede comparar un texto con un número</button>
+                            <button class="w-opcion" data-pista="Cuando find no encuentra nada devuelve undefined.">Vale <code class="inline">null</code>, porque <code class="inline">find</code> devuelve <code class="inline">null</code> si ninguna pieza coincide</button>
+                        </div>
+                        <p class="w-explica">La URL entrega texto y el catálogo guarda números. <code class="inline">===</code> los ve distintos y <code class="inline">find</code> devuelve <code class="inline">undefined</code>.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 4. LINK POR PIEZA ===================== -->
+        <section class="slide" id="s-link" data-reto data-emote="recuerda"
+            data-ayuda="Completa el enlace de la tarjeta: la etiqueta de React Router, su prop con la dirección y el id del producto dentro de ${}. Pulsa Comprobar y prueba el catálogo."
+            data-nova="Paso 4: cada tarjeta necesita un enlace a su propia página. Es el `Link` de la semana pasada, con la dirección armada con el id del producto entre comillas invertidas, donde `${ }` mete el valor dentro del texto."
+            data-nova-fin="Para la pieza 3, el enlace queda `to=&quot;/producto/3&quot;`. Al hacer clic cambia la URL sin recargar y React Router pinta `PaginaProducto`, que lee el 3 con `useParams`. Es el Ticket 2 del ejercicio.">
+            <div class="marco">
+                <span class="etiqueta">PASO 4 · UN ENLACE PARA CADA PIEZA</span>
+                <h2>El <code class="inline">Link</code> de cada tarjeta</h2>
+                <div class="col-ancha">
+                    <div class="w-huecos reto-caja" id="huecos-li" data-xp="15"
+                        data-pista="Es un Link, y la dirección va en su prop `to`. El id de la pieza sale del objeto que recibe la tarjeta.">
+                        <ol class="pasos"><li>Completa el enlace de <b>TarjetaProducto</b>: etiqueta (abre y cierra), prop y id.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+                        <script type="text/x-jsx">
+                            // TarjetaProducto.jsx
+                            <article className="tarjeta">
+                                <h3>{producto.nombre}</h3>
+                                <p className="precio">{producto.precio} cr</p>
+                                <[[Link]]
+                                    [[to]]={`/producto/${[[producto.id]]}`}
+                                    className="boton-ficha"
+                                >
+                                    Ver ficha
+                                </[[Link]]>
+                            </article>
+                        </script>
+                        <div class="fichas">
+                            <span class="ficha">href</span>
+                            <span class="ficha">Link</span>
+                            <span class="ficha">id</span>
+                            <span class="ficha">to</span>
+                            <span class="ficha">producto.id</span>
+                            <span class="ficha">Link</span>
+                        </div>
+                        <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                    </div>
+                    <div>
+                        <div class="nota" id="li-nota">
+                            <h3>Qué hay que armar</h3>
+                            <p>Para la pieza 3 el enlace debe llevar a <code class="inline">/producto/3</code>; para la 7, a <code class="inline">/producto/7</code>.</p>
+                            <p>La dirección se calcula con el producto que recibe cada tarjeta.</p>
+                            <p>Con esto, el estado <code class="inline">fichaId</code> y el panel de la ficha encima del catálogo se pueden quitar.</p>
+                        </div>
+                        <div class="oculto" id="li-sim">
+                            <div class="pantalla sim">
+                                <div class="pantalla-barra"><i></i><i></i><i></i> <span class="barra-url">localhost:5173<b id="li-url">/catalogo</b></span></div>
+                                <div class="pantalla-cuerpo columna sim-cuerpo" id="li-cuerpo"></div>
+                            </div>
+                            <p class="mini-ayuda" style="margin-top:6px">Pulsa <b>Ver ficha</b> en una tarjeta y mira la barra de direcciones.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 5. FETCH CON EL id ===================== -->
+        <section class="slide" id="s-fetch" data-reto data-emote="recuerda"
+            data-ayuda="Pon en el hueco la variable que guarda el id de la URL. Después escribe /producto/99 en la barra de la derecha y pulsa Ir."
+            data-nova="Paso 5: el servidor guarda cada ficha en su propia dirección, `/api/fichas/3.json` para la pieza 3. Es el `fetch` con estados de la semana 2; lo nuevo es que la dirección usa el valor de la ruta. Completa el pedido."
+            data-nova-fin="Con `id` valiendo 3, el pedido va a `/api/fichas/3.json`. Si la pieza no existe, el servidor responde 404, `response.ok` es `false` y la página muestra el error. El aviso rojo de la consola lo pone el navegador. Es el Ticket 3.">
+            <div class="marco">
+                <span class="etiqueta">PASO 5 · PEDIR LA FICHA</span>
+                <h2>El <code class="inline">fetch</code> usa el dato de la URL</h2>
+                <div class="col-ancha">
+                    <div class="w-huecos reto-caja" id="huecos-fe" data-xp="15"
+                        data-pista="La variable es la que sacaste de useParams en el paso 2. Dentro de ${ } va sin comillas.">
+                        <ol class="pasos"><li>Pon en el hueco el dato de la URL que arma la dirección de la ficha.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+                        <script type="text/x-jsx">
+                            const { id } = useParams();   // más estados: como en la semana 2
+                            async function cargarFicha() {
+                                setCargando(true);
+                                setError("");
+                                try {
+                                    const response = await fetch(`/api/fichas/${[[id]]}.json`);
+                                    if (!response.ok) throw new Error(`El servidor respondió ${response.status}`);
+                                    setFicha(await response.json());
+                                } catch (e) { setError(e.message); }
+                                finally { setCargando(false); }
+                            }
+                            useEffect(() => { cargarFicha(); }, []);   // [] por ahora: el paso 6 lo revisa
+                        </script>
+                        <div class="fichas">
+                            <span class="ficha">id</span>
+                            <span class="ficha">"id"</span>
+                            <span class="ficha">ficha.id</span>
+                            <span class="ficha">productos</span>
+                        </div>
+                        <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                    </div>
+                    <div>
+                        <div class="nota" id="fe-nota">
+                            <h3>Una ficha por dirección</h3>
+                            <p><code class="inline">/api/fichas/3.json</code> trae la ficha de la pieza 3. <code class="inline">/api/fichas/7.json</code>, la de la 7.</p>
+                            <p>El servidor tiene fichas del 1 al 8.</p>
+                        </div>
+                        <div class="reto-caja reto-texto tarea oculto" id="reto-fe" data-xp="10" style="margin:0">
+                            <ol class="pasos">
+                                <li>Escribe <b>/producto/99</b> en la barra de direcciones y pulsa <b>Ir</b>.</li>
+                                <li>Mira la pantalla y la consola.</li>
+                            </ol>
+                            <div class="pantalla sim">
+                                <div class="pantalla-barra"><i></i><i></i><i></i> <span class="barra-url">localhost:5173<input type="text" id="fe-input" value="/producto/3" aria-label="Dirección" spellcheck="false" autocomplete="off" data-guia="escribe /producto/99"></span><button class="btn boton-ir" id="fe-ir" data-guia="pulsa Ir">Ir</button></div>
+                                <div class="pantalla-cuerpo columna sim-cuerpo" id="fe-cuerpo"></div>
+                            </div>
+                            <div class="consola-log" id="fe-consola" role="log" aria-live="polite"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 6. DEPENDENCIA [id] ===================== -->
+        <section class="slide" id="s-dep" data-reto data-emote="oops"
+            data-ayuda="Pulsa Link pieza 3 y luego Link pieza 4. Mira la barra de direcciones y el nombre de la ficha. Después completa las dependencias del efecto."
+            data-nova="Paso 6: pulsa el enlace de la pieza 3 y luego el de la pieza 4. Mira la barra de direcciones y el nombre de la ficha. El efecto lleva `[]`, como lo dejamos en el paso anterior."
+            data-nova-fin="Con `[id]`, el efecto vuelve a correr cada vez que cambia el id. Prueba otra vez: pulsa la pieza 3 y la 4, y cada enlace pide su ficha. Esto es parte del Ticket 3 del ejercicio.">
+            <div class="marco">
+                <span class="etiqueta">PASO 6 · LAS DEPENDENCIAS DEL EFECTO</span>
+                <h2>Cambia la URL y la ficha no cambia</h2>
+                <div class="dos-col">
+                    <div class="reto-caja reto-texto tarea" id="reto-dep" data-xp="10" style="margin:0">
+                        <ol class="pasos">
+                            <li>Pulsa <b>Link · pieza 3</b> y espera la ficha.</li>
+                            <li>Pulsa <b>Link · pieza 4</b> y compara la barra con la ficha.</li>
+                        </ol>
+                        <div class="pantalla sim">
+                            <div class="pantalla-barra"><i></i><i></i><i></i> <span class="barra-url">localhost:5173<b id="dp-url">/catalogo</b></span></div>
+                            <div class="mt-enc">
+                                <span class="mt-marca">Mercado Orbital</span>
+                                <span class="mt-nav">
+                                    <a href="/producto/3" class="mt-enlace" id="dp-l3" data-guia="1 · pulsa la pieza 3">Link · pieza 3</a>
+                                    <a href="/producto/4" class="mt-enlace" id="dp-l4" data-guia="2 · ahora la pieza 4">Link · pieza 4</a>
+                                </span>
+                            </div>
+                            <div class="pantalla-cuerpo columna sim-cuerpo" id="dp-cuerpo"></div>
+                        </div>
+                        <div class="consola-log red" id="dp-red" role="log" aria-live="polite"></div>
+                        <p class="listo-cuando">la barra dice /producto/4 y la ficha sigue en la pieza 3.</p>
+                    </div>
+                    <div>
+                        <pre class="codigo codigo-chico" id="dp-codigo" data-listo="1"></pre>
+                        <div class="w-huecos reto-caja oculto" id="huecos-dp" data-xp="15"
+                            data-pista="El efecto tiene que volver a correr cuando cambia el id de la URL, y solo entonces: el arreglo lleva ese dato.">
+                            <ol class="pasos"><li>Completa las dependencias para que el efecto corra otra vez cuando cambie el id.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+                            <script type="text/x-jsx">
+                                useEffect(() => {
+                                    cargarFicha();
+                                }, [[@arr]]);
+                            </script>
+                            <div class="fichas">
+                                <span class="ficha">[]</span>
+                                <span class="ficha">[ficha]</span>
+                                <span class="ficha">[id]</span>
+                                <span class="ficha">[productos]</span>
+                                <span class="ficha">[cargando]</span>
+                            </div>
+                            <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 7. find Y Number ===================== -->
+        <section class="slide" id="s-find" data-reto data-emote="tip"
+            data-ayuda="Completa los dos huecos: el método que devuelve una sola pieza y la conversión del id de la URL a número. Pulsa Comprobar."
+            data-nova="Paso 7: la ficha no trae precio ni categoría; eso está en `productos`, la lista que llega por props. Se busca la pieza con el mismo id, y el id de la URL es texto. Completa la línea."
+            data-nova-fin="Con `Number(id)` la comparación funciona. Si abres `/producto/3` directo, el catálogo puede tardar y `producto` vale `undefined` un momento: por eso el precio va con `&&`. Es el Ticket 3 del ejercicio.">
+            <div class="marco">
+                <span class="etiqueta">PASO 7 · EL PRECIO SALE DEL CATÁLOGO</span>
+                <h2>Buscar la pieza en <code class="inline">productos</code></h2>
+                <div class="col-ancha">
+                    <div class="w-huecos reto-caja" id="huecos-fi" data-xp="15"
+                        data-pista="find devuelve una sola pieza (filter devuelve un arreglo). Y el id del catálogo es un número, así que el de la URL se convierte.">
+                        <ol class="pasos"><li>Completa el método que devuelve <b>una</b> pieza y el id convertido a número.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+                        <script type="text/x-jsx">
+                            const { id } = useParams();
+                            const producto = productos.[[find]]((p) => p.id === [[Number(id)]]);
+
+                            // ficha, cargando y error, como antes
+                            return (
+                                <article className="ficha-pagina">
+                                    <h2>{ficha.nombre}</h2>
+                                    <p>Fabricante: {ficha.fabricante}</p>
+                                    {producto && <p className="precio">{producto.precio} cr</p>}
+                                </article>
+                            );
+                        </script>
+                        <div class="fichas">
+                            <span class="ficha">filter</span>
+                            <span class="ficha">id</span>
+                            <span class="ficha">Number(id)</span>
+                            <span class="ficha">find</span>
+                            <span class="ficha">map</span>
+                            <span class="ficha">String(id)</span>
+                        </div>
+                        <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                    </div>
+                    <div>
+                        <div class="nota" id="fi-nota">
+                            <h3>Dos fuentes de datos</h3>
+                            <p>La ficha viene del servidor: nombre, fabricante, stock. El precio y la categoría están en la lista del catálogo.</p>
+                            <p>La página cruza las dos con el mismo id.</p>
+                        </div>
+                        <div class="oculto" id="fi-sim">
+                            <div class="pantalla sim">
+                                <div class="pantalla-barra"><i></i><i></i><i></i> <span class="barra-url">localhost:5173<b>/producto/3</b></span></div>
+                                <div class="pantalla-cuerpo columna sim-cuerpo" id="fi-cuerpo"></div>
+                            </div>
+                            <div class="ch-botones sim-botones">
+                                <button class="btn btn-sec" id="fi-abrir">Abrir /producto/3 directo</button>
+                                <span class="chip-servidor" id="fi-chip">producto: undefined</span>
+                            </div>
+                            <p class="mini-ayuda" style="margin-top:6px">Pulsa el botón y mira el primer segundo: ¿cuándo aparece el precio?</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 8. useNavigate ===================== -->
+        <section class="slide" id="s-navegar" data-reto data-emote="idea"
+            data-ayuda="Completa el hook (import y llamada) y la dirección del catálogo con la barra inicial y entre comillas. Después elige el botón que retrocede una página al hacer clic."
+            data-nova="Paso 8: `Link` sirve cuando el cliente hace clic para ir a otra página. Si antes hay que hacer algo, como agregar al carrito, la navegación se pide desde el código con `useNavigate`. Completa el botón."
+            data-nova-fin="`navigate(&quot;/catalogo&quot;)` lleva al catálogo después de `onAgregar`. `navigate(-1)` retrocede una página, como la flecha del navegador. Siempre se llama dentro de una función que corre en el evento. Es el Ticket 4.">
+            <div class="marco">
+                <span class="etiqueta">PASO 8 · NAVEGAR DESDE EL CÓDIGO</span>
+                <h2>Cambiar de página después de una acción</h2>
+                <div class="col-ancha">
+                    <div class="w-huecos reto-caja" id="huecos-na" data-xp="15"
+                        data-pista="El hook se llama useNavigate y devuelve una función. La dirección del catálogo va entre comillas y con la barra inicial: &quot;/catalogo&quot;.">
+                        <ol class="pasos"><li>Completa el hook y la dirección a la que lleva el botón.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+                        <script type="text/x-jsx">
+                            import { [[useNavigate]] } from "react-router";
+                            function PaginaProducto({ productos, onAgregar }) {
+                                const navigate = [[useNavigate]]();   // ficha y producto, como antes
+                                return (
+                                    <button onClick={() => {
+                                        onAgregar(producto);
+                                        navigate([["/catalogo"]]);
+                                    }}>Agregar y seguir comprando</button>
+                                );
+                            }
+                        </script>
+                        <div class="fichas">
+                            <span class="ficha">"catalogo"</span>
+                            <span class="ficha">useNavigation</span>
+                            <span class="ficha">useNavigate</span>
+                            <span class="ficha">-1</span>
+                            <span class="ficha">"/catalogo"</span>
+                            <span class="ficha">useNavigate</span>
+                        </div>
+                        <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                    </div>
+                    <div>
+                        <div class="nota" id="na-nota">
+                            <h3>Link y navigate</h3>
+                            <p><code class="inline">Link</code> navega cuando el cliente hace clic en él.</p>
+                            <p><code class="inline">navigate</code> es una función: se llama cuando el código lo decide, por ejemplo después de agregar al carrito.</p>
+                        </div>
+                        <div class="w-quiz reto-caja oculto" id="quiz-na" data-xp="15">
+                            <ol class="pasos"><li>Lee los cuatro botones y elige el que retrocede una página cuando el cliente hace clic.</li></ol>
+                            <p class="w-pregunta">¿Cuál botón retrocede una página cuando el cliente hace clic?</p>
+                            <div class="w-opciones">
+                                <button class="w-opcion" data-ok><code class="inline">onClick={() =&gt; navigate(-1)}</code></button>
+                                <button class="w-opcion" data-pista="Así navigate(-1) se ejecuta al pintar el botón, antes de cualquier clic, y onClick recibe lo que devuelve navigate en vez de una función. La consola avisa: You should call navigate() in a React.useEffect()."><code class="inline">onClick={navigate(-1)}</code></button>
+                                <button class="w-opcion" data-pista="Con comillas, &quot;-1&quot; es una dirección de texto y no retrocede. El paso atrás es el número -1, sin comillas."><code class="inline">onClick={() =&gt; navigate("-1")}</code></button>
+                                <button class="w-opcion" data-pista="La flecha devuelve la función navigate pero nunca la llama. Falta el paréntesis con el argumento."><code class="inline">onClick={() =&gt; navigate}</code></button>
+                            </div>
+                            <p class="w-explica"><code class="inline">navigate(-1)</code> va dentro de una función flecha: se ejecuta con el clic. Si se llama al pintar, fuera del clic, la consola avisa.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 9. useSearchParams ===================== -->
+        <section class="slide" id="s-busqueda" data-reto data-emote="tip"
+            data-ayuda="Completa los tres huecos: el hook de los parámetros de búsqueda, el método que lee uno y el objeto que fija orden=precio. Después responde la pregunta."
+            data-nova="Paso 9: después del `?` van los parámetros de búsqueda, como `/catalogo?orden=precio`. Sirven para filtros y orden, y se leen y cambian con `useSearchParams`. Completa la página del catálogo."
+            data-nova-fin="`get(&quot;orden&quot;)` da `&quot;precio&quot;` si la URL lo trae y `null` si no. `setSearchParams` cambia la URL sin recargar. `setSearchParams({})` borra el parámetro. Esto vuelve en la tarea: filtrar por categoría con `/catalogo?categoria=Energía`.">
+            <div class="marco">
+                <span class="etiqueta">PASO 9 · PARÁMETROS DE BÚSQUEDA</span>
+                <h2>Filtros y orden en la URL</h2>
+                <div class="col-ancha">
+                    <div class="w-huecos reto-caja" id="huecos-bu" data-xp="15"
+                        data-pista="Lo que va después del ? se lee con useSearchParams. Un URLSearchParams se lee con get y se cambia con setSearchParams.">
+                        <ol class="pasos"><li>Completa el hook, el método que lee <b>orden</b> y el objeto que lo fija en <b>precio</b>.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+                        <script type="text/x-jsx">
+                            // dentro de PaginaCatalogo({ productos, ... })
+                            const [searchParams, setSearchParams] = [[useSearchParams]]();
+                            const orden = searchParams.[[get]]("orden");
+                            const lista = orden === "precio"
+                                ? [...productos].sort((a, b) => a.precio - b.precio)
+                                : productos;
+                            // y en el JSX de la página:
+                            <button onClick={() =>
+                                setSearchParams([[{ orden: "precio" }]])}>
+                                Más baratos primero
+                            </button>
+                        </script>
+                        <div class="fichas">
+                            <span class="ficha">useSearchParams</span>
+                            <span class="ficha">useParams</span>
+                            <span class="ficha">get</span>
+                            <span class="ficha">{ precio: "orden" }</span>
+                            <span class="ficha">read</span>
+                            <span class="ficha">{ orden: "precio" }</span>
+                        </div>
+                        <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                    </div>
+                    <div>
+                        <div class="nota" id="bu-nota">
+                            <h3>Después del signo ?</h3>
+                            <p>En <code class="inline">/catalogo?orden=precio</code>, la ruta es <code class="inline">/catalogo</code> y el parámetro es <code class="inline">orden</code> con valor <code class="inline">precio</code>.</p>
+                            <p>Quien abre ese enlace ve el catálogo igual de ordenado.</p>
+                            <p><code class="inline">[...productos]</code> copia el arreglo antes de <code class="inline">sort</code>, porque <code class="inline">sort</code> cambia el arreglo original.</p>
+                        </div>
+                        <div class="w-quiz reto-caja oculto" id="quiz-bu" data-xp="15">
+                            <ol class="pasos">
+                                <li>Pulsa los dos botones, mira la barra y elige la respuesta.</li>
+                            </ol>
+                            <div class="pantalla sim">
+                                <div class="pantalla-barra"><i></i><i></i><i></i> <span class="barra-url">localhost:5173<b id="bu-url">/catalogo</b></span></div>
+                                <div class="pantalla-cuerpo columna sim-cuerpo" id="bu-cuerpo"></div>
+                            </div>
+                            <div class="ch-botones sim-botones">
+                                <button class="btn btn-sec" id="bu-precio" data-guia="1 · más baratos primero">Más baratos primero</button>
+                                <button class="btn btn-sec" id="bu-sin" data-guia="2 · sin orden">Sin orden</button>
+                            </div>
+                            <p class="w-pregunta">Con <code class="inline">/catalogo</code> sin <code class="inline">?</code>, ¿qué pasa?</p>
+                            <div class="w-opciones">
+                                <button class="w-opcion" data-ok><code class="inline">get("orden")</code> da <code class="inline">null</code> y el catálogo se pinta sin ordenar</button>
+                                <button class="w-opcion" data-pista="A diferencia de :id, un parámetro de búsqueda es opcional: la ruta coincide con o sin ?. Por eso el catálogo se pinta igual.">La ruta no coincide y se pinta <code class="inline">PaginaNoEncontrada</code>, porque falta <code class="inline">orden</code></button>
+                                <button class="w-opcion" data-pista="Si el parámetro no está en la URL, get devuelve null si el parámetro falta."><code class="inline">get("orden")</code> da <code class="inline">""</code> y el catálogo se pinta ordenado por precio</button>
+                                <button class="w-opcion" data-pista="get no lanza error cuando falta el parámetro: devuelve null. La página sigue pintándose.">React lanza un error porque <code class="inline">searchParams.get</code> no encontró <code class="inline">orden</code></button>
+                            </div>
+                            <p class="w-explica">Sin el parámetro, <code class="inline">get</code> devuelve <code class="inline">null</code>: <code class="inline">orden === "precio"</code> es falso y la lista queda como llegó.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== FINAL ===================== -->
+        <section class="slide" id="s-final" data-final data-emote="celebra"
+            data-nova="¡Misión completa! En el ejercicio MO-401 aplicas esto al Mercado Orbital 4.0: la ruta `producto/:id` con `useParams`, un `Link` en cada tarjeta, el `fetch` de la ficha con `[id]` y el botón Agregar y seguir comprando con `useNavigate`. En la tarea filtras con `useSearchParams`.">
+            <div class="marco final">
+                <span class="etiqueta">MISIÓN COMPLETA</span>
+                <h2>Rutas con datos</h2>
+                <div class="final-estrellas"></div>
+                <div class="final-xp"></div>
+                <p class="mini-ayuda" style="margin:2px 0 0">Tiempo: <b data-tiempo-final>0:00</b></p>
+                <a class="btn" href="../../index.html" style="text-decoration:none;display:inline-block;margin-top:10px">← Volver al hangar</a>
+                <p class="receta-titulo">Tu lista de repaso para el ejercicio de la semana</p>
+                <div class="checklist">
+                    <div title="Volver a este paso" data-ir="s-ruta">1 · <code class="inline">path="producto/:id"</code>: una sola ruta para todas las piezas.</div>
+                    <div title="Volver a este paso" data-ir="s-params">2 · <code class="inline">const { id } = useParams();</code> con el nombre de la ruta.</div>
+                    <div title="Volver a este paso" data-ir="s-texto">3 · <code class="inline">useParams</code> da texto: <code class="inline">"3" === 3</code> es falso.</div>
+                    <div title="Volver a este paso" data-ir="s-link">4 · <code class="inline">&lt;Link to={`/producto/${producto.id}`}&gt;</code> en cada tarjeta.</div>
+                    <div title="Volver a este paso" data-ir="s-fetch">5 · <code class="inline">fetch(`/api/fichas/${id}.json`)</code>; un 404 muestra el error.</div>
+                    <div title="Volver a este paso" data-ir="s-dep">6 · <code class="inline">[id]</code> para que el efecto corra al cambiar de pieza.</div>
+                    <div title="Volver a este paso" data-ir="s-find">7 · <code class="inline">find((p) =&gt; p.id === Number(id))</code> y el precio con <code class="inline">&amp;&amp;</code>.</div>
+                    <div title="Volver a este paso" data-ir="s-navegar">8 · <code class="inline">navigate("/catalogo")</code> dentro del <code class="inline">onClick</code>, con función flecha.</div>
+                    <div title="Volver a este paso" data-ir="s-busqueda">9 · <code class="inline">useSearchParams</code>: <code class="inline">get</code> lee y <code class="inline">setSearchParams</code> cambia la URL.</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="nova-dock">
+        <div class="nova-retrato"></div>
+        <div class="nova-globo"><b>NOVA</b><p class="nova-texto"></p></div>
+        <div class="nav">
+            <button class="btn btn-sec nav-anterior" aria-label="Slide anterior">←</button>
+            <button class="btn btn-sec nav-pista" hidden>Pista</button>
+            <button class="btn nav-siguiente">Siguiente →</button>
+        </div>
+    </footer>
+</div>
+
+<script src="../../assets/vendor/three.min.js"></script>
+<script src="../../assets/js/fondo-espacio.js"></script>
+<script src="../../assets/js/audio.js"></script>
+<script src="../../assets/js/motor.js"></script>
+<script src="../../assets/js/guia.js"></script>
+<script src="mision.js"></script>
