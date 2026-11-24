@@ -128,7 +128,7 @@
         <section class="slide" id="s-rutas" data-reto data-emote="idea"
             data-ayuda="Pon una ficha en cada hueco y pulsa Comprobar. La Route del catálogo necesita su dirección, /catalogo, y el JSX que se pinta."
             data-nova="Paso 2: cada página es una `Route` con un `path` (la dirección) y un `element` (el JSX que se pinta ahí). `Routes` revisa la URL y pinta solo la `Route` que coincide. Completa la ruta del catálogo."
-            data-nova-fin="En `/` se pinta `PaginaInicio` y en `/catalogo`, `PaginaCatalogo`. Las props van dentro del JSX de `element`, como siempre. El estado y el `fetch` siguen en `App`. Prueba las dos direcciones.">
+            data-nova-fin="En `/` se pinta `PaginaInicio` (con los repuestos destacados) y en `/catalogo`, `PaginaCatalogo`. Las props van dentro del JSX de `element`; el estado y el `fetch` siguen en `App`. En el ejercicio cada página recibe seis props, aquí se muestra solo `productos`.">
             <div class="marco">
                 <span class="etiqueta">PASO 2 · ROUTES Y ROUTE</span>
                 <h2>Una <code class="inline">Route</code> por página</h2>
@@ -141,7 +141,7 @@
 
                             // App.jsx, dentro del return:
                             <Routes>
-                                <Route path="/" element={<PaginaInicio />} />
+                                <Route path="/" element={<PaginaInicio productos={productos} />} />
                                 <Route
                                     [[path]]="[[/catalogo]]"
                                     [[element]]={<PaginaCatalogo productos={productos} />}
@@ -350,7 +350,7 @@
                         <script type="text/x-jsx">
                             <Routes>
                                 <Route [[element]]={<LayoutTienda totalUnidades={totalUnidades} />}>
-                                    <Route [[index]] element={<PaginaInicio />} />
+                                    <Route [[index]] element={<PaginaInicio productos={productos} />} />
                                     <Route
                                         path="[[catalogo]]"
                                         element={<PaginaCatalogo productos={productos} />}
@@ -415,8 +415,8 @@
                         <ol class="pasos"><li>Completa la ruta que atrapa cualquier dirección.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
                         <script type="text/x-jsx">
                             <Route element={<LayoutTienda totalUnidades={totalUnidades} />}>
-                                <Route index element={<PaginaInicio />} />
-                                <Route path="catalogo" element={<PaginaCatalogo />} />
+                                <Route index element={<PaginaInicio productos={productos} />} />
+                                <Route path="catalogo" element={<PaginaCatalogo productos={productos} />} />
                                 <Route path="taller" element={<PaginaTaller />} />
                                 <Route path="[[*]]" element={<[[PaginaNoEncontrada]] />} />
                             </Route>
@@ -489,7 +489,7 @@
                         <script type="text/x-jsx" class="codigo-chico">
                             <Routes>
                                 <Route element={<LayoutTienda totalUnidades={totalUnidades} />}>
-                                    <Route index element={<PaginaInicio />} />
+                                    <Route index element={<PaginaInicio productos={productos} />} />
                                     {/* catalogo, taller y * */}
                                 </Route>
 

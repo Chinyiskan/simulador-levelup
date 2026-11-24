@@ -97,7 +97,7 @@ Array.prototype.forEach.call(document.querySelectorAll(".w-quiz"), function (q) 
 //  - sin ruta que coincida no se pinta nada (ni el layout) y la consola avisa;
 //  - un layout sin Outlet se ve, pero la página hija no.
 var PAGINAS = {
-    "/": { nombre: "PaginaInicio", titulo: "Bienvenido al puesto de Nova", texto: "Repuestos revisados uno por uno en el hangar. Si algo falla, Kuma lo arregla." },
+    "/": { nombre: "PaginaInicio", titulo: "Bienvenido al puesto de Nova", texto: "Repuestos revisados uno por uno en el hangar. Si algo falla, Kuma lo arregla.", destacados: ["Motor de iones", "Escudo deflector", "Batería de plasma", "Casco de piloto"] },
     "/catalogo": { nombre: "PaginaCatalogo", titulo: "Catálogo", chips: ["Motor de iones", "Escudo deflector", "Batería de plasma", "Casco de piloto"] },
     "/taller": { nombre: "PaginaTaller", titulo: "Taller de Kuma", texto: "Kuma repara piezas mientras esperas." },
     "*": { nombre: "PaginaNoEncontrada", titulo: "Esta sección no existe en la estación", texto: "Revisa la dirección o vuelve al mostrador de Nova." }
@@ -115,6 +115,12 @@ function paginaEl(ruta, existe) {
         d.appendChild(l);
     } else {
         d.appendChild(crear("p", "", p.texto));
+        if (p.destacados) {
+            d.appendChild(crear("small", "mt-nombre", "Repuestos destacados"));
+            var ld = crear("div", "lista-cat");
+            p.destacados.forEach(function (c) { ld.appendChild(crear("span", "chip-cat", c)); });
+            d.appendChild(ld);
+        }
     }
     return d;
 }
