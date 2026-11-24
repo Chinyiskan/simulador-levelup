@@ -1,6 +1,7 @@
 // ============================================================
 //  Misión M2 · Semana 3 — Múltiples vistas
-//  El Mercado Orbital pasa de una pantalla a una app con páginas:
+//  El tablero de la Estación Umbral pasa de una pantalla a una app con páginas
+//  (app de ejemplo: el ejercicio se hace sobre el Mercado Orbital):
 //  BrowserRouter, Routes y Route, Link y NavLink, layout con Outlet,
 //  rutas hijas, la 404 con "*", pages/ y components/, layout por
 //  sección y la prop end de NavLink.
@@ -89,7 +90,7 @@ Array.prototype.forEach.call(document.querySelectorAll(".w-quiz"), function (q) 
     ayudaQuiz(q);
 });
 
-// ---------- La tienda en la pantalla de la nave ----------
+// ---------- El tablero en la pantalla de la nave ----------
 // Reglas de React Router 7 que simulan las demos (verificadas en 7.18.5):
 //  - sin BrowserRouter, Routes lanza el error de useRoutes y la pantalla queda en blanco;
 //  - se pinta la Route cuyo path coincide con la dirección;
@@ -97,12 +98,12 @@ Array.prototype.forEach.call(document.querySelectorAll(".w-quiz"), function (q) 
 //  - sin ruta que coincida no se pinta nada (ni el layout) y la consola avisa;
 //  - un layout sin Outlet se ve, pero la página hija no.
 var PAGINAS = {
-    "/": { nombre: "PaginaInicio", titulo: "Bienvenido al puesto de Nova", texto: "Repuestos revisados uno por uno en el hangar. Si algo falla, Kuma lo arregla.", destacados: ["Motor de iones", "Escudo deflector", "Batería de plasma", "Casco de piloto"] },
-    "/catalogo": { nombre: "PaginaCatalogo", titulo: "Catálogo", chips: ["Motor de iones", "Escudo deflector", "Batería de plasma", "Casco de piloto"] },
-    "/taller": { nombre: "PaginaTaller", titulo: "Taller de Kuma", texto: "Kuma repara piezas mientras esperas." },
-    "*": { nombre: "PaginaNoEncontrada", titulo: "Esta sección no existe en la estación", texto: "Revisa la dirección o vuelve al mostrador de Nova." }
+    "/": { nombre: "PaginaInicio", titulo: "Tablero de la Estación Umbral", texto: "Lo que pasa hoy en el Hangar 3, en una sola vista.", destacados: ["Revisar la antena", "Cargar combustible"] },
+    "/misiones": { nombre: "PaginaMisiones", titulo: "Misiones", chips: ["Revisar la antena", "Cargar combustible", "Limpiar filtros", "Calibrar el radar"] },
+    "/tripulacion": { nombre: "PaginaTripulacion", titulo: "Tripulación", texto: "Nova y Kuma están de turno en el Hangar 3." },
+    "*": { nombre: "PaginaPerdida", titulo: "Esa dirección no existe en el tablero", texto: "Revisa la dirección o vuelve al inicio." }
 };
-var MENU = [["/", "Inicio"], ["/catalogo", "Catálogo"], ["/taller", "Taller"]];
+var MENU = [["/", "Inicio"], ["/misiones", "Misiones"], ["/tripulacion", "Tripulación"]];
 
 function paginaEl(ruta, existe) {
     var p = PAGINAS[existe === false ? "*" : ruta] || PAGINAS["*"];
@@ -116,7 +117,7 @@ function paginaEl(ruta, existe) {
     } else {
         d.appendChild(crear("p", "", p.texto));
         if (p.destacados) {
-            d.appendChild(crear("small", "mt-nombre", "Repuestos destacados"));
+            d.appendChild(crear("small", "mt-nombre", "Misiones de hoy"));
             var ld = crear("div", "lista-cat");
             p.destacados.forEach(function (c) { ld.appendChild(crear("span", "chip-cat", c)); });
             d.appendChild(ld);
@@ -125,10 +126,10 @@ function paginaEl(ruta, existe) {
     return d;
 }
 
-// Encabezado de la tienda: marca, menú de NavLink (activo = dirección exacta) y carrito
+// Encabezado del tablero: marca y menú de NavLink (activo = dirección exacta)
 function encabezadoEl(ruta, alIr) {
     var enc = crear("div", "mt-enc");
-    enc.appendChild(crear("span", "mt-marca", "Mercado Orbital"));
+    enc.appendChild(crear("span", "mt-marca", "Estación Umbral"));
     var nav = crear("span", "mt-nav");
     MENU.forEach(function (m) {
         var a = crear("a", "mt-enlace" + (m[0] === ruta ? " active" : ""), m[1]);
@@ -160,7 +161,7 @@ function pintarVista(cuerpo, consola, ruta, cfg) {
     if (!cfg.layout || cfg.outlet !== false) cuerpo.appendChild(paginaEl(r, existe));
 }
 
-// React Router compara sin distinguir mayúsculas y sin la barra final ("/Catalogo" y "/catalogo/" pintan el catálogo)
+// React Router compara sin distinguir mayúsculas y sin la barra final ("/Misiones" y "/misiones/" pintan la misma página)
 function normRuta(d) { return d.toLowerCase().replace(/(.)\/$/, "$1"); }
 
 // Dirección de la barra del navegador falso
@@ -221,13 +222,13 @@ Motor.al("s-router", function (slide, api) {
 Motor.al("s-rutas", function (slide, api) {
     var w = $("huecos-ru");
     var cuerpo = $("ru-cuerpo");
-    var cfg = { router: true, rutas: ["/", "/catalogo"], layout: false };
+    var cfg = { router: true, rutas: ["/", "/misiones"], layout: false };
     var ruta = "/";
 
     pistasPorFicha(w, {
         "to": "`to` es la prop de `Link` y `NavLink`. La `Route` usa `path` para la dirección.",
         "component": "`component` es de versiones viejas de React Router. En la 7, la `Route` recibe `element` con el JSX ya escrito.",
-        "/productos": "El catálogo debe abrirse en `/catalogo`. Revisa la dirección del paso 1."
+        "/mision": "La página debe abrirse en `/misiones`, como dice el paso 1."
     });
 
     function ir(r) { ruta = r; ponerUrl($("ru-url"), r); pintarVista(cuerpo, null, r, cfg); }
@@ -253,8 +254,8 @@ Motor.al("s-link", function (slide, api) {
     pintarCodigo(api, $("li-codigo"), [
         "import { Link } from \"react-router\";",
         "<nav>",
-        "    <a href=\"/catalogo\">Catálogo</a>",
-        "    <Link to=\"/taller\">Taller</Link>",
+        "    <a href=\"/misiones\">Misiones</a>",
+        "    <Link to=\"/tripulacion\">Tripulación</Link>",
         "</nav>"
     ]);
 
@@ -270,12 +271,12 @@ Motor.al("s-link", function (slide, api) {
             api.sonar("ok");
             api.hecha(reto);
             quiz.classList.remove("oculto");
-            api.hablar("Con a href el carrito volvió a 0 y con Link siguió igual. Ahora responde por qué.", "tip");
+            api.hablar("Con a href el contador volvió a 0 y con Link siguió igual. Ahora responde por qué.", "tip");
         }
     }
-    function sinRepuestos() {
+    function sinGuardadas() {
         if (n > 0) return false;
-        api.retro(reto, "Agrega al menos un repuesto antes de pulsar el enlace: así ves qué pasa con el carrito.", "tip");
+        api.retro(reto, "Guarda al menos una misión antes de pulsar el enlace: así ves qué pasa con el contador.", "tip");
         return true;
     }
 
@@ -289,7 +290,7 @@ Motor.al("s-link", function (slide, api) {
     });
     $("li-a").addEventListener("click", function (e) {
         e.preventDefault();
-        if (ocupado || sinRepuestos()) return;
+        if (ocupado || sinGuardadas()) return;
         ocupado = true;
         api.sonar("clic");
         pantalla.classList.add("recargando");
@@ -298,20 +299,20 @@ Motor.al("s-link", function (slide, api) {
             pantalla.classList.remove("recargando");
             n = 0;
             carrito.textContent = "0";
-            pagina("/catalogo");
+            pagina("/misiones");
             ocupado = false;
             vioA = true;
             // La guía vuelve al botón: hay que agregar de nuevo antes de probar Link
             agregar.removeAttribute("data-usado");
-            agregar.setAttribute("data-guia", "agrega otro repuesto");
+            agregar.setAttribute("data-guia", "guarda otra misión");
             revisar();
         }, 700);
     });
     $("li-link").addEventListener("click", function (e) {
         e.preventDefault();
-        if (ocupado || sinRepuestos()) return;
+        if (ocupado || sinGuardadas()) return;
         api.sonar("clic");
-        pagina("/taller");   // Link cambia la URL sin recargar: el estado sigue en memoria
+        pagina("/tripulacion");   // Link cambia la URL sin recargar: el estado sigue en memoria
         vioLink = true;
         revisar();
     });
@@ -350,7 +351,7 @@ Motor.al("s-navlink", function (slide, api) {
             ruta = a.dataset.to;
             vistas[ruta] = true;
             pintar();
-            if (vistas["/catalogo"] && vistas["/taller"] && !reto.classList.contains("hecha")) {
+            if (vistas["/misiones"] && vistas["/tripulacion"] && !reto.classList.contains("hecha")) {
                 api.sonar("ok");
                 api.hecha(reto);
             }
@@ -359,7 +360,7 @@ Motor.al("s-navlink", function (slide, api) {
 
     alResolver(quiz, function () {
         reto.classList.remove("oculto");
-        api.hablar("Ya está. Ahora compruébalo: pulsa Catálogo y Taller en el menú y mira qué línea recibe `active`.", "tip");
+        api.hablar("Ya está. Ahora compruébalo: pulsa Misiones y Tripulación en el menú y mira qué línea recibe `active`.", "tip");
     });
 });
 
@@ -381,7 +382,7 @@ Motor.al("s-layout", function (slide, api) {
 Motor.al("s-hijas", function (slide, api) {
     var w = $("huecos-hi");
     var cuerpo = $("hi-cuerpo");
-    var cfg = { router: true, rutas: ["/", "/catalogo", "/taller"], layout: true, estrella: false };
+    var cfg = { router: true, rutas: ["/", "/misiones", "/tripulacion"], layout: true, estrella: false };
     var ruta = "/";
 
     pistasPorFicha(w, {
@@ -406,7 +407,7 @@ Motor.al("s-404", function (slide, api) {
     var cuerpo = $("nf-cuerpo");
     var consola = $("nf-consola");
     var input = $("nf-input");
-    var cfg = { router: true, rutas: ["/", "/catalogo", "/taller"], layout: true, estrella: false };
+    var cfg = { router: true, rutas: ["/", "/misiones", "/tripulacion"], layout: true, estrella: false };
     var ruta = "/";
 
     pistasPorFicha(w, {
@@ -443,7 +444,25 @@ Motor.al("s-404", function (slide, api) {
     });
 });
 
-// ---------- Paso 8: pages y components ----------
+// ---------- Paso 8: depurar ----------
+Motor.al("s-depura", function (slide, api) {
+    var quiz = $("quiz-dp");
+    var quiz2 = $("quiz-dp2");
+    var cuerpo = $("dp-cuerpo");
+    var cfg = { router: true, rutas: ["/", "/misiones", "/tripulacion"], layout: true, outlet: false, estrella: false };
+    function ir(r) { ponerUrl($("dp-url"), r); pintarVista(cuerpo, $("dp-consola"), r, cfg); }
+    cfg.alIr = function (r) { api.sonar("clic"); ir(r); };
+    ir("/");
+    alResolver(quiz, function () {
+        cfg.outlet = true;
+        ir("/misiones");
+        api.hablar("Con `Outlet` la página entra en el hueco. Ahora el otro fallo: dos encabezados.", "tip");
+        // La primera pregunta se retira para que la segunda quepa sin scroll
+        setTimeout(function () { quiz.classList.add("oculto"); quiz2.classList.remove("oculto"); }, 1500);
+    });
+});
+
+// ---------- Paso 9: pages y components ----------
 Motor.al("s-carpetas", function (slide, api) {
     var w = slide.querySelector(".w-clasificar");
     alResolver(w, function () {
@@ -452,11 +471,11 @@ Motor.al("s-carpetas", function (slide, api) {
         pintarCodigo(api, arbol, [
             "src/",
             "├── components/",
-            "│   Encabezado, TarjetaProducto,",
-            "│   Catalogo, LayoutTienda",
+            "│   Encabezado, TarjetaMision,",
+            "│   ListaMisiones, LayoutEstacion",
             "├── pages/",
-            "│   PaginaInicio, PaginaCatalogo,",
-            "│   PaginaTaller, PaginaNoEncontrada",
+            "│   PaginaInicio, PaginaMisiones,",
+            "│   PaginaTripulacion, PaginaPerdida",
             "├── App.jsx      estado y rutas",
             "└── main.jsx     BrowserRouter"
         ]);
@@ -464,7 +483,7 @@ Motor.al("s-carpetas", function (slide, api) {
     });
 });
 
-// ---------- Paso 10: end ----------
+// ---------- Paso 11: end ----------
 Motor.al("s-end", function (slide, api) {
     var w = $("huecos-en");
     var cuerpo = $("en-cuerpo");
