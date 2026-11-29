@@ -1,9 +1,10 @@
 // ============================================================
 //  Misión M2 · Semana 4 — Rutas con datos
-//  Nova arma PaginaProducto paso a paso en el Mercado Orbital:
-//  ruta con :id, useParams, el id es texto, Link por pieza,
+//  Nova arma PaginaMision paso a paso en el tablero de misiones de la
+//  Estación Umbral (app de práctica; el ejercicio usa el Mercado Orbital):
+//  ruta con :id, useParams, el id es texto, Link por misión,
 //  fetch con el id, [id] en el efecto, find con Number(id),
-//  useNavigate y useSearchParams.
+//  useNavigate, useSearchParams y una slide para depurar.
 //  Cada Motor.al("id-de-la-slide", ...) se ejecuta la primera vez
 //  que el estudiante llega a esa slide.
 // ============================================================
@@ -89,70 +90,70 @@ Array.prototype.forEach.call(document.querySelectorAll(".w-quiz"), function (q) 
     ayudaQuiz(q);
 });
 
-// ---------- Datos del Mercado Orbital (catálogo y fichas reales) ----------
-var PIEZAS = {
-    1: { n: "Motor de iones", c: "Propulsión", p: 1200, f: "Forja Orbital Vega", s: 4 },
-    2: { n: "Escudo deflector", c: "Defensa", p: 950, f: "Astilleros Umbral", s: 7 },
-    3: { n: "Batería de plasma", c: "Energía", p: 480, f: "Laboratorios Nébula", s: 12 },
-    4: { n: "Casco de piloto", c: "Equipo", p: 300, f: "Taller de Kuma", s: 9 },
-    5: { n: "Kit de reparación", c: "Equipo", p: 220, f: "Taller de Kuma", s: 15 },
-    6: { n: "Radar de largo alcance", c: "Navegación", p: 760, f: "Laboratorios Nébula", s: 3 },
-    7: { n: "Propulsor turbo", c: "Propulsión", p: 640, f: "Forja Orbital Vega", s: 6 },
-    8: { n: "Cristal Bit", c: "Energía", p: 1500, f: "Astilleros Umbral", s: 0 }
+// ---------- Datos del tablero de misiones (app de práctica) ----------
+// t: título · z: zona (en la lista) · d: días que faltan (en la lista)
+// e: encargado (en el detalle del servidor)
+var MISIONES = {
+    1: { t: "Reparar la antena del muelle", z: "Muelle 2", d: 4, e: "Equipo Alfa" },
+    2: { t: "Revisar el escudo del Hangar 3", z: "Hangar 3", d: 7, e: "Equipo Beta" },
+    3: { t: "Escoltar el carguero", z: "Ruta norte", d: 1, e: "Equipo Alfa" },
+    4: { t: "Mapear el cinturón de asteroides", z: "Sector 9", d: 12, e: "Equipo Gamma" },
+    5: { t: "Recargar las baterías de la estación", z: "Sala de energía", d: 2, e: "Equipo Beta" },
+    6: { t: "Entrenar a los cadetes nuevos", z: "Simulador", d: 5, e: "Equipo Gamma" }
 };
 
 // Dirección de la barra del navegador falso
 function ponerUrl(nodo, ruta) { if (nodo) nodo.textContent = ruta; }
 
 // Página 404 (ruta "*")
-function noEncontradaEl() {
+function perdidaEl() {
     var d = crear("div", "mt-pagina");
-    d.appendChild(crear("small", "mt-nombre", "PaginaNoEncontrada"));
-    d.appendChild(crear("h3", "", "Esta sección no existe en la estación"));
-    d.appendChild(crear("p", "", "Revisa la dirección o vuelve al mostrador de Nova."));
+    d.appendChild(crear("small", "mt-nombre", "PaginaPerdida"));
+    d.appendChild(crear("h3", "", "Esta zona no existe en la estación"));
+    d.appendChild(crear("p", "", "Revisa la dirección o vuelve al tablero."));
     return d;
 }
 
-// Rutas de la tienda en los pasos 1 y 2: solo producto/:id y la 404.
-// React Router compara sin distinguir mayúsculas y sin la barra final.
+// Rutas de los pasos 1 y 2: solo mision/:id y la 404.
+// React Router compara sin distinguir mayúsculas y acepta la barra final.
 // Devuelve el valor del parámetro o null si la ruta no coincide.
 function paramDeRuta(ruta) {
-    var m = /^\/producto\/([^\/]+)\/?$/i.exec(ruta);
+    var m = /^\/mision\/([^\/]+)\/?$/i.exec(ruta);
     return m ? decodeURIComponent(m[1]) : null;
 }
 
-function pintarRutaProducto(cuerpo, ruta) {
+function pintarRutaMision(cuerpo, ruta) {
     cuerpo.innerHTML = "";
     var id = paramDeRuta(ruta);
-    if (id === null) { cuerpo.appendChild(noEncontradaEl()); return; }
+    if (id === null) { cuerpo.appendChild(perdidaEl()); return; }
     var d = crear("div", "mt-pagina");
-    d.appendChild(crear("small", "mt-nombre", "PaginaProducto"));
-    d.appendChild(crear("h3", "", "Ficha de la pieza " + id));
+    d.appendChild(crear("small", "mt-nombre", "PaginaMision"));
+    d.appendChild(crear("h3", "", "Misión " + id));
     cuerpo.appendChild(d);
 }
 
-// Ficha ya cargada (lo que pinta PaginaProducto con los datos del servidor)
-function fichaEl(id, conPrecio) {
-    var pz = PIEZAS[id];
+// Detalle ya cargado (lo que pinta PaginaMision con los datos del servidor)
+function detalleEl(id, conZona) {
+    var ms = MISIONES[id];
     var d = crear("div", "mt-pagina");
-    d.appendChild(crear("small", "mt-nombre", "PaginaProducto"));
-    d.appendChild(crear("h3", "", pz.n));
-    d.appendChild(crear("p", "", "Fabricante: " + pz.f + " · Stock: " + pz.s));
-    if (conPrecio) d.appendChild(crear("p", "precio-ficha", pz.p + " cr"));
+    d.appendChild(crear("small", "mt-nombre", "PaginaMision"));
+    d.appendChild(crear("h3", "", ms.t));
+    d.appendChild(crear("p", "", "Encargado: " + ms.e));
+    if (conZona) d.appendChild(crear("p", "precio-ficha", ms.z));
     return d;
 }
 
 function cargandoEl(texto) {
     var d = crear("div", "estado-cat cargando");
     d.appendChild(crear("span", "anillo"));
-    d.appendChild(crear("p", "estado-titulo", texto || "Cargando ficha..."));
+    d.appendChild(crear("p", "estado-titulo", texto || "Cargando misión..."));
     return d;
 }
 
-function errorFichaEl(codigo) {
+function errorEl(codigo) {
     var d = crear("div", "estado-cat error-cat");
-    d.appendChild(crear("p", "estado-titulo", "Esa pieza no está en el almacén"));
-    d.appendChild(crear("p", "estado-detalle", "El servidor respondió " + codigo));
+    d.appendChild(crear("p", "estado-titulo", "No se pudo cargar la misión"));
+    d.appendChild(crear("p", "estado-detalle", "Servidor: " + codigo));
     return d;
 }
 
@@ -174,20 +175,20 @@ Motor.al("s-ruta", function (slide, api) {
     var cuerpo = $("ru-cuerpo");
 
     pistasPorFicha(w, {
-        "producto/3": "Con `producto/3` la ruta solo sirve a la pieza 3. El valor que cambia se escribe como parámetro: dos puntos y un nombre.",
-        "producto/id": "Sin los dos puntos, `id` es texto fijo y la ruta solo coincide con `/producto/id`. El parámetro se marca con `:`.",
-        "producto/{id}": "En un path el parámetro va con dos puntos: `:id`; las llaves son de JSX."
+        "mision/3": "Con `mision/3` la ruta solo sirve a la misión 3. El valor que cambia se escribe como parámetro: dos puntos y un nombre.",
+        "mision/id": "Sin los dos puntos, `id` es texto fijo y la ruta solo coincide con `/mision/id`. El parámetro se marca con `:`.",
+        "mision/{id}": "En un path el parámetro va con dos puntos: `:id`; las llaves son de JSX."
     });
 
-    function ir(r) { ponerUrl($("ru-url"), r); pintarRutaProducto(cuerpo, r); }
-    pintarRutaProducto(cuerpo, "/producto/3");
+    function ir(r) { ponerUrl($("ru-url"), r); pintarRutaMision(cuerpo, r); }
+    pintarRutaMision(cuerpo, "/mision/3");
     Array.prototype.forEach.call(slide.querySelectorAll("[data-ir-ruta]"), function (b) {
         b.addEventListener("click", function () { api.sonar("clic"); ir(b.dataset.irRuta); });
     });
     alResolver(w, function () {
         $("ru-nota").classList.add("oculto");
         quiz.classList.remove("oculto");
-        api.hablar("Bien. Ahora prueba las direcciones: pulsa `/producto/3` y después `/producto`. Elige por qué la segunda pinta la página 404.", "tip");
+        api.hablar("Bien. Ahora prueba las direcciones: pulsa `/mision/3` y después `/mision`. Elige por qué la segunda pinta la página 404.", "tip");
     });
 });
 
@@ -198,12 +199,12 @@ Motor.al("s-params", function (slide, api) {
     pistasPorFicha(w, {
         "useParam": "El hook se llama `useParams`, en plural, y se importa de react-router.",
         "useRoute": "`useRoute` no existe en React Router. El hook que lee los parámetros de la URL es `useParams`.",
-        "piezaId": "El nombre entre llaves tiene que ser el mismo que va después de los dos puntos en la ruta: `:id`. Con otro nombre el valor sería `undefined`."
+        "misionId": "El nombre entre llaves tiene que ser el mismo que va después de los dos puntos en la ruta: `:id`. Con otro nombre el valor sería `undefined`."
     });
 
     function ir(r) {
         ponerUrl($("pa-url"), r);
-        pintarRutaProducto(cuerpo, r);
+        pintarRutaMision(cuerpo, r);
         var id = paramDeRuta(r);
         pintarCodigo(api, $("pa-obj"), [
             "useParams()   // { id: \"" + id + "\" }",
@@ -216,7 +217,7 @@ Motor.al("s-params", function (slide, api) {
     alResolver(w, function () {
         $("pa-nota").classList.add("oculto");
         $("pa-sim").classList.remove("oculto");
-        ir("/producto/3");
+        ir("/mision/3");
     });
 });
 
@@ -225,59 +226,59 @@ Motor.al("s-texto", function (slide, api) {
     var quiz = $("quiz-tx");
     var consola = $("tx-consola");
     pintarCodigo(api, $("tx-codigo"), [
-        "// dirección: /producto/3",
+        "// dirección: /mision/3",
         "const { id } = useParams();",
-        "const producto = productos.find((p) => p.id === id);"
+        "const mision = misiones.find((m) => m.id === id);"
     ]);
     alResolver(quiz, function () {
         consola.classList.remove("oculto");
         logEn(consola, "typeof id          // \"string\"");
         logEn(consola, "id === 3           // false");
         logEn(consola, "Number(id) === 3   // true");
-        logEn(consola, "producto           // undefined");
+        logEn(consola, "mision             // undefined");
     });
 });
 
-// ---------- Paso 4: Link por pieza ----------
+// ---------- Paso 4: Link por misión ----------
 Motor.al("s-link", function (slide, api) {
     var w = $("huecos-li");
     var cuerpo = $("li-cuerpo");
     pistasPorFicha(w, {
         "href": "`Link` recibe la dirección en `to`. `href` es de `<a>`, que recarga la página.",
-        "id": "Dentro de `TarjetaProducto` no hay una variable `id` suelta: el id viene dentro del objeto `producto`."
+        "id": "Dentro de `TarjetaMision` no hay una variable `id` suelta: el id viene dentro del objeto `mision`."
     });
 
-    function catalogo() {
-        ponerUrl($("li-url"), "/catalogo");
+    function lista() {
+        ponerUrl($("li-url"), "/misiones");
         cuerpo.innerHTML = "";
         var grid = crear("div", "mini-grid");
         [1, 2, 3, 4].forEach(function (id) {
             var t = crear("div", "tarjeta-mini");
-            t.appendChild(crear("b", "", PIEZAS[id].n));
-            t.appendChild(crear("span", "", PIEZAS[id].p + " cr"));
-            var b = crear("button", "boton-tarjeta", "Ver ficha");
-            b.addEventListener("click", function () { api.sonar("clic"); ficha(id); });
+            t.appendChild(crear("b", "", MISIONES[id].t));
+            t.appendChild(crear("span", "", MISIONES[id].z));
+            var b = crear("button", "boton-tarjeta", "Ver detalle");
+            b.addEventListener("click", function () { api.sonar("clic"); detalle(id); });
             t.appendChild(b);
             grid.appendChild(t);
         });
         cuerpo.appendChild(grid);
     }
-    function ficha(id) {
-        ponerUrl($("li-url"), "/producto/" + id);
+    function detalle(id) {
+        ponerUrl($("li-url"), "/mision/" + id);
         cuerpo.innerHTML = "";
         var d = crear("div", "mt-pagina");
-        d.appendChild(crear("small", "mt-nombre", "PaginaProducto"));
-        d.appendChild(crear("h3", "", "Ficha de la pieza " + id));
-        var volver = crear("button", "boton-tarjeta sec suelto", "Volver al catálogo");
+        d.appendChild(crear("small", "mt-nombre", "PaginaMision"));
+        d.appendChild(crear("h3", "", "Misión " + id));
+        var volver = crear("button", "boton-tarjeta sec suelto", "Volver a la lista");
         volver.style.marginTop = "6px";
-        volver.addEventListener("click", function () { api.sonar("clic"); catalogo(); });
+        volver.addEventListener("click", function () { api.sonar("clic"); lista(); });
         d.appendChild(volver);
         cuerpo.appendChild(d);
     }
     alResolver(w, function () {
         $("li-nota").classList.add("oculto");
         $("li-sim").classList.remove("oculto");
-        catalogo();
+        lista();
     });
 });
 
@@ -291,12 +292,12 @@ Motor.al("s-fetch", function (slide, api) {
     var ticket = 0;
 
     pistasPorFicha(w, {
-        "ficha.id": "En el primer render `ficha` vale `null`, y `null.id` rompe la página. El id de la dirección ya lo tienes de `useParams`.",
-        "\"id\"": "Dentro de `${ }`, las comillas hacen que `id` sea texto fijo: el pedido iría a `/api/fichas/id.json`, que no existe.",
-        "productos": "`productos` es el arreglo completo del catálogo. Dentro del texto saldría `[object Object]` repetido."
+        "detalle.id": "Cuando sale el pedido, `detalle` todavía vale `null`: `null.id` lanza un error y la página muestra ese error en vez del detalle. El id de la dirección ya lo tienes de `useParams`.",
+        "\"id\"": "Dentro de `${ }`, las comillas hacen que `id` sea texto fijo: el pedido iría a `/api/misiones/id.json`, que no existe.",
+        "misiones": "`misiones` es el arreglo completo de la lista. Dentro del texto saldría `[object Object]` repetido."
     });
 
-    // Pinta lo que haría PaginaProducto con esta dirección. Devuelve true si el servidor respondió 404.
+    // Pinta lo que haría PaginaMision con esta dirección
     function ir(d) {
         ticket++;
         var mio = ticket;
@@ -304,23 +305,22 @@ Motor.al("s-fetch", function (slide, api) {
         consola.classList.remove("error");
         cuerpo.innerHTML = "";
         var id = paramDeRuta(d);
-        if (id === null) { cuerpo.appendChild(noEncontradaEl()); return false; }
+        if (id === null) { cuerpo.appendChild(perdidaEl()); return; }
         cuerpo.appendChild(cargandoEl());
-        var existe = /^[1-8]$/.test(id);
+        var existe = /^[1-6]$/.test(id);
         setTimeout(function () {
             if (mio !== ticket) return;
             cuerpo.innerHTML = "";
-            if (existe) { cuerpo.appendChild(fichaEl(Number(id))); return; }
-            cuerpo.appendChild(errorFichaEl(404));
+            if (existe) { cuerpo.appendChild(detalleEl(Number(id))); return; }
+            cuerpo.appendChild(errorEl(404));
             consola.classList.add("error");
             logEn(consola, "Failed to load resource: the server responded with a status of 404 (Not Found)");
-            logEn(consola, "localhost:5173/api/fichas/" + id + ".json");
+            logEn(consola, "localhost:5173/api/misiones/" + id + ".json");
             if (!reto.classList.contains("hecha")) {
                 api.sonar("ok");
                 api.hecha(reto);
             }
         }, 450);
-        return !existe;
     }
     function enviar() {
         var d = input.value.trim();
@@ -336,8 +336,8 @@ Motor.al("s-fetch", function (slide, api) {
     alResolver(w, function () {
         $("fe-nota").classList.add("oculto");
         reto.classList.remove("oculto");
-        ir("/producto/3");
-        api.hablar("Bien. Ahora escribe `/producto/99` en la barra de direcciones y pulsa Ir. Mira la pantalla y la consola.", "tip");
+        ir("/mision/3");
+        api.hablar("Bien. Ahora escribe `/mision/99` en la barra de direcciones y pulsa Ir. Mira la pantalla y la consola.", "tip");
     });
 });
 
@@ -355,23 +355,22 @@ Motor.al("s-dep", function (slide, api) {
         if (h.dataset.respuesta === "@arr") h.dataset.respuesta = "[id]";
     });
     pistasPorFicha(w, {
-        "[]": "Con `[]` el efecto corre una sola vez, justo lo que acabas de ver: la ficha no cambia al cambiar el id.",
-        "[ficha]": "`ficha` cambia cuando llega la respuesta, así que el efecto pediría otra vez y otra vez, sin parar. Lo que debe disparar el pedido es el id de la URL.",
-        "[cargando]": "`cargarFicha` cambia `cargando` en cada pedido: el efecto se volvería a disparar sin parar. El pedido depende del id de la URL.",
-        "[productos]": "`productos` no cambia al cambiar de pieza. El pedido depende del id de la URL."
+        "[]": "Con `[]` el efecto corre una sola vez, justo lo que acabas de ver: el detalle no cambia al cambiar el id.",
+        "[detalle]": "`detalle` cambia cuando llega la respuesta, así que el efecto pediría otra vez y otra vez, sin parar. Lo que debe disparar el pedido es el id de la URL.",
+        "[cargando]": "`cargarDetalle` cambia `cargando` en cada pedido: el efecto se volvería a disparar sin parar. El pedido depende del id de la URL.",
+        "[misiones]": "`misiones` no cambia al pasar de una misión a otra. El pedido depende del id de la URL."
     });
 
     pintarCodigo(api, pre, [
         "useEffect(() => {",
-        "    cargarFicha();",
+        "    cargarDetalle();",
         "}, []);"
     ], { 2: "linea-error" });
 
     var modo = "vacio";   // "vacio" = [] ; "id" = [id]
     var montada = false;
-    var mostrada = null;
     var token = 0;
-    var vio3 = false, vio4 = false;
+    var vio3 = false;
 
     function pintarInicio() {
         cuerpo.innerHTML = "";
@@ -385,26 +384,24 @@ Motor.al("s-dep", function (slide, api) {
         setTimeout(function () {
             if (mio !== token) return;
             cuerpo.innerHTML = "";
-            cuerpo.appendChild(fichaEl(id));
-            mostrada = id;
-            logEn(red, "GET /api/fichas/" + id + ".json   200", "ok");
-            if (veces === 2) logEn(red, "GET /api/fichas/" + id + ".json   200   (StrictMode repite el efecto al montar)", "ok");
+            cuerpo.appendChild(detalleEl(id));
+            logEn(red, "GET /api/misiones/" + id + ".json   200", "ok");
+            if (veces === 2) logEn(red, "GET /api/misiones/" + id + ".json   200   (StrictMode repite el efecto al montar)", "ok");
         }, 450);
     }
     function ir(id) {
-        ponerUrl($("dp-url"), "/producto/" + id);
+        ponerUrl($("dp-url"), "/mision/" + id);
         if (!montada) { montada = true; cargar(id, 2); }
         else if (modo === "id") cargar(id, 1);
         // con [] el componente sigue montado y el efecto no vuelve a correr
         if (id === 3) vio3 = true;
-        if (id === 4) vio4 = true;
         if (vio3 && id === 4 && modo === "vacio" && !reto.classList.contains("hecha")) {
             setTimeout(function () {
                 api.sonar("ok");
                 api.hecha(reto);
                 pre.classList.add("oculto");
                 w.classList.remove("oculto");
-                api.hablar("La ficha se quedó en la pieza anterior: el efecto con `[]` corrió una sola vez. Completa las dependencias para que se repita cuando cambie el id.", "oops");
+                api.hablar("El detalle se quedó en la misión anterior: el efecto con `[]` corrió una sola vez. Completa las dependencias para que se repita cuando cambie el id.", "oops");
             }, 700);
         }
     }
@@ -419,14 +416,14 @@ Motor.al("s-dep", function (slide, api) {
 
     alResolver(w, function () {
         modo = "id";
-        montada = false; mostrada = null; token++;
-        vio3 = false; vio4 = false;
+        montada = false; token++;
+        vio3 = false;
         red.innerHTML = "";
-        ponerUrl($("dp-url"), "/catalogo");
+        ponerUrl($("dp-url"), "/misiones");
         pintarInicio();
         pintarCodigo(api, pre, [
             "useEffect(() => {",
-            "    cargarFicha();",
+            "    cargarDetalle();",
             "}, [id]);"
         ], { 2: "ejecutada" });
         pre.classList.remove("oculto");
@@ -442,10 +439,10 @@ Motor.al("s-find", function (slide, api) {
     var ticket = 0;
 
     pistasPorFicha(w, {
-        "filter": "`filter` devuelve un arreglo con las piezas que coinciden: `producto.precio` sería `undefined`. Para una sola pieza se usa `find`.",
-        "map": "`map` transforma cada elemento y devuelve otro arreglo. Para una sola pieza se usa `find`.",
+        "filter": "`filter` devuelve un arreglo con las misiones que coinciden: `mision.zona` sería `undefined`. Para una sola misión se usa `find`.",
+        "map": "`map` transforma cada elemento y devuelve otro arreglo. Para una sola misión se usa `find`.",
         "id": "`id` viene de la URL y es texto: `3 === \"3\"` da false y `find` no encuentra nada. Hay que convertirlo.",
-        "String(id)": "`id` ya es texto: `String(id)` lo deja igual. El id del catálogo es un número, así que hay que convertir a número."
+        "String(id)": "`id` ya es texto: `String(id)` lo deja igual. El id de la lista es un número, así que hay que convertir a número."
     });
 
     function abrir() {
@@ -454,18 +451,18 @@ Motor.al("s-find", function (slide, api) {
         api.sonar("clic");
         cuerpo.innerHTML = "";
         cuerpo.appendChild(cargandoEl());
-        chip.textContent = "producto: undefined";
+        chip.textContent = "mision: undefined";
         chip.classList.add("caido");
         setTimeout(function () {
             if (mio !== ticket) return;
             cuerpo.innerHTML = "";
-            cuerpo.appendChild(fichaEl(3, false));
+            cuerpo.appendChild(detalleEl(3, false));
         }, 500);
         setTimeout(function () {
             if (mio !== ticket) return;
             cuerpo.innerHTML = "";
-            cuerpo.appendChild(fichaEl(3, true));
-            chip.textContent = "producto: { id: 3, ... }";
+            cuerpo.appendChild(detalleEl(3, true));
+            chip.textContent = "mision: { id: 3, ... }";
             chip.classList.remove("caido");
         }, 1500);
     }
@@ -474,8 +471,8 @@ Motor.al("s-find", function (slide, api) {
     alResolver(w, function () {
         $("fi-nota").classList.add("oculto");
         $("fi-sim").classList.remove("oculto");
-        cuerpo.appendChild(fichaEl(3, true));
-        chip.textContent = "producto: { id: 3, ... }";
+        cuerpo.appendChild(detalleEl(3, true));
+        chip.textContent = "mision: { id: 3, ... }";
         chip.classList.remove("caido");
     });
 });
@@ -485,13 +482,13 @@ Motor.al("s-navegar", function (slide, api) {
     var w = $("huecos-na");
     pistasPorFicha(w, {
         "useNavigation": "`useNavigation` (con -ion) informa el estado de una navegación en curso. Para cambiar de página se usa `useNavigate`.",
-        "-1": "`navigate(-1)` retrocede una página; este botón debe llevar al catálogo, con su dirección.",
-        "\"catalogo\"": "Sin la barra inicial la dirección es relativa a la ruta actual y no llega al catálogo. Debe empezar con `/`."
+        "-1": "`navigate(-1)` retrocede una página; este botón debe llevar a la lista, con su dirección.",
+        "\"misiones\"": "Sin la barra inicial la dirección es relativa a la ruta actual: desde `/mision/3` iría a `/mision/3/misiones`. Debe empezar con `/`."
     });
     alResolver(w, function () {
         $("na-nota").classList.add("oculto");
         $("quiz-na").classList.remove("oculto");
-        api.hablar("Bien. Una pregunta más: ¿cuál botón retrocede una página cuando el cliente hace clic?", "tip");
+        api.hablar("Bien. Una pregunta más: ¿cuál botón retrocede una página cuando el usuario hace clic?", "tip");
     });
 });
 
@@ -504,26 +501,72 @@ Motor.al("s-busqueda", function (slide, api) {
     pistasPorFicha(w, {
         "useParams": "`useParams` lee los parámetros de la ruta (`:id`). Lo que va después del `?` se lee con `useSearchParams`.",
         "read": "`searchParams` es un `URLSearchParams`: se lee con `get`. `read` no existe.",
-        "{ precio: \"orden\" }": "Está al revés: el nombre del parámetro va primero. La URL debe quedar `?orden=precio`."
+        "{ urgentes: \"orden\" }": "Está al revés: el nombre del parámetro va primero. La URL debe quedar `?orden=urgentes`."
     });
 
     function pintar(orden) {
-        ponerUrl($("bu-url"), orden ? "/catalogo?orden=" + orden : "/catalogo");
-        var lista = Object.keys(PIEZAS).map(function (k) { return PIEZAS[k]; });
-        if (orden === "precio") lista.sort(function (a, b) { return a.p - b.p; });
+        ponerUrl($("bu-url"), orden ? "/misiones?orden=" + orden : "/misiones");
+        var lista = Object.keys(MISIONES).map(function (k) { return MISIONES[k]; });
+        if (orden === "urgentes") lista.sort(function (a, b) { return a.d - b.d; });
         cuerpo.innerHTML = "";
         var cont = crear("div", "lista-cat chips-orden");
-        lista.forEach(function (pz) { cont.appendChild(crear("span", "chip-cat", pz.n + " · " + pz.p)); });
+        lista.forEach(function (ms) { cont.appendChild(crear("span", "chip-cat", ms.t + " · " + ms.d + " d")); });
         cuerpo.appendChild(cont);
     }
     pintar(null);
-    $("bu-precio").addEventListener("click", function () { api.sonar("clic"); pintar("precio"); });
+    $("bu-urgentes").addEventListener("click", function () { api.sonar("clic"); pintar("urgentes"); });
     $("bu-sin").addEventListener("click", function () { api.sonar("clic"); pintar(null); });
 
     alResolver(w, function () {
         $("bu-nota").classList.add("oculto");
         quiz.classList.remove("oculto");
-        api.hablar("Bien. Prueba los dos botones y mira la barra de direcciones. Después responde qué pasa con `/catalogo` sin parámetros.", "tip");
+        api.hablar("Bien. Prueba los dos botones y mira la barra de direcciones. Después responde qué pasa con `/misiones` sin parámetros.", "tip");
+    });
+});
+
+// ---------- Paso 10: depurar ----------
+Motor.al("s-depurar", function (slide, api) {
+    var q1 = $("quiz-de1");
+    var q2 = $("quiz-de2");
+    var pre = $("de-codigo");
+    var consola = $("de-consola");
+
+    pintarCodigo(api, pre, [
+        "// App.jsx: <Route path=\"mision/:id\" ... />",
+        "function PaginaMision({ misiones }) {",
+        "    const { misionId } = useParams();",
+        "    // estados detalle, cargando y error",
+        "    async function cargarDetalle() {",
+        "        // ...",
+        "        const response = await fetch(`/api/misiones/${misionId}.json`);",
+        "        // ...",
+        "    }",
+        "    useEffect(() => { cargarDetalle(); }, [misionId]);",
+        "}"
+    ]);
+    consola.classList.add("error");
+    logEn(consola, "Failed to load resource: the server responded with a status of 404 (Not Found)");
+    logEn(consola, "localhost:5173/api/misiones/undefined.json");
+
+    alResolver(q1, function () {
+        pintarCodigo(api, pre, [
+            "function PaginaMision({ misiones, onAceptar }) {",
+            "    const navigate = useNavigate();",
+            "    // estados y mision, como antes",
+            "    if (cargando) return <p>Cargando misión...</p>;",
+            "    return (",
+            "        <article className=\"detalle\">",
+            "            <h2>{detalle.titulo}</h2>",
+            "            <button onClick={navigate(\"/misiones\")}>Volver</button>",
+            "        </article>",
+            "    );",
+            "}"
+        ]);
+        consola.innerHTML = "";
+        logEn(consola, "Cannot update a component (`BrowserRouter`) while rendering a different component (`PaginaMision`).");
+        q1.classList.add("oculto");
+        q2.classList.remove("oculto");
+        api.hablar("Bien visto: con `misionId` el valor era `undefined`. Segundo caso: esta página salta sola a la lista. Lee el código nuevo y la consola.", "oops");
     });
 });
 
