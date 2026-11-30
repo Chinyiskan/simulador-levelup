@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Estado que viaja · Simulador</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%2361dafb' stroke-width='16' stroke-dasharray='18 8'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%2361dafb'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="../../assets/css/fuentes.css">
+    <link rel="stylesheet" href="../../assets/css/base.css">
+    <link rel="stylesheet" href="../../assets/css/mision.css">
+    <link rel="stylesheet" href="../../assets/css/guia.css">
+    <link rel="stylesheet" href="mision.css">
+</head>
+<body class="mision" data-raiz="../../">
+<div id="fondo-espacio"></div>
+<a class="saltar" href="#escenario">Saltar al contenido</a>
+<div class="aviso-pantalla">La ventana es muy angosta. Agrándala o ponla en pantalla completa para jugar la misión.</div>
+
+<div class="capa app">
+    <header class="hud">
+        <a class="hud-volver" href="../../index.html">← Hangar</a>
+        <div class="hud-titulo">Estado que viaja <small>Módulo 2 · Semana 5</small></div>
+        <div class="hud-progreso"><div class="hud-barra"><span></span></div><span class="hud-paso">1 / 11</span></div>
+        <div class="hud-xp"><b>0</b> XP</div>
+        <button class="hud-sonido" title="Sonido (efectos y música)" aria-label="Silenciar todo el sonido"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button class="hud-musica" title="Música de fondo" aria-label="Encender la música"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 17V5l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.7" fill="currentColor"/><circle cx="17.5" cy="15.5" r="2.7" fill="currentColor"/></svg></button>
+        <input class="hud-vol" type="range" min="0" max="50" value="14" title="Volumen de la música" aria-label="Volumen de la música">
+    </header>
+
+    <main class="escenario" id="escenario" tabindex="-1">
+
+        <!-- ===================== PORTADA ===================== -->
+        <section class="slide" id="s-portada" data-emote="hola"
+            data-nova="Cadete, en el tablero de misiones de la Estación Umbral el piloto se necesita en varios componentes. Armamos `PilotoContext` juntos, una línea por slide. En el ejercicio haces lo mismo con la nave. Avanza con el botón o con la flecha →.">
+            <div class="portada">
+                <div class="mision-num">MÓDULO 2 · SEMANA 5</div>
+                <h1>Estado que viaja</h1>
+                <p class="lead">Practicas con el tablero de misiones de la Estación Umbral: el <code class="inline">piloto</code> se lee en componentes que están lejos de quien lo guarda. Nova arma <code class="inline">PilotoContext</code> línea por línea con la Context API de React.</p>
+                <ol class="ruta" aria-label="Pasos de la misión">
+                    <li>Prop drilling</li><li>createContext</li><li>PilotoProvider</li><li>useContext</li><li>Sin Provider</li><li>Contexto o props</li><li>Provider en main</li><li>Depurar</li>
+                </ol>
+                <div class="portada-datos">
+                    <div class="dato"><b>20–25 min</b><span>tiempo sugerido (el reloj de arriba cuenta)</span></div>
+                    <div class="dato"><b><span data-total-retos>0</span> retos</b><span>para ganar XP</span></div>
+                    <div class="dato"><b>3 estrellas</b><span>al final según tu XP</span></div>
+                </div>
+                <p class="prereq"><b>Antes de empezar:</b> basta con conocer props y <code class="inline">useState</code>. Lo que se necesita de las semanas anteriores se recuerda en cada paso.</p>
+                <div class="portada-botones">
+                    <button class="btn" data-siguiente>Empezar →</button>
+                    <button class="btn btn-sec" data-musica-toggle data-texto-off="Encender música (mejor con audífonos)" data-texto-on="Música encendida · apagar" aria-pressed="false">Encender música (mejor con audífonos)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== TUTORIAL ===================== -->
+        <section class="slide" id="s-tutorial" data-reto data-emote="tip"
+            data-ayuda="Pulsa el botón que brilla. Después haz clic en la ficha piloto, luego en el hueco, y pulsa Comprobar."
+            data-nova="Antes de empezar, un minuto de práctica. Lo que brilla en amarillo es lo siguiente que debes tocar, y el globito amarillo te dice qué hacer. Haz los dos retos de la derecha."
+            data-nova-fin="Eso es todo. En cada reto, sigue el brillo amarillo y los pasos numerados. Si fallas dos veces aparece «Ver solución»; el botón Pista de abajo te repite qué hacer.">
+            <div class="marco">
+                <span class="etiqueta">ANTES DE EMPEZAR · CÓMO SE JUEGA</span>
+                <h2>Calentamiento de un minuto</h2>
+                <div class="dos-col">
+                    <ul class="leyenda">
+                        <li><b class="etq brillo">Brillo amarillo</b><span>Es lo siguiente que debes tocar. El globito te dice qué hacer.</span></li>
+                        <li><b class="etq">RETO 1 DE 2</b><span>Los retos se hacen en orden. El que todavía no toca se ve apagado.</span></li>
+                        <li><b class="etq">Pista</b><span>Botón de abajo a la derecha. Te repite qué hacer en la slide.</span></li>
+                        <li><b class="etq">Ver solución</b><span>Aparece después de dos errores en un reto. Da menos XP.</span></li>
+                        <li><b class="etq">← →</b><span>Las flechas del teclado cambian de slide. «Siguiente» se activa al terminar los retos.</span></li>
+                    </ul>
+                    <div>
+                        <div class="reto-caja reto-texto tarea reto-fila" id="reto-tut-1" data-xp="5" style="margin:0 0 14px">
+                            <ol class="pasos"><li>Pulsa el botón que brilla.</li></ol>
+                            <button class="btn" id="tut-btn" data-guia="clic aquí">Probar el botón</button>
+                        </div>
+                        <div class="w-huecos reto-caja" data-xp="5" data-pista="La ficha correcta es `piloto`: la cabecera recibe un solo piloto.">
+                            <ol class="pasos">
+                                <li>Haz clic en la ficha <b>piloto</b> y luego en el hueco. También puedes arrastrarla.</li>
+                                <li>Pulsa <b>Comprobar</b>.</li>
+                            </ol>
+                            <script type="text/x-jsx">
+                                <Cabecera piloto={[[piloto]]} />
+                            </script>
+                            <div class="fichas">
+                                <span class="ficha">piloto</span>
+                                <span class="ficha">pilotos</span>
+                            </div>
+                            <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 1. PROP DRILLING ===================== -->
+        <section class="slide" id="s-drilling" data-reto data-emote="advertencia"
+            data-ayuda="Lee el código de la izquierda. Lleva cada componente a su caja según lo que hace con piloto y pulsa Comprobar. Después aparece la pregunta."
+            data-nova="Paso 1: `App` guarda el `piloto` y se lo pasa a `Tablero` por props. Mira qué hace cada componente con `piloto` y clasifícalo."
+            data-nova-fin="`Tablero` y `ListaMisiones` reciben `piloto` solo para entregarlo al siguiente. Eso se llama prop drilling. Si olvidan escribir `piloto={piloto}`, el componente de abajo recibe `undefined` y falla al leer `piloto.nombre`.">
+            <div class="marco">
+                <span class="etiqueta">PASO 1 · EL PROBLEMA</span>
+                <h2>Props que bajan por varios componentes</h2>
+                <div class="dos-col">
+                    <pre class="codigo codigo-chico" id="dr-codigo" data-listo="1"></pre>
+                    <div>
+                        <div class="w-clasificar reto-caja" id="clas-dr" data-xp="15"
+                            data-pista="Mira el cuerpo de cada función: `Cabecera` y `TarjetaMision` escriben `piloto.nombre` en su JSX. `Tablero` y `ListaMisiones` solo escriben `piloto={piloto}` para el siguiente.">
+                            <ol class="pasos"><li>Lleva cada componente a su caja: arrastra, o haz clic en la ficha y luego en la caja.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+                            <div class="clasif-pool">
+                                <span class="item" data-cat="usa">Cabecera</span>
+                                <span class="item" data-cat="pasa">Tablero</span>
+                                <span class="item" data-cat="usa">TarjetaMision</span>
+                                <span class="item" data-cat="pasa">ListaMisiones</span>
+                            </div>
+                            <div class="cubos">
+                                <div class="cubo" data-cat="pasa"><h4>Solo pasa piloto</h4><div class="cubo-zona"></div></div>
+                                <div class="cubo" data-cat="usa"><h4>Usa piloto</h4><div class="cubo-zona"></div></div>
+                            </div>
+                            <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                        </div>
+                        <div class="w-quiz reto-caja oculto" id="quiz-dr" data-xp="15">
+                            <ol class="pasos"><li>Lee el código de la izquierda.</li><li>Elige qué pasa.</li></ol>
+                            <p class="w-pregunta"><code class="inline">ListaMisiones</code> llama <code class="inline">&lt;TarjetaMision /&gt;</code> y olvida escribir <code class="inline">piloto={piloto}</code>. ¿Qué pasa en <code class="inline">TarjetaMision</code>?</p>
+                            <div class="w-opciones">
+                                <button class="w-opcion" data-ok><code class="inline">piloto</code> llega como <code class="inline">undefined</code> y <code class="inline">piloto.nombre</code> lanza un error</button>
+                                <button class="w-opcion" data-pista="Con props, cada componente recibe solo lo que su padre le escribe. React no sube a buscar el valor a otro componente.">React lo busca en los componentes de arriba y lo encuentra en <code class="inline">App</code></button>
+                                <button class="w-opcion" data-pista="React no avisa de props faltantes. El valor llega undefined y el error aparece cuando el código lo lee.">React avisa con un mensaje claro de que falta la prop <code class="inline">piloto</code></button>
+                                <button class="w-opcion" data-pista="Leer piloto.nombre con piloto undefined lanza un TypeError. No se pinta un texto vacío.">La tarjeta se pinta con el nombre vacío</button>
+                            </div>
+                            <p class="w-explica">Con props, el valor solo llega si cada componente del camino lo pasa. Una prop faltante deja <code class="inline">piloto</code> en <code class="inline">undefined</code>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 2. createContext ===================== -->
+        <section class="slide" id="s-crear" data-reto data-emote="idea"
+            data-ayuda="Completa el import y el valor por defecto de createContext, ficha por ficha, y pulsa Comprobar."
+            data-nova="Paso 2: `createContext` crea el canal por donde viajará el `piloto`. Va en su propio archivo y se exporta, porque lo importan quien guarda el dato y quien lo lee. El valor entre paréntesis es el que se lee si no hay Provider."
+            data-nova-fin="`createContext(null)` devuelve el contexto: un objeto que trae su `Provider` y que se le pasa a `useContext`. Todavía no guarda ningún piloto; eso lo hace el Provider en el paso 3.">
+            <div class="marco">
+                <span class="etiqueta">PASO 2 · CREAR EL CONTEXTO</span>
+                <h2><code class="inline">createContext</code>: el canal del piloto</h2>
+                <div class="col-ancha">
+                    <div class="w-huecos reto-caja" id="huecos-cr" data-xp="15"
+                        data-pista="La función se llama create + Context, y se importa de react. El valor por defecto de esta lección es `null`.">
+                        <ol class="pasos"><li>Completa el import y el valor por defecto. Queremos <code class="inline">null</code> para notar si falta el Provider.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+                        <script type="text/x-jsx">
+                            // PilotoContext.jsx
+                            import { [[createContext]] } from "react";
+
+                            export const PilotoContext = createContext([[null]]);
+                        </script>
+                        <div class="fichas">
+                            <span class="ficha">useContext</span>
+                            <span class="ficha">createContext</span>
+                            <span class="ficha">{}</span>
+                            <span class="ficha">null</span>
+                            <span class="ficha">useState</span>
+                        </div>
+                        <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                    </div>
+                    <div>
+                        <div class="nota">
+                            <h3>Un canal vacío</h3>
+                            <p><code class="inline">PilotoContext</code> es un objeto con un <code class="inline">Provider</code> adentro. Se crea una vez, en su archivo, y se importa donde haga falta.</p>
+                            <p>El <code class="inline">null</code> es el valor que lee <code class="inline">useContext</code> en un componente que no tiene ningún Provider por encima.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 3. PROVIDER ===================== -->
+        <section class="slide" id="s-provider" data-reto data-emote="tip"
+            data-ayuda="Completa PilotoProvider, ficha por ficha, y pulsa Comprobar. Después aparece una pregunta."
+            data-nova="Paso 3: el Provider es un componente propio, `PilotoProvider`. Guarda el estado `piloto`, define `ascender` y entrega los dos en `value`. Lo que se escribe entre sus etiquetas llega como `children`."
+            data-nova-fin="`PilotoProvider` recibe `children` y lo pinta dentro de `PilotoContext.Provider`. Todo lo que quede entre sus etiquetas puede leer el `value`. Los componentes de en medio ya no escriben `piloto={piloto}`.">
+            <div class="marco">
+                <span class="etiqueta">PASO 3 · PILOTOPROVIDER</span>
+                <h2>Un componente que guarda y reparte</h2>
+                <div class="col-ancha">
+                    <div class="w-huecos reto-caja" id="huecos-pr" data-xp="15"
+                        data-pista="La etiqueta es la propiedad `Provider` del contexto. El `value` lleva el estado y la función: `{ piloto, ascender }`. Lo que va entre las etiquetas es `children`.">
+                        <ol class="pasos"><li>Completa la etiqueta que abre y cierra, el <code class="inline">value</code> con el estado y la función, y lo que se pinta adentro.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+                        <script type="text/x-jsx">
+                            // PilotoContext.jsx
+                            export function PilotoProvider({ children }) {
+                                const [piloto, setPiloto] = useState({ nombre: "Lía", rango: "Cadete" });
+                                function ascender() { setPiloto({ ...piloto, rango: "Piloto" }); }
+                                return (
+                                    <[[PilotoContext.Provider]] value={[[{ piloto, ascender }]]}>
+                                        {[[children]]}
+                                    </[[PilotoContext.Provider]]>
+                                );
+                            }
+                        </script>
+                        <div class="fichas">
+                            <span class="ficha">PilotoContext.Provider</span>
+                            <span class="ficha">{ piloto, ascender }</span>
+                            <span class="ficha">Provider</span>
+                            <span class="ficha">children</span>
+                            <span class="ficha">PilotoContext.Provider</span>
+                            <span class="ficha">{ piloto }</span>
+                        </div>
+                        <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                    </div>
+                    <div>
+                        <div class="nota" id="pr-nota">
+                            <h3>Qué recibirán los hijos</h3>
+                            <p>Los componentes de adentro van a leer con <code class="inline">const { piloto, ascender } = useContext(PilotoContext);</code>. Por eso el <code class="inline">value</code> es un objeto con esas dos claves.</p>
+                            <p><code class="inline">setPiloto</code> y <code class="inline">useState</code> son los de las semanas anteriores; el estado ahora vive aquí y no en <code class="inline">App</code>.</p>
+                        </div>
+                        <div class="w-quiz reto-caja oculto" id="quiz-pr" data-xp="15">
+                            <ol class="pasos"><li>Piensa en cómo se usará <code class="inline">PilotoProvider</code>.</li><li>Elige qué es <code class="inline">children</code>.</li></ol>
+                            <p class="w-pregunta">Se usa así: <code class="inline">&lt;PilotoProvider&gt;&lt;App /&gt;&lt;/PilotoProvider&gt;</code>. ¿Qué vale <code class="inline">children</code> dentro de <code class="inline">PilotoProvider</code>?</p>
+                            <div class="w-opciones">
+                                <button class="w-opcion" data-ok>Lo que se escribe entre las etiquetas: <code class="inline">&lt;App /&gt;</code></button>
+                                <button class="w-opcion" data-pista="El estado es piloto. children es una prop especial que React llena con lo que va entre las etiquetas del componente.">El estado <code class="inline">piloto</code></button>
+                                <button class="w-opcion" data-pista="children no es un componente que se crea: React lo llena con lo que se escribe entre las etiquetas de apertura y cierre.">Un componente llamado <code class="inline">children</code> que hay que crear aparte</button>
+                                <button class="w-opcion" data-pista="children no es una lista de hijos de App: es lo que se escribe entre las etiquetas de PilotoProvider, aquí el propio App.">La lista de los componentes que <code class="inline">App</code> pinta</button>
+                            </div>
+                            <p class="w-explica">Es la misma prop <code class="inline">children</code> de la semana de los componentes: lo que se escribe entre las etiquetas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 4. useContext ===================== -->
+        <section class="slide" id="s-consumir" data-reto data-emote="recuerda"
+            data-ayuda="Completa el hook, el contexto y la función del botón en Cabecera, ficha por ficha, y pulsa Comprobar. Después pulsa Ascender y mira los contadores."
+            data-nova="Paso 4: ahora `Cabecera` pide el piloto y la función directamente, sin props. `useContext` recibe el contexto y devuelve el `value` del Provider más cercano hacia arriba. Se desestructura igual que las props."
+            data-nova-fin="Al cambiar el `value`, React vuelve a pintar los componentes que llaman `useContext(PilotoContext)`. Como `App` llega a `PilotoProvider` como `children`, los componentes que no leen el contexto no se repintan.">
+            <div class="marco">
+                <span class="etiqueta">PASO 4 · LEER EL CONTEXTO</span>
+                <h2><code class="inline">useContext</code> en un hijo</h2>
+                <div class="col-ancha">
+                    <div class="w-huecos reto-caja" id="huecos-us" data-xp="15"
+                        data-pista="El hook se llama use + Context y recibe adentro el contexto del paso 2. El botón recibe la función `ascender` sin paréntesis: React la llama al hacer clic.">
+                        <ol class="pasos"><li>Completa el import, el hook, el contexto y la función del botón.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+                        <script type="text/x-jsx">
+                            // Cabecera.jsx
+                            import { [[useContext]] } from "react";
+                            import { PilotoContext } from "./PilotoContext";
+                            function Cabecera() {
+                                const { piloto, ascender } = [[useContext]]([[PilotoContext]]);
+                                return (
+                                    <header>
+                                        <h2>{piloto.nombre} · {piloto.rango}</h2>
+                                        <button onClick={[[ascender]]}>Ascender</button>
+                                    </header>
+                                );
+                            }
+                        </script>
+                        <div class="fichas">
+                            <span class="ficha">useContext</span>
+                            <span class="ficha">ascender()</span>
+                            <span class="ficha">useState</span>
+                            <span class="ficha">PilotoContext</span>
+                            <span class="ficha">useContext</span>
+                            <span class="ficha">ascender</span>
+                        </div>
+                        <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                    </div>
+                    <div>
+                        <div class="nota" id="us-nota">
+                            <h3>Sin props en el camino</h3>
+                            <p><code class="inline">Cabecera</code> ya no recibe nada por props. <code class="inline">TarjetaMision</code> también llama <code class="inline">useContext(PilotoContext)</code> en su propio archivo; <code class="inline">ListaMisiones</code> no lo llama.</p>
+                        </div>
+                        <div class="w-quiz reto-caja oculto" id="quiz-us" data-xp="15">
+                            <ol class="pasos">
+                                <li>Pulsa <b>Ascender</b> en la pantalla y mira los contadores.</li>
+                                <li>Elige por qué cambiaron esos números.</li>
+                            </ol>
+                            <div class="pantalla sim">
+                                <div class="pantalla-cuerpo columna sim-cuerpo" id="us-cuerpo"></div>
+                            </div>
+                            <p class="w-pregunta">¿Por qué <code class="inline">ListaMisiones</code> no se volvió a pintar y <code class="inline">TarjetaMision</code> sí?</p>
+                            <div class="w-opciones">
+                                <button class="w-opcion" data-ok><code class="inline">TarjetaMision</code> llama <code class="inline">useContext</code> y <code class="inline">ListaMisiones</code> no</button>
+                                <button class="w-opcion" data-pista="Los dos están dentro de PilotoProvider, que envuelve a App. Estar dentro no basta para repintarse: hay que leer el contexto.">Porque <code class="inline">ListaMisiones</code> está fuera del Provider</button>
+                                <button class="w-opcion" data-pista="En este código TarjetaMision no recibe props: llama useContext. Si las recibiera de ListaMisiones, esta también se repintaría.">Porque <code class="inline">TarjetaMision</code> recibe el piloto por props desde <code class="inline">ListaMisiones</code></button>
+                                <button class="w-opcion" data-pista="React no elige por posición: repinta los componentes que leen el valor que cambió, aunque haya varios y en distintos niveles.">Porque React solo repinta el último componente del árbol</button>
+                            </div>
+                            <p class="w-explica">Al cambiar el <code class="inline">value</code>, React vuelve a pintar los componentes que lo leen con <code class="inline">useContext</code>. Los que no lo leen quedan como estaban.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 5. SIN PROVIDER ===================== -->
+        <section class="slide" id="s-sin" data-reto data-emote="oops"
+            data-ayuda="Pulsa Abrir sin Provider, lee la consola y elige qué pasaría con otro valor por defecto. Después aparece la segunda pregunta."
+            data-nova="Paso 5: si un componente llama `useContext` y no tiene Provider arriba, recibe el valor por defecto de `createContext`: aquí `null`. Pulsa el botón y mira qué ocurre con la pantalla."
+            data-nova-fin="Con `createContext(null)`, un hijo sin Provider recibe `null` y desestructurarlo lanza un `TypeError`. React no tiene un error de contexto aparte. El arreglo es poner el Provider por encima del componente que lee.">
+            <div class="marco">
+                <span class="etiqueta">PASO 5 · QUÉ PASA SIN PROVIDER</span>
+                <h2>Un hijo sin <code class="inline">Provider</code></h2>
+                <div class="dos-col">
+                    <pre class="codigo codigo-chico" id="si-codigo" data-listo="1"></pre>
+                    <div>
+                        <div class="w-quiz reto-caja" id="quiz-si1" data-xp="15">
+                            <ol class="pasos">
+                                <li>Pulsa <b>Abrir sin Provider</b> y lee la consola.</li>
+                                <li>Elige qué verías con otro valor por defecto.</li>
+                            </ol>
+                            <div class="ch-botones sim-botones">
+                                <button class="btn btn-sec" id="si-abrir" data-guia="1 · abre la página sin Provider">Abrir sin Provider</button>
+                                <span class="estado-vivo">Pantalla: <b id="si-estado">sin abrir</b></span>
+                            </div>
+                            <div class="consola-log" id="si-consola" role="log" aria-live="polite"></div>
+                            <p class="w-pregunta">Con <code class="inline">createContext({})</code> y sin Provider, ¿qué pasa en <code class="inline">Cabecera</code>?</p>
+                            <div class="w-opciones">
+                                <button class="w-opcion" data-ok>Falla igual: <code class="inline">piloto</code> queda <code class="inline">undefined</code> y <code class="inline">piloto.nombre</code> lanza error</button>
+                                <button class="w-opcion" data-pista="Con {} no hay clave piloto: queda undefined y piloto.nombre lanza un error. El problema sigue siendo la falta del Provider.">Funciona y muestra el nombre en blanco</button>
+                                <button class="w-opcion" data-pista="El valor por defecto es otro, así que el mensaje cambia: ya no desestructura null. El error aparece más adelante.">El mismo mensaje de <code class="inline">null</code></button>
+                                <button class="w-opcion" data-pista="React no avisa de que falta el Provider: devuelve el valor por defecto sin ninguna advertencia.">React avisa con un mensaje de que falta el Provider</button>
+                            </div>
+                            <p class="w-explica">Con <code class="inline">{}</code> el valor por defecto no trae la clave <code class="inline">piloto</code>: queda <code class="inline">undefined</code> y el error aparece al leer <code class="inline">piloto.nombre</code>. Cambiar el valor por defecto solo mueve el error.</p>
+                        </div>
+                        <div class="w-quiz reto-caja oculto" id="quiz-si2" data-xp="15">
+                            <ol class="pasos"><li>Lee el código de la izquierda.</li><li>Elige el arreglo.</li></ol>
+                            <p class="w-pregunta">¿Cuál de estos cambios arregla el error de la <code class="inline">Cabecera</code>?</p>
+                            <div class="w-opciones">
+                                <button class="w-opcion" data-ok>Envolver <code class="inline">&lt;App /&gt;</code> con <code class="inline">&lt;PilotoProvider&gt;</code> en <code class="inline">main.jsx</code></button>
+                                <button class="w-opcion" data-pista="Con un try/catch el error se captura, pero el piloto sigue sin existir. Además los hooks se llaman en el cuerpo del componente.">Envolver la línea del <code class="inline">useContext</code> en un <code class="inline">try/catch</code></button>
+                                <button class="w-opcion" data-pista="Importar el contexto otra vez no cambia nada: lo que falta es el Provider por encima de Cabecera.">Importar <code class="inline">PilotoContext</code> dos veces</button>
+                                <button class="w-opcion" data-pista="Cambiar el valor por defecto solo mueve el error: sigue sin haber un piloto. Falta el Provider.">Cambiar <code class="inline">createContext(null)</code> por <code class="inline">createContext("")</code></button>
+                            </div>
+                            <p class="w-explica">El contexto necesita su Provider por encima de cualquier componente que lo lea.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 6. CONTEXTO O PROPS ===================== -->
+        <section class="slide" id="s-cuando" data-reto data-emote="tip"
+            data-ayuda="Lleva cada caso a su caja: props o contexto. Pulsa Comprobar. Después aparece una pregunta."
+            data-nova="Paso 6: el contexto sirve cuando un dato se lee en varios niveles y los componentes de en medio solo lo pasan. Para un dato que va de un padre a su hijo directo, las props son más claras. Clasifica estos casos."
+            data-nova-fin="Un componente que lee contexto necesita un Provider arriba. Por eso el contexto se usa para datos que cruzan varios niveles, y las props para el resto.">
+            <div class="marco">
+                <span class="etiqueta">PASO 6 · CONTEXTO O PROPS</span>
+                <h2>Cuándo conviene cada uno</h2>
+                <div class="col-ancha">
+                    <div class="w-clasificar reto-caja" id="clas-cu" data-xp="15"
+                        data-pista="Contexto: un dato que se lee en varios niveles y los de en medio solo lo pasan. Props: un dato que va de un padre a su hijo directo, o un valor distinto en cada uso.">
+                        <ol class="pasos"><li>Lleva cada caso a su caja: arrastra, o haz clic en la ficha y luego en la caja.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+                        <div class="clasif-pool">
+                            <span class="item" data-cat="props">texto, de padre a Boton</span>
+                            <span class="item" data-cat="contexto">idioma, leído en 6 niveles distintos</span>
+                            <span class="item" data-cat="props">piloto, solo para Cabecera, hija de App</span>
+                            <span class="item" data-cat="contexto">rango, que ListaMisiones solo reenvía</span>
+                            <span class="item" data-cat="props">misiones, que ListaMisiones recorre</span>
+                            <span class="item" data-cat="contexto">piloto, leído por Cabecera y una Insignia lejana</span>
+                        </div>
+                        <div class="cubos">
+                            <div class="cubo" data-cat="props"><h4>Props</h4><div class="cubo-zona"></div></div>
+                            <div class="cubo" data-cat="contexto"><h4>Contexto</h4><div class="cubo-zona"></div></div>
+                        </div>
+                        <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                    </div>
+                    <div>
+                        <div class="w-quiz reto-caja oculto" id="quiz-cu" data-xp="15">
+                            <ol class="pasos"><li>Lee el caso.</li><li>Elige cómo recibe el dato.</li></ol>
+                            <p class="w-pregunta"><code class="inline">Boton</code> se usa en cinco lugares y cada uno necesita otro <code class="inline">texto</code>. ¿Cómo lo recibe?</p>
+                            <div class="w-opciones">
+                                <button class="w-opcion" data-ok>Por props: cada uso escribe su propio <code class="inline">texto</code></button>
+                                <button class="w-opcion" data-pista="Un Provider entrega un solo value a todos los que tiene debajo. Los cinco botones leerían el mismo texto.">Por contexto, con un Provider alrededor de toda la app</button>
+                                <button class="w-opcion" data-pista="Un contexto no admite valores distintos para cada uso sin envolver cada uno en su propio Provider.">Por contexto, con un valor distinto en cada <code class="inline">useContext</code></button>
+                                <button class="w-opcion" data-pista="No hace falta una variable global: las props ya permiten un valor distinto por cada uso.">Con una variable global fuera de los componentes</button>
+                            </div>
+                            <p class="w-explica">El contexto entrega el mismo <code class="inline">value</code> a todo lo que está dentro de su Provider. Para un valor distinto en cada uso, props.</p>
+                        </div>
+                        <div class="nota" style="margin-top:10px">
+                            <h3>Más allá del contexto</h3>
+                            <p>Cuando una app grande necesita compartir mucho estado, existen librerías como Zustand. En el ejercicio solo usas Context.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 7. PROVIDER EN main.jsx ===================== -->
+        <section class="slide" id="s-main" data-reto data-emote="idea"
+            data-ayuda="Lee dónde está el Provider en cada caso. Después elige qué rango tiene el piloto al volver a la página."
+            data-nova="Paso 7: `PilotoProvider` se coloca una vez en `main.jsx`, rodeando `<App />`. Así el estado no depende de la página que se pinte. Compara los dos casos y responde qué pasa al cambiar de ruta."
+            data-nova-fin="Un Provider dentro de una página se desmonta al salir de ella y su estado vuelve al inicial. En `main.jsx` no se desmonta al cambiar de ruta. Por eso el ejercicio envuelve `App` allí.">
+            <div class="marco">
+                <span class="etiqueta">PASO 7 · DÓNDE VA EL PROVIDER</span>
+                <h2>Un estado que sobrevive al cambiar de página</h2>
+                <div class="dos-col">
+                    <div>
+                        <pre class="codigo codigo-chico" id="mn-codigo" data-listo="1"></pre>
+                    </div>
+                    <div class="w-quiz reto-caja" id="quiz-mn" data-xp="15">
+                        <ol class="pasos"><li>Compara los dos casos de la izquierda.</li><li>Elige qué rango tiene el piloto.</li></ol>
+                        <p class="w-pregunta">Caso B: ascendes a Lía a <b>Piloto</b>, vas a otra ruta y vuelves a <code class="inline">PaginaMision</code>. ¿Qué rango ves?</p>
+                        <div class="w-opciones">
+                            <button class="w-opcion" data-pista="Con el Provider dentro de la página, el estado se pierde al salir de ella. Eso pasa en el caso B; en el caso A el piloto se conserva.">Piloto: el estado se conserva aunque el Provider se desmonte</button>
+                            <button class="w-opcion" data-ok>Cadete: al salir, el Provider se desmonta y su estado vuelve al inicial</button>
+                            <button class="w-opcion" data-pista="El contexto no guarda nada fuera de la memoria de React. Al desmontarse el Provider, su estado se pierde.">Piloto: React guarda el contexto en el navegador</button>
+                            <button class="w-opcion" data-pista="useContext devuelve el value del Provider. Como el Provider se vuelve a montar con su estado inicial, hay un piloto: Cadete.">Ninguno: <code class="inline">piloto</code> queda <code class="inline">undefined</code></button>
+                        </div>
+                        <p class="w-explica">En el caso B, <code class="inline">PilotoProvider</code> vive dentro de <code class="inline">PaginaMision</code>: al salir se desmonta y al volver arranca con <code class="inline">Cadete</code>. En el caso A, en <code class="inline">main.jsx</code>, el estado sobrevive.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 8. DEPURAR ===================== -->
+        <section class="slide" id="s-depurar" data-reto data-emote="oops"
+            data-ayuda="Lee el código de la izquierda, la pantalla y la consola. Elige qué cambiar. Después aparece el segundo caso."
+            data-nova="Paso 8: dos cadetes armaron su contexto y la pantalla queda en blanco. Lee el código, mira la consola y elige qué arreglar. Son los errores que más salen en el ejercicio."
+            data-nova-fin="Si el `value` no tiene la forma que desestructura el hijo, la variable queda `undefined`. Y un componente fuera del Provider recibe `null`. En los dos casos el error no capturado deja toda la pantalla en blanco.">
+            <div class="marco">
+                <span class="etiqueta">PASO 8 · DEPURAR</span>
+                <h2>Encuentra el error</h2>
+                <div class="dos-col">
+                    <div>
+                        <pre class="codigo codigo-chico" id="de-codigo" data-listo="1"></pre>
+                        <div class="consola-log" id="de-consola" role="log" aria-live="polite"></div>
+                        <p class="estado-vivo" style="margin-top:6px">Pantalla: <b>en blanco</b></p>
+                    </div>
+                    <div>
+                        <div class="w-quiz reto-caja" id="quiz-de1" data-xp="15">
+                            <ol class="pasos"><li>Lee el código y la consola.</li><li>Elige qué cambiar.</li></ol>
+                            <p class="w-pregunta"><code class="inline">Cabecera</code> debe seguir leyendo <code class="inline">const { piloto } = useContext(PilotoContext)</code>. ¿Qué cambias en <code class="inline">PilotoProvider</code>?</p>
+                            <div class="w-opciones">
+                                <button class="w-opcion" data-ok><code class="inline">value={piloto}</code> por <code class="inline">value={{ piloto }}</code></button>
+                                <button class="w-opcion" data-pista="El valor por defecto solo se usa sin Provider. Aquí hay Provider, y su value no trae la clave piloto.">Cambiar <code class="inline">createContext(null)</code> por <code class="inline">createContext(piloto)</code></button>
+                                <button class="w-opcion" data-pista="useContext viene de react. El hook está bien importado: el dato que llega no tiene la forma que Cabecera desestructura.">Importar <code class="inline">useContext</code> desde <code class="inline">react-router</code></button>
+                                <button class="w-opcion" data-pista="useContext no recibe un segundo argumento. El problema está en lo que PilotoProvider pone en value.">Llamar <code class="inline">useContext(PilotoContext, "piloto")</code></button>
+                            </div>
+                            <p class="w-explica">Con <code class="inline">value={piloto}</code> el contexto trae <code class="inline">{ nombre, rango }</code>. Al desestructurar <code class="inline">{ piloto }</code> se busca una clave que no existe y queda <code class="inline">undefined</code>.</p>
+                        </div>
+                        <div class="w-quiz reto-caja oculto" id="quiz-de2" data-xp="15">
+                            <ol class="pasos"><li>Lee el código nuevo y la consola.</li><li>Elige qué cambiar.</li></ol>
+                            <p class="w-pregunta">El <code class="inline">value</code> ya es correcto, pero la pantalla sigue en blanco con este error. ¿Qué cambias?</p>
+                            <div class="w-opciones">
+                                <button class="w-opcion" data-pista="Cabecera no necesita value por props: lo lee del Provider. Lo que importa es su lugar en el árbol."><code class="inline">Cabecera</code> debe recibir <code class="inline">value</code> por props</button>
+                                <button class="w-opcion" data-ok>Mover <code class="inline">&lt;Cabecera /&gt;</code> dentro de <code class="inline">&lt;PilotoProvider&gt;</code></button>
+                                <button class="w-opcion" data-pista="Tablero ya está dentro del Provider. Cambiarle algo no afecta al componente que lanza el error.">Importar <code class="inline">PilotoContext</code> también en <code class="inline">Tablero</code></button>
+                                <button class="w-opcion" data-pista="El valor por defecto solo cambia el mensaje del error. Lo que falta es el Provider por encima de quien lee.">Escribir <code class="inline">createContext(piloto)</code> en el archivo del contexto</button>
+                            </div>
+                            <p class="w-explica">El Provider solo alcanza a lo que tiene dentro. <code class="inline">Cabecera</code> quedó fuera y recibe el valor por defecto, <code class="inline">null</code>; el error sin capturar deja toda la pantalla en blanco.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== FINAL ===================== -->
+        <section class="slide" id="s-final" data-final data-emote="celebra"
+            data-nova="¡Misión completa! En el ejercicio MO-501 aplicas esto al Taller del Mercado Orbital: creas `NaveContext` y `NaveProvider`, lo colocas en `main.jsx` y lees `nave` y `elegirPieza` en `SelectorPiezas`, `VistaNave` y `PanelStats`.">
+            <div class="marco final">
+                <span class="etiqueta">MISIÓN COMPLETA</span>
+                <h2>Estado que viaja</h2>
+                <div class="final-estrellas"></div>
+                <div class="final-xp"></div>
+                <p class="mini-ayuda" style="margin:2px 0 0">Tiempo: <b data-tiempo-final>0:00</b></p>
+                <a class="btn" href="../../index.html" style="text-decoration:none;display:inline-block;margin-top:10px">← Volver al hangar</a>
+                <p class="receta-titulo">Tu lista de repaso para el ejercicio de la semana</p>
+                <div class="checklist">
+                    <div title="Volver a este paso" data-ir="s-drilling">1 · Prop drilling: <code class="inline">piloto</code> pasa por componentes que no lo usan.</div>
+                    <div title="Volver a este paso" data-ir="s-crear">2 · <code class="inline">createContext(null)</code> en su archivo, exportado.</div>
+                    <div title="Volver a este paso" data-ir="s-provider">3 · <code class="inline">PilotoProvider({ children })</code> con estado y <code class="inline">value</code>.</div>
+                    <div title="Volver a este paso" data-ir="s-consumir">4 · <code class="inline">const { piloto, ascender } = useContext(PilotoContext);</code></div>
+                    <div title="Volver a este paso" data-ir="s-sin">5 · Sin Provider, <code class="inline">useContext</code> devuelve <code class="inline">null</code> y falla.</div>
+                    <div title="Volver a este paso" data-ir="s-cuando">6 · Contexto para datos que cruzan niveles; props para el resto.</div>
+                    <div title="Volver a este paso" data-ir="s-main">7 · El Provider en <code class="inline">main.jsx</code> mantiene el estado entre rutas.</div>
+                    <div title="Volver a este paso" data-ir="s-depurar">8 · Si falla: forma del <code class="inline">value</code> y lugar del Provider.</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="nova-dock">
+        <div class="nova-retrato"></div>
+        <div class="nova-globo"><b>NOVA</b><p class="nova-texto"></p></div>
+        <div class="nav">
+            <button class="btn btn-sec nav-anterior" aria-label="Slide anterior">←</button>
+            <button class="btn btn-sec nav-pista" hidden>Pista</button>
+            <button class="btn nav-siguiente">Siguiente →</button>
+        </div>
+    </footer>
+</div>
+
+<script src="../../assets/vendor/three.min.js"></script>
+<script src="../../assets/js/fondo-espacio.js"></script>
+<script src="../../assets/js/audio.js"></script>
+<script src="../../assets/js/motor.js"></script>
+<script src="../../assets/js/guia.js"></script>
+<script src="mision.js"></script>
+</body>
+</html>
