@@ -221,12 +221,19 @@ var Motor = (function () {
         oops: "nova_oops"
     };
 
+    // Guía de la misión: Nova (módulos 1 y 2) o Verek (módulos 3 y 4).
+    // Se elige con data-personaje en el <body>. Verek usa assets/img/verek/verek_<emote>.webp
+    function personaje() {
+        return document.body.dataset.personaje || "nova";
+    }
+
     function archivoEmote(emote) {
+        if (personaje() !== "nova") return personaje() + "_" + emote + ".webp";
         return (ARCHIVO_EMOTE[emote] || emote) + ".webp";
     }
 
     function rutaImagen(emote) {
-        return document.body.dataset.raiz + "assets/img/nova/" + archivoEmote(emote);
+        return document.body.dataset.raiz + "assets/img/" + personaje() + "/" + archivoEmote(emote);
     }
 
     function ponerRetrato(emote) {
@@ -239,7 +246,7 @@ var Motor = (function () {
         img.src = rutaImagen(emote);
         img.onerror = function () {
             // La imagen aún no existe: dejamos un marcador con el nombre del archivo
-            cont.innerHTML = '<div class="img-falta">NOVA<br>' + archivoEmote(emote) + "</div>";
+            cont.innerHTML = '<div class="img-falta">' + personaje().toUpperCase() + "<br>" + archivoEmote(emote) + "</div>";
         };
         cont.appendChild(img);
         cont.classList.remove("rebote");

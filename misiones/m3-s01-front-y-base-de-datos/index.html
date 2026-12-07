@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>El front habla con la base de datos · Simulador</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%2361dafb' stroke-width='16' stroke-dasharray='18 8'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%2361dafb'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="../../assets/css/fuentes.css">
+    <link rel="stylesheet" href="../../assets/css/base.css">
+    <link rel="stylesheet" href="../../assets/css/mision.css">
+    <link rel="stylesheet" href="../../assets/css/guia.css">
+    <link rel="stylesheet" href="mision.css">
+</head>
+<body class="mision" data-raiz="../../" data-personaje="verek">
+<div id="fondo-espacio"></div>
+<a class="saltar" href="#escenario">Saltar al contenido</a>
+<div class="aviso-pantalla">La ventana es muy angosta. Agrándala o ponla en pantalla completa para jugar la misión.</div>
+
+<div class="capa app">
+    <header class="hud">
+        <a class="hud-volver" href="../../index.html">← Hangar</a>
+        <div class="hud-titulo">El front habla con la base de datos <small>Módulo 3 · Semana 1</small></div>
+        <div class="hud-progreso"><div class="hud-barra"><span></span></div><span class="hud-paso">1 / 10</span></div>
+        <div class="hud-xp"><b>0</b> XP</div>
+        <button class="hud-sonido" title="Sonido (efectos y música)" aria-label="Silenciar todo el sonido"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button class="hud-musica" title="Música de fondo" aria-label="Encender la música"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 17V5l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.7" fill="currentColor"/><circle cx="17.5" cy="15.5" r="2.7" fill="currentColor"/></svg></button>
+        <input class="hud-vol" type="range" min="0" max="50" value="14" title="Volumen de la música" aria-label="Volumen de la música">
+    </header>
+
+    <main class="escenario" id="escenario" tabindex="-1">
+
+        <!-- ===================== PORTADA ===================== -->
+        <section class="slide" id="s-portada" data-emote="hola"
+            data-nova="Cadete, soy Verek, de soporte. El equipo ya está en el planeta y los datos ahora se leen de una base de datos real. Practicamos con una biblioteca de barrio: una tabla `libros` en Supabase. Avanza con el botón o con la flecha →.">
+            <div class="portada">
+                <div class="mision-num">MÓDULO 3 · SEMANA 1</div>
+                <h1>El front habla con la base de datos</h1>
+                <p class="lead">Lees una tabla de Supabase desde React con <code class="inline">supabase-js</code>. Practicas con la tabla <code class="inline">libros</code> de una biblioteca de barrio, línea por línea.</p>
+                <ol class="ruta" aria-label="Pasos de la misión">
+                    <li>Sin Express</li><li>createClient</li><li>Llaves</li><li>select</li><li>RLS</li><li>useEffect</li><li>Depurar</li><li>Mini reto</li>
+                </ol>
+                <div class="portada-datos">
+                    <div class="dato"><b>20–25 min</b><span>tiempo sugerido (el reloj de arriba cuenta)</span></div>
+                    <div class="dato"><b><span data-total-retos>0</span> retos</b><span>para ganar XP</span></div>
+                    <div class="dato"><b>3 estrellas</b><span>al final según tu XP</span></div>
+                </div>
+                <p class="prereq"><b>Antes de empezar:</b> basta con conocer <code class="inline">useState</code>, <code class="inline">useEffect</code> y el fetch con cuatro estados de la Misión 39. Lo que haga falta se recuerda en cada paso.</p>
+                <div class="portada-botones">
+                    <button class="btn" data-siguiente>Empezar →</button>
+                    <button class="btn btn-sec" data-musica-toggle data-texto-off="Encender música (mejor con audífonos)" data-texto-on="Música encendida · apagar" aria-pressed="false">Encender música (mejor con audífonos)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== TUTORIAL ===================== -->
+        <section class="slide" id="s-tutorial" data-reto data-emote="tip"
+            data-ayuda="Pulsa el botón que brilla. Después haz clic en la ficha libro, luego en el hueco, y pulsa Comprobar."
+            data-nova="Soy Verek, de soporte. Antes de empezar, un minuto de práctica. Lo que brilla en amarillo es lo siguiente que debes tocar, y el globito amarillo te dice qué hacer. Haz los dos retos de la derecha."
+            data-nova-fin="Eso es todo. En cada reto, sigue el brillo amarillo y los pasos numerados. Si fallas dos veces aparece «Ver solución»; el botón Pista de abajo te repite qué hacer.">
+            <div class="marco">
+                <span class="etiqueta">ANTES DE EMPEZAR · CÓMO SE JUEGA</span>
+                <h2>Calentamiento de un minuto</h2>
+                <div class="dos-col">
+                    <ul class="leyenda">
+                        <li><b class="etq brillo">Brillo amarillo</b><span>Es lo siguiente que debes tocar. El globito te dice qué hacer.</span></li>
+                        <li><b class="etq">RETO 1 DE 2</b><span>Los retos se hacen en orden. El que todavía no toca se ve apagado.</span></li>
+                        <li><b class="etq">Pista</b><span>Botón de abajo a la derecha. Te repite qué hacer en la slide.</span></li>
+                        <li><b class="etq">Ver solución</b><span>Aparece después de dos errores en un reto. Da menos XP.</span></li>
+                        <li><b class="etq">← →</b><span>Las flechas del teclado cambian de slide. «Siguiente» se activa al terminar los retos.</span></li>
+                    </ul>
+                    <div>
+                        <div class="reto-caja reto-texto tarea reto-fila" id="reto-tut-1" data-xp="5" style="margin:0 0 14px">
+                            <ol class="pasos"><li>Pulsa el botón que brilla.</li></ol>
+                            <button class="btn" id="tut-btn" data-guia="clic aquí">Probar el botón</button>
+                        </div>
+                        <div class="w-huecos reto-caja" data-xp="5" data-pista="La ficha correcta es `libro`: la ficha muestra un solo libro.">
+                            <ol class="pasos">
+                                <li>Haz clic en la ficha <b>libro</b> y luego en el hueco. También puedes arrastrarla.</li>
+                                <li>Pulsa <b>Comprobar</b>.</li>
+                            </ol>
+                            <script type="text/x-jsx">
+                                <Ficha libro={[[libro]]} />
+                            </script>
+                            <div class="fichas">
+                                <span class="ficha">libro</span>
+                                <span class="ficha">libros</span>
+                            </div>
+                            <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ===================== 1. SIN EXPRESS ===================== -->
+        <section class="slide" id="s-camino" data-reto data-emote="idea"
+            data-ayuda="Lleva cada pieza a su caja según dónde corre, y pulsa Comprobar. Después aparece la pregunta."
+            data-nova="Paso 1: antes, el navegador pedía los datos a un servidor Express y Express a la base de datos. Ahora el navegador le pide a Supabase. Clasifica qué corre en el navegador y qué vive en Supabase."
+            data-nova-fin="La tabla y sus reglas viven en Supabase. En el navegador corre tu código de React y la librería `supabase-js`, que le hace los pedidos. Las reglas de acceso que antes se escribían en Express ahora van en la tabla.">
+            <div class="marco">
+                <span class="etiqueta">PASO 1 · SIN EXPRESS EN MEDIO</span>
+                <h2>Quién hace qué</h2>
+                <div class="dos-col">
+                    <div>
+                        <pre class="codigo codigo-chico" id="ca-codigo" data-listo="1"></pre>
+                        <div class="nota" style="margin-top:10px">
+                            <p><code class="inline">supabase-js</code> es la librería que llama a la API de la tabla. Esa API la crea Supabase sola cuando creas la tabla.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="w-clasificar reto-caja" id="clas-ca" data-xp="15"
+                            data-pista="`useEffect` y `supabase-js` son código de tu app React, que corre en el navegador. La tabla y la API de la tabla están en Supabase.">
+                            <ol class="pasos"><li>Lleva cada pieza a su caja: arrastra, o haz clic en la ficha y luego en la caja.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+                            <div class="clasif-pool">
+                                <span class="item" data-cat="nav">useEffect</span>
+                                <span class="item" data-cat="sup">la tabla libros</span>
+                                <span class="item" data-cat="nav">supabase-js</span>
+                                <span class="item" data-cat="sup">la API de la tabla</span>
+                            </div>
+                            <div class="cubos">
+                                <div class="cubo" data-cat="nav"><h4>En el navegador</h4><div class="cubo-zona"></div></div>
+                                <div class="cubo" data-cat="sup"><h4>En Supabase</h4><div class="cubo-zona"></div></div>
+                            </div>
+                            <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                        </div>
+                        <div class="w-quiz reto-caja oculto" id="quiz-ca" data-xp="15">
+                            <ol class="pasos"><li>Mira el esquema de la izquierda.</li><li>Elige la respuesta.</li></ol>
+                            <p class="w-pregunta">En la Fase 2, Express decidía qué datos devolver. Con Supabase, ¿dónde se decide quién puede leer la tabla?</p>
+                            <div class="w-opciones">
+                                <button class="w-opcion" data-ok>En la propia tabla, con políticas RLS</button>
+                                <button class="w-opcion" data-pista="React corre en el navegador y cualquiera puede leer su código. Las reglas de acceso no pueden vivir ahí.">En el componente de React, con un <code class="inline">if</code></button>
+                                <button class="w-opcion" data-pista="supabase-js solo hace los pedidos. Quién puede leer qué se decide en la base de datos.">En <code class="inline">supabase-js</code>, al crear el cliente</button>
+                                <button class="w-opcion" data-pista="Ya no hay servidor Express en este camino. La regla vive en la tabla.">En un servidor Express que hay que programar de todos modos</button>
+                            </div>
+                            <p class="w-explica">Las reglas de acceso se escriben en la tabla con RLS. El navegador pide y la base de datos decide qué filas devolver.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 2. createClient ===================== -->
+        <section class="slide" id="s-cliente" data-reto data-emote="tip"
+            data-ayuda="Completa el import, la variable y los dos valores de createClient, ficha por ficha, y pulsa Comprobar. Después aparece una pregunta."
+            data-nova="Paso 2: el cliente se crea una sola vez, en `src/lib/supabase.js`. `createClient` recibe la URL del proyecto y la llave publishable. Las dos salen del archivo `.env`, y Vite solo deja pasar las variables que empiezan por `VITE_`."
+            data-nova-fin="`createClient(url, llave)` devuelve el objeto `supabase`. Cualquier componente que lo importe puede pedir datos. La instalación es `pnpm add @supabase/supabase-js`.">
+            <div class="marco">
+                <span class="etiqueta">PASO 2 · EL CLIENTE</span>
+                <h2><code class="inline">createClient</code>: la conexión</h2>
+                <div class="col-ancha">
+                    <div class="w-huecos reto-caja" id="huecos-cl" data-xp="15"
+                        data-pista="La función se llama create + Client. La variable de la URL empieza por VITE_. Al final se le pasan las dos constantes de arriba: primero la URL y luego la llave.">
+                        <ol class="pasos"><li>Completa el import, el nombre de la variable de la URL y los dos valores de <code class="inline">createClient</code>.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+                        <script type="text/x-jsx">
+                            // src/lib/supabase.js
+                            import { [[createClient]] } from "@supabase/supabase-js";
+
+                            const url = import.meta.env.[[VITE_SUPABASE_URL]];
+                            const llave = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+
+                            export const supabase = createClient([[url]], [[llave]]);
+                        </script>
+                        <div class="fichas">
+                            <span class="ficha">createClient</span>
+                            <span class="ficha">SUPABASE_URL</span>
+                            <span class="ficha">VITE_SUPABASE_URL</span>
+                            <span class="ficha">llave</span>
+                            <span class="ficha">url</span>
+                            <span class="ficha">useState</span>
+                        </div>
+                        <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                    </div>
+                    <div>
+                        <div class="nota" id="cl-nota">
+                            <h3>El archivo .env</h3>
+                            <p>Vive en la raíz del proyecto, junto a <code class="inline">package.json</code>:</p>
+                            <pre class="codigo codigo-chico" id="cl-env" data-listo="1"></pre>
+                            <p>Está en <code class="inline">.gitignore</code>, así que no sube a GitHub.</p>
+                        </div>
+                        <div class="w-quiz reto-caja oculto" id="quiz-cl" data-xp="15">
+                            <ol class="pasos"><li>Lee la situación.</li><li>Elige qué haces.</li></ol>
+                            <p class="w-pregunta">Cambias un valor del <code class="inline">.env</code> con <code class="inline">pnpm dev</code> corriendo y la app sigue usando el valor viejo. ¿Qué haces?</p>
+                            <div class="w-opciones">
+                                <button class="w-opcion" data-ok>Detengo <code class="inline">pnpm dev</code> con Ctrl + C y lo vuelvo a correr</button>
+                                <button class="w-opcion" data-pista="Recargar el navegador no vuelve a leer el .env. Vite lo lee una sola vez, al arrancar.">Recargo el navegador con F5</button>
+                                <button class="w-opcion" data-pista="El código no cambió: lo que cambió es el .env. Vite lo lee solo al arrancar.">Reescribo <code class="inline">supabase.js</code></button>
+                                <button class="w-opcion" data-pista="La URL sale del .env que Vite leyó al arrancar.">Desinstalo y vuelvo a instalar <code class="inline">@supabase/supabase-js</code></button>
+                            </div>
+                            <p class="w-explica">Vite lee el <code class="inline">.env</code> solo al arrancar. Después de crearlo o cambiarlo, hay que reiniciar <code class="inline">pnpm dev</code>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 3. LLAVES ===================== -->
+        <section class="slide" id="s-llaves" data-reto data-emote="advertencia"
+            data-ayuda="Lleva cada dato a su caja y pulsa Comprobar. Después aparece la pregunta."
+            data-nova="Paso 3: Supabase te da dos tipos de llave. La publishable puede ir en el front porque solo hace lo que permiten las políticas. La secret, antes llamada `service_role`, se salta todas las políticas y solo vive en un servidor."
+            data-nova-fin="Todo lo que lleva `VITE_` termina en el código que baja el navegador, y cualquiera puede verlo. Por eso en el front solo va la URL y la llave publishable. Una llave secret en el front es un acceso total para cualquiera.">
+            <div class="marco">
+                <span class="etiqueta">PASO 3 · LAS LLAVES</span>
+                <h2>Qué llave va dónde</h2>
+                <div class="col-ancha">
+                    <div class="w-clasificar reto-caja" id="clas-ll" data-xp="15"
+                        data-pista="La URL del proyecto y la llave publishable son las dos que van en el `.env` del front. La secret y la service_role se saltan RLS: solo van en un servidor.">
+                        <ol class="pasos"><li>Lleva cada dato a su caja: arrastra, o haz clic en la ficha y luego en la caja.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+                        <div class="clasif-pool">
+                            <span class="item" data-cat="front">la llave publishable</span>
+                            <span class="item" data-cat="serv">la llave secret</span>
+                            <span class="item" data-cat="front">la URL del proyecto</span>
+                            <span class="item" data-cat="serv">la llave service_role</span>
+                        </div>
+                        <div class="cubos">
+                            <div class="cubo" data-cat="front"><h4>Puede ir en el front (.env con VITE_)</h4><div class="cubo-zona"></div></div>
+                            <div class="cubo" data-cat="serv"><h4>Solo en un servidor</h4><div class="cubo-zona"></div></div>
+                        </div>
+                        <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                    </div>
+                    <div>
+                        <div class="w-quiz reto-caja oculto" id="quiz-ll" data-xp="15">
+                            <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol>
+                            <p class="w-pregunta">Un compañero escribe <code class="inline">VITE_SUPABASE_SECRET_KEY</code> en el <code class="inline">.env</code> del front. ¿Qué pasa con esa llave?</p>
+                            <div class="w-opciones">
+                                <button class="w-opcion" data-ok>Vite la mete en el código que baja el navegador y cualquiera puede verla</button>
+                                <button class="w-opcion" data-pista="El .env solo evita que el archivo suba a GitHub. Lo que lleva VITE_ se incluye en el código que recibe el navegador.">Queda oculta porque el <code class="inline">.env</code> está en <code class="inline">.gitignore</code></button>
+                                <button class="w-opcion" data-pista="Vite no cifra nada. Cualquier valor con VITE_ queda como texto en el código del navegador.">Vite la cifra antes de enviarla</button>
+                                <button class="w-opcion" data-pista="El prefijo VITE_ hace justo lo contrario: deja pasar la variable al navegador.">Vite la ignora porque dice SECRET</button>
+                            </div>
+                            <p class="w-explica">Las variables con <code class="inline">VITE_</code> son públicas: quedan escritas en el código del navegador. Una llave secret ahí da acceso total a la base de datos.</p>
+                        </div>
+                        <div class="nota" id="ll-nota">
+                            <h3>Dos llaves</h3>
+                            <table class="tabla-chica">
+                                <tr><td><b>publishable</b> (antes <code class="inline">anon</code>)</td><td>En el front. Solo hace lo que permitan las políticas.</td></tr>
+                                <tr><td><b>secret</b> (antes <code class="inline">service_role</code>)</td><td>Solo en un servidor. Salta RLS.</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 4. LEER UNA TABLA ===================== -->
+        <section class="slide" id="s-leer" data-reto data-emote="recuerda"
+            data-ayuda="Completa la consulta, ficha por ficha, y pulsa Comprobar. Después aparece una pregunta."
+            data-nova="Paso 4: para leer filas se encadenan tres llamadas: `from` elige la tabla, `select` elige las columnas y `order` las ordena. `await` espera la respuesta, como el fetch de la Misión 39. Llega un objeto con `data` y `error`."
+            data-nova-fin="Con `await`, `supabase` devuelve `{ data, error }`. Si todo sale bien, `data` es un arreglo con un objeto por fila y `error` vale `null`. Si falla, `data` vale `null` y `error` trae `message`.">
+            <div class="marco">
+                <span class="etiqueta">PASO 4 · LEER UNA TABLA</span>
+                <h2><code class="inline">from</code>, <code class="inline">select</code> y <code class="inline">order</code></h2>
+                <div class="col-ancha">
+                    <div class="w-huecos reto-caja" id="huecos-le" data-xp="15"
+                        data-pista="Con from se elige la tabla, con select las columnas y con order el orden. La respuesta se desestructura en data y error.">
+                        <ol class="pasos"><li>Completa los nombres de la respuesta y de las tres llamadas.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+                        <script type="text/x-jsx">
+                            const { [[data]], error } = await supabase
+                                .[[from]]("libros")
+                                .[[select]]("*")
+                                .[[order]]("titulo");
+                        </script>
+                        <div class="fichas">
+                            <span class="ficha">order</span>
+                            <span class="ficha">rows</span>
+                            <span class="ficha">select</span>
+                            <span class="ficha">data</span>
+                            <span class="ficha">filter</span>
+                            <span class="ficha">from</span>
+                        </div>
+                        <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                    </div>
+                    <div>
+                        <div class="nota" id="le-nota">
+                            <h3>Qué es el asterisco</h3>
+                            <p><code class="inline">"*"</code> pide todas las columnas de la tabla: <code class="inline">id</code>, <code class="inline">titulo</code>, <code class="inline">autor</code> y <code class="inline">disponible</code>.</p>
+                        </div>
+                        <div class="w-quiz reto-caja oculto" id="quiz-le" data-xp="15">
+                            <ol class="pasos"><li>Piensa en la tabla <code class="inline">libros</code> con 6 filas.</li><li>Elige qué trae <code class="inline">data</code> cuando todo sale bien.</li></ol>
+                            <p class="w-pregunta">La consulta funciona. ¿Qué trae <code class="inline">data</code>?</p>
+                            <div class="w-opciones">
+                                <button class="w-opcion" data-ok>Un arreglo con 6 objetos, uno por fila</button>
+                                <button class="w-opcion" data-pista="data es un arreglo de objetos, listo para recorrerlo con map.">Un texto JSON que hay que convertir con <code class="inline">JSON.parse</code></button>
+                                <button class="w-opcion" data-pista="Con varias filas, data es un arreglo, no un objeto suelto.">Un solo objeto con las 6 filas dentro</button>
+                                <button class="w-opcion" data-pista="data trae las filas. El que vale null cuando todo sale bien es error.">Siempre <code class="inline">null</code></button>
+                            </div>
+                            <p class="w-explica"><code class="inline">data</code> es un arreglo de objetos, uno por fila. Se recorre con <code class="inline">.map()</code> como cualquier lista de la Misión 35.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 5. RLS ===================== -->
+        <section class="slide" id="s-rls" data-reto data-emote="oops"
+            data-ayuda="Marca o desmarca las casillas y pulsa Pedir libros para ver la respuesta de cada caso. Luego elige qué responde una tabla con RLS y sin política. Después aparece la segunda pregunta."
+            data-nova="Paso 5: RLS son las reglas de cada tabla. Con RLS activado, solo se puede lo que una política permita. Prueba las tres combinaciones y mira la respuesta. Una tabla con RLS y sin política tiene una respuesta que sorprende."
+            data-nova-fin="RLS activado y sin política de `select`: `data` llega como `[]` y `error` como `null`. La consulta funciona y no avisa de nada. Si una lista llega vacía y sin error, revisa la política antes de tocar React.">
+            <div class="marco">
+                <span class="etiqueta">PASO 5 · RLS</span>
+                <h2>Quién puede leer qué</h2>
+                <div class="dos-col">
+                    <div>
+                        <div class="w-quiz reto-caja" id="quiz-rl1" data-xp="15">
+                            <ol class="pasos">
+                                <li>Prueba las casillas y pulsa <b>Pedir libros</b>.</li>
+                                <li>Elige la respuesta de abajo.</li>
+                            </ol>
+                            <div class="rls-panel">
+                                <label class="rls-op"><input type="checkbox" id="rls-on"> RLS activado en la tabla <code class="inline">libros</code></label>
+                                <label class="rls-op"><input type="checkbox" id="rls-pol"> Política de lectura (<code class="inline">select</code>)</label>
+                                <button class="btn btn-sec" id="rls-pedir" data-guia="1 · pulsa Pedir libros">Pedir libros</button>
+                            </div>
+                            <div class="consola-log" id="rls-consola" role="log" aria-live="polite"></div>
+                            <p class="w-pregunta">Con RLS activado y sin política, ¿qué responde la consulta?</p>
+                            <div class="w-opciones">
+                                <button class="w-opcion" data-ok><code class="inline">data</code> es <code class="inline">[]</code> y <code class="inline">error</code> es <code class="inline">null</code></button>
+                                <button class="w-opcion" data-pista="La respuesta no trae error: error vale null. Mira lo que mostró la consola cuando probaste esa combinación.">Un error que dice que no tienes permiso</button>
+                                <button class="w-opcion" data-pista="Sin una política que lo permita, RLS no deja ver ninguna fila.">Las 6 filas, porque la llave publishable es válida</button>
+                                <button class="w-opcion" data-pista="Cuando falla, data vale null. En este caso la consulta no falla: devuelve una lista vacía.">Un <code class="inline">data</code> en <code class="inline">null</code></button>
+                            </div>
+                            <p class="w-explica">Con RLS activado y sin política, la consulta funciona y devuelve una lista vacía, sin ningún mensaje de error.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="w-huecos reto-caja oculto" id="huecos-rl" data-xp="15"
+                            data-pista="La política cubre las lecturas, así que usa `select`. Aplica a `anon`, que es quien usa la llave publishable sin sesión. `using (true)` deja pasar todas las filas.">
+                            <ol class="pasos"><li>Completa la política que permite leer <code class="inline">libros</code> a quien usa la llave publishable.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+                            <script type="text/x-jsx">
+                                create policy "Lectura pública de libros"
+                                    on public.libros
+                                    for [[select]]
+                                    to [[anon]], authenticated
+                                    using ([[true]]);
+                            </script>
+                            <div class="fichas">
+                                <span class="ficha">insert</span>
+                                <span class="ficha">true</span>
+                                <span class="ficha">select</span>
+                                <span class="ficha">false</span>
+                                <span class="ficha">anon</span>
+                                <span class="ficha">admin</span>
+                            </div>
+                            <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                        </div>
+                        <div class="nota" id="rl-nota">
+                            <h3>Una política</h3>
+                            <p>Es una regla escrita en SQL, por tabla. <code class="inline">for select</code> cubre las lecturas, y <code class="inline">to anon</code> aplica a quien usa la llave publishable sin haber iniciado sesión.</p>
+                            <p>Esta lección solo usa políticas de lectura. Escribir datos llega en la Misión 46.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 6. useEffect ===================== -->
+        <section class="slide" id="s-efecto" data-reto data-emote="recuerda"
+            data-ayuda="Completa la función cargarLibros, ficha por ficha, y pulsa Comprobar. Después aparece una pregunta."
+            data-nova="Paso 6: es el mismo patrón de la Misión 39, con un cambio. Con `fetch` usabas `try` y `catch`. Con Supabase el error llega en la variable `error`, así que se revisa con un `if`."
+            data-nova-fin="`useEffect` con `[]` llama a `cargarLibros` una vez, al montar. Dentro, `if (error)` guarda el mensaje o, si no hay error, guarda `data`. `setCargando(false)` va al final para que salgan los dos casos del estado de carga.">
+            <div class="marco">
+                <span class="etiqueta">PASO 6 · EN UN USEEFFECT</span>
+                <h2>Los cuatro estados con Supabase</h2>
+                <div class="col-ancha">
+                    <div class="w-huecos reto-caja" id="huecos-ef" data-xp="15"
+                        data-pista="Si `error` existe, se guarda su mensaje con `setError`. Si no, se guardan las filas con `setLibros`.">
+                        <ol class="pasos"><li>Completa el <code class="inline">if</code> y los dos <code class="inline">set</code>.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+                        <script type="text/x-jsx">
+                            async function cargarLibros() {
+                                setCargando(true);
+                                setError("");
+
+                                const { data, error } = await supabase.from("libros").select("*");
+
+                                if ([[error]]) {
+                                    [[setError]](error.message);
+                                } else {
+                                    [[setLibros]](data);
+                                }
+
+                                setCargando(false);
+                            }
+                        </script>
+                        <div class="fichas">
+                            <span class="ficha">setLibros</span>
+                            <span class="ficha">data</span>
+                            <span class="ficha">error</span>
+                            <span class="ficha">setCargando</span>
+                            <span class="ficha">setError</span>
+                        </div>
+                        <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                    </div>
+                    <div>
+                        <div class="nota" id="ef-nota">
+                            <h3>Se llama una vez</h3>
+                            <pre class="codigo codigo-chico" id="ef-uso" data-listo="1"></pre>
+                        </div>
+                        <div class="w-quiz reto-caja oculto" id="quiz-ef" data-xp="15">
+                            <ol class="pasos"><li>Imagina la función sin el <code class="inline">if (error)</code>: siempre hace <code class="inline">setLibros(data)</code>.</li><li>Elige qué pasa si la tabla no existe.</li></ol>
+                            <p class="w-pregunta">La tabla no existe y <code class="inline">ListaLibros</code> lee <code class="inline">libros.length</code>. ¿Qué pasa?</p>
+                            <div class="w-opciones">
+                                <button class="w-opcion" data-ok><code class="inline">data</code> llega <code class="inline">null</code>, <code class="inline">libros</code> queda <code class="inline">null</code> y <code class="inline">libros.length</code> lanza un <code class="inline">TypeError</code></button>
+                                <button class="w-opcion" data-pista="supabase no lanza excepciones: devuelve el problema en error. Sin el if, nadie lo lee.">Supabase lanza una excepción y la pantalla muestra el error</button>
+                                <button class="w-opcion" data-pista="Cuando falla, data vale null, no un arreglo vacío.">La pantalla muestra "el atlas está vacío" sin ningún error</button>
+                                <button class="w-opcion" data-pista="La consulta falla sola: el que no se entera es tu código, que no revisa error.">Todo funciona normal</button>
+                            </div>
+                            <p class="w-explica">Con un error, <code class="inline">data</code> vale <code class="inline">null</code>. Sin el <code class="inline">if (error)</code> ese <code class="inline">null</code> llega al estado y <code class="inline">libros.length</code> falla.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 7. DEPURAR ===================== -->
+        <section class="slide" id="s-depurar" data-reto data-emote="oops"
+            data-ayuda="Lee la consola de cada caso y elige qué revisar primero. Después aparece el segundo caso."
+            data-nova="Paso 7: dos síntomas que se repiten mucho. En cada caso lee la consola y elige qué revisar primero. Son los que más aparecen en el ejercicio."
+            data-nova-fin="Una lista vacía sin error apunta a la política de la tabla. `supabaseUrl is required.` apunta al `.env`: no existe, está mal escrito o falta reiniciar `pnpm dev`.">
+            <div class="marco">
+                <span class="etiqueta">PASO 7 · DEPURAR</span>
+                <h2>Qué revisar primero</h2>
+                <div class="dos-col">
+                    <div>
+                        <p class="estado-vivo" id="de-caso">Caso 1 de 2</p>
+                        <div class="consola-log" id="de-consola" role="log" aria-live="polite"></div>
+                    </div>
+                    <div>
+                        <div class="w-quiz reto-caja" id="quiz-de1" data-xp="15">
+                            <ol class="pasos"><li>Lee la consola.</li><li>Elige qué revisas primero.</li></ol>
+                            <p class="w-pregunta">La tabla tiene 6 libros en Supabase, pero la pantalla dice "No hay libros" y la consola muestra esto. ¿Qué revisas primero?</p>
+                            <div class="w-opciones">
+                                <button class="w-opcion" data-ok>Si la tabla tiene una política de <code class="inline">select</code></button>
+                                <button class="w-opcion" data-pista="El error vale null: la consulta llegó bien. Un useEffect mal escrito no explica una respuesta vacía.">El arreglo de dependencias del <code class="inline">useEffect</code></button>
+                                <button class="w-opcion" data-pista="Una llave inválida da un error en la respuesta. Aquí error es null.">Si la llave publishable está mal copiada</button>
+                                <button class="w-opcion" data-pista="La respuesta llegó. Revisa lo que la tabla deja ver.">Si hay internet</button>
+                            </div>
+                            <p class="w-explica">La consulta llegó bien (<code class="inline">error</code> es <code class="inline">null</code>) y volvió vacía. Con RLS activado y sin política de <code class="inline">select</code> esa es la respuesta.</p>
+                        </div>
+                        <div class="w-quiz reto-caja oculto" id="quiz-de2" data-xp="15">
+                            <ol class="pasos"><li>Lee la consola nueva.</li><li>Elige qué revisas primero.</li></ol>
+                            <p class="w-pregunta">Ahora la app ni siquiera abre y la consola muestra este error. ¿Qué revisas primero?</p>
+                            <div class="w-opciones">
+                                <button class="w-opcion" data-pista="La tabla no se ha consultado todavía: el error sale al crear el cliente.">La política RLS de la tabla</button>
+                                <button class="w-opcion" data-ok>El archivo <code class="inline">.env</code>: que exista, que el nombre empiece por <code class="inline">VITE_</code> y que reiniciaste <code class="inline">pnpm dev</code></button>
+                                <button class="w-opcion" data-pista="El error sale antes de pedir ninguna fila, así que el orden de las filas no influye.">El <code class="inline">.order("titulo")</code> de la consulta</button>
+                                <button class="w-opcion" data-pista="El error nombra la URL del proyecto: viene de una variable de entorno que llegó vacía.">Que la tabla se llame <code class="inline">libros</code></button>
+                            </div>
+                            <p class="w-explica">El cliente se crea con una URL que llegó <code class="inline">undefined</code>. El <code class="inline">.env</code> no existe, la variable no empieza por <code class="inline">VITE_</code> o falta reiniciar <code class="inline">pnpm dev</code>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 8. MINI RETO ===================== -->
+        <section class="slide" id="s-mini" data-reto data-emote="idea"
+            data-ayuda="En cada fragmento hay una línea con el error. Haz clic en ella (con teclado: Tab y Enter)."
+            data-nova="Mini reto: tres fragmentos con un error cada uno. Una consulta sin `await`, una variable sin el prefijo y un efecto sin arreglo de dependencias. Marca la línea del error en cada uno."
+            data-nova-fin="Sin `await`, `data` y `error` salen `undefined`. Sin `VITE_`, la variable no llega al navegador. Sin arreglo de dependencias, el efecto corre tras cada pintado y el pedido se repite sin parar.">
+            <div class="marco">
+                <span class="etiqueta">MINI RETO · ERRORES TÍPICOS</span>
+                <h2>Encuentra la línea con el error</h2>
+                <ol class="pasos" style="margin:0 0 8px"><li>Haz clic en la línea con el error de cada fragmento (con teclado: Tab y Enter).</li></ol>
+                <div class="bug-grid tres-bugs">
+                    <div class="w-bug reto-caja" data-xp="10" data-pista="La consulta devuelve una promesa. Falta la palabra que espera la respuesta antes de desestructurar.">
+                        <p class="w-pregunta">1 · <code class="inline">data</code> y <code class="inline">error</code> salen <code class="inline">undefined</code></p>
+                        <div class="codigo bug-codigo">
+                            <div class="bug-linea">async function cargarLibros() {</div>
+                            <div class="bug-linea" data-bug>    const { data, error } = supabase.from("libros").select("*");</div>
+                            <div class="bug-linea">    setLibros(data);</div>
+                            <div class="bug-linea">}</div>
+                        </div>
+                        <p class="w-explica">Falta <code class="inline">await</code>. Sin él, se desestructura la promesa y no la respuesta.</p>
+                    </div>
+                    <div class="w-bug reto-caja" data-xp="10" data-pista="Vite solo deja pasar al navegador las variables que empiezan por un prefijo concreto.">
+                        <p class="w-pregunta">2 · <code class="inline">supabaseUrl is required.</code></p>
+                        <div class="codigo bug-codigo">
+                            <div class="bug-linea">// .env: VITE_SUPABASE_URL=...</div>
+                            <div class="bug-linea" data-bug>const url = import.meta.env.SUPABASE_URL;</div>
+                            <div class="bug-linea">export const supabase = createClient(url, llave);</div>
+                        </div>
+                        <p class="w-explica">La variable del <code class="inline">.env</code> se llama <code class="inline">VITE_SUPABASE_URL</code>. Sin el prefijo, <code class="inline">url</code> queda <code class="inline">undefined</code>.</p>
+                    </div>
+                    <div class="w-bug reto-caja" data-xp="10" data-pista="Sin arreglo de dependencias, el efecto corre tras cada pintado. Cargar cambia el estado y vuelve a pintar.">
+                        <p class="w-pregunta">3 · La pantalla pide los libros sin parar</p>
+                        <div class="codigo bug-codigo">
+                            <div class="bug-linea">useEffect(() =&gt; {</div>
+                            <div class="bug-linea">    cargarLibros();</div>
+                            <div class="bug-linea" data-bug>});</div>
+                        </div>
+                        <p class="w-explica">Falta <code class="inline">[]</code>. Cada pedido cambia el estado, React vuelve a pintar y el efecto vuelve a pedir.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== FINAL ===================== -->
+        <section class="slide" id="s-final" data-final data-emote="celebra"
+            data-nova="Misión completa. En el ejercicio AT-101 aplicas esto al Atlas del Planeta: completas `supabase.js`, pides la tabla `registros` en `App.jsx`, muestras los errores y pruebas qué pasa con una tabla que tiene RLS y no tiene política.">
+            <div class="marco final">
+                <span class="etiqueta">MISIÓN COMPLETA</span>
+                <h2>El front habla con la base de datos</h2>
+                <div class="final-estrellas"></div>
+                <div class="final-xp"></div>
+                <p class="mini-ayuda" style="margin:2px 0 0">Tiempo: <b data-tiempo-final>0:00</b></p>
+                <a class="btn" href="../../index.html" style="text-decoration:none;display:inline-block;margin-top:10px">← Volver al hangar</a>
+                <p class="receta-titulo">Tu lista de repaso para el ejercicio de la semana</p>
+                <div class="checklist">
+                    <div title="Volver a este paso" data-ir="s-camino">1 · El navegador le pide los datos a Supabase, sin Express en medio.</div>
+                    <div title="Volver a este paso" data-ir="s-cliente">2 · <code class="inline">createClient(url, llave)</code> en <code class="inline">src/lib/supabase.js</code>.</div>
+                    <div title="Volver a este paso" data-ir="s-llaves">3 · Variables con <code class="inline">VITE_</code>: publishable sí, secret nunca.</div>
+                    <div title="Volver a este paso" data-ir="s-leer">4 · <code class="inline">const { data, error } = await supabase.from().select()</code></div>
+                    <div title="Volver a este paso" data-ir="s-rls">5 · Sin política de <code class="inline">select</code>, la respuesta es <code class="inline">[]</code> y sin error.</div>
+                    <div title="Volver a este paso" data-ir="s-efecto">6 · <code class="inline">if (error)</code> guarda el mensaje; si no, guarda <code class="inline">data</code>.</div>
+                    <div title="Volver a este paso" data-ir="s-depurar">7 · Lista vacía: la política. <code class="inline">supabaseUrl is required.</code>: el <code class="inline">.env</code>.</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="nova-dock">
+        <div class="nova-retrato"></div>
+        <div class="nova-globo"><b>VEREK</b><p class="nova-texto"></p></div>
+        <div class="nav">
+            <button class="btn btn-sec nav-anterior" aria-label="Slide anterior">←</button>
+            <button class="btn btn-sec nav-pista" hidden>Pista</button>
+            <button class="btn nav-siguiente">Siguiente →</button>
+        </div>
+    </footer>
+</div>
+
+<script src="../../assets/vendor/three.min.js"></script>
+<script src="../../assets/js/fondo-espacio.js"></script>
+<script src="../../assets/js/audio.js"></script>
+<script src="../../assets/js/motor.js"></script>
+<script src="../../assets/js/guia.js"></script>
+<script src="mision.js"></script>
+</body>
+</html>
