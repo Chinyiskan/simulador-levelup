@@ -1,7 +1,7 @@
 // ============================================================
 //  Misión M3 · Semana 1 — El front habla con la base de datos
 //  Verek guía la lectura de una tabla de Supabase con supabase-js en una
-//  biblioteca de barrio (tabla `libros`; el ejercicio usa `registros` en el Atlas):
+//  biblioteca de barrio (tabla `libros`; el ejercicio usa `cartas` en el Álbum BIT WARS):
 //  sin Express, createClient, llaves y VITE_, from/select/order, RLS,
 //  lectura en useEffect con los cuatro estados, depurar y un mini reto.
 //  Cada Motor.al("id-de-la-slide", ...) se ejecuta la primera vez
