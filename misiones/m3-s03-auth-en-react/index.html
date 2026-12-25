@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Auth en React · Simulador</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%233ecf8e' stroke-width='16' stroke-dasharray='18 8'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%233ecf8e'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="../../assets/css/fuentes.css">
+    <link rel="stylesheet" href="../../assets/css/base.css">
+    <link rel="stylesheet" href="../../assets/css/mision.css">
+    <link rel="stylesheet" href="../../assets/css/guia.css">
+    <link rel="stylesheet" href="mision.css">
+</head>
+<body class="mision" data-raiz="../../" data-personaje="verek" data-fase="supabase">
+<div id="fondo-espacio"></div>
+<a class="saltar" href="#escenario">Saltar al contenido</a>
+<div class="aviso-pantalla">La ventana es muy angosta. Agrándala o ponla en pantalla completa para jugar la misión.</div>
+
+<div class="capa app">
+    <header class="hud">
+        <a class="hud-volver" href="../../index.html">← Hangar</a>
+        <div class="hud-titulo">Auth en React <small>Módulo 3 · Semana 3</small></div>
+        <div class="hud-progreso"><div class="hud-barra"><span></span></div><span class="hud-paso">1 / 10</span></div>
+        <div class="hud-xp"><b>0</b> XP</div>
+        <button class="hud-sonido" title="Sonido (efectos y música)" aria-label="Silenciar todo el sonido"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button class="hud-musica" title="Música de fondo" aria-label="Encender la música"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 17V5l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.7" fill="currentColor"/><circle cx="17.5" cy="15.5" r="2.7" fill="currentColor"/></svg></button>
+        <input class="hud-vol" type="range" min="0" max="50" value="14" title="Volumen de la música" aria-label="Volumen de la música">
+    </header>
+
+    <main class="escenario" id="escenario" tabindex="-1">
+
+<section class="slide" id="s-portada" data-emote="hola" data-nova="Cadete, la biblioteca abrió una sala privada y ahora pide carnet. Hoy armas ese control en React: crear la cuenta, entrar, salir y proteger una página. Lucía es nuestra lectora de prueba.">
+<div class="portada"><div class="mision-num">MÓDULO 3 · SEMANA 3</div><h1>Auth en React</h1><p class="lead">Creas cuentas, abres y cierras sesión con Supabase Auth, y proteges una página. Practicas con el carnet de una biblioteca.</p>
+<ol class="ruta" aria-label="Pasos de la misión"><li>Usuario y sesión</li><li>signUp</li><li>signIn</li><li>El aviso</li><li>buscando</li><li>Ruta privada</li><li>RLS</li><li>Mini reto</li></ol>
+<div class="portada-datos"><div class="dato"><b>20–25 min</b><span>tiempo sugerido (el reloj de arriba cuenta)</span></div><div class="dato"><b><span data-total-retos>0</span> retos</b><span>para ganar XP</span></div><div class="dato"><b>3 estrellas</b><span>al final según tu XP</span></div></div>
+<p class="prereq"><b>Antes de empezar:</b> basta con conocer Context, las rutas con <code class="inline">Outlet</code> y el cliente <code class="inline">supabase</code>. Lo que haga falta se recuerda en cada paso.</p>
+                <div class="portada-botones">
+                    <button class="btn" data-siguiente>Empezar →</button>
+                    <button class="btn btn-sec" data-musica-toggle data-texto-off="Encender música (mejor con audífonos)" data-texto-on="Música encendida · apagar" aria-pressed="false">Encender música (mejor con audífonos)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== TUTORIAL ===================== -->
+        <section class="slide" id="s-tutorial" data-reto data-emote="tip"
+            data-ayuda="Pulsa el botón que brilla. Después haz clic en la ficha libro, luego en el hueco, y pulsa Comprobar."
+            data-nova="Soy Verek, de soporte. Antes de empezar, un minuto de práctica. Lo que brilla en amarillo es lo siguiente que debes tocar, y el globito amarillo te dice qué hacer. Haz los dos retos de la derecha."
+            data-nova-fin="Eso es todo. En cada reto, sigue el brillo amarillo y los pasos numerados. Si fallas dos veces aparece «Ver solución»; el botón Pista de abajo te repite qué hacer.">
+            <div class="marco">
+                <span class="etiqueta">ANTES DE EMPEZAR · CÓMO SE JUEGA</span>
+                <h2>Calentamiento de un minuto</h2>
+                <div class="dos-col">
+                    <ul class="leyenda">
+                        <li><b class="etq brillo">Brillo amarillo</b><span>Es lo siguiente que debes tocar. El globito te dice qué hacer.</span></li>
+                        <li><b class="etq">RETO 1 DE 2</b><span>Los retos se hacen en orden. El que todavía no toca se ve apagado.</span></li>
+                        <li><b class="etq">Pista</b><span>Botón de abajo a la derecha. Te repite qué hacer en la slide.</span></li>
+                        <li><b class="etq">Ver solución</b><span>Aparece después de dos errores en un reto. Da menos XP.</span></li>
+                        <li><b class="etq">← →</b><span>Las flechas del teclado cambian de slide. «Siguiente» se activa al terminar los retos.</span></li>
+                    </ul>
+                    <div>
+                        <div class="reto-caja reto-texto tarea reto-fila" id="reto-tut-1" data-xp="5" style="margin:0 0 14px">
+                            <ol class="pasos"><li>Pulsa el botón que brilla.</li></ol>
+                            <button class="btn" id="tut-btn" data-guia="clic aquí">Probar el botón</button>
+                        </div>
+                        <div class="w-huecos reto-caja" data-xp="5" data-pista="La ficha correcta es `libro`: la ficha muestra un solo libro.">
+                            <ol class="pasos">
+                                <li>Haz clic en la ficha <b>libro</b> y luego en el hueco. También puedes arrastrarla.</li>
+                                <li>Pulsa <b>Comprobar</b>.</li>
+                            </ol>
+                            <script type="text/x-jsx">
+                                <Ficha libro={[[libro]]} />
+                            </script>
+                            <div class="fichas">
+                                <span class="ficha">libro</span>
+                                <span class="ficha">libros</span>
+                            </div>
+                            <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+<section class="slide" id="s-sesion" data-reto data-emote="idea" data-ayuda="Lleva cada frase a su caja y pulsa Comprobar. Después aparece la pregunta." data-nova="Paso 1: el usuario es la cuenta: existe aunque la persona no esté en la página. La sesión es la prueba de que entró: aparece al entrar y se borra al salir. Clasifica cada frase." data-nova-fin="El usuario tiene un `id`, un correo y sus datos. La sesión trae a ese usuario y un token, un texto firmado que identifica cada petición.">
+<div class="marco">
+<span class="etiqueta">PASO 1 · DOS PALABRAS</span>
+<h2>Usuario y sesión</h2>
+<div class="col-ancha"><div><div class="w-clasificar reto-caja " id="r-sesion1" data-xp="15" data-pista="La cuenta se crea una vez y se queda. La sesión aparece al entrar y se borra al salir.">
+    <ol class="pasos"><li>Lleva cada frase a su caja: arrastra, o haz clic en la ficha y luego en la caja.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+    <div class="clasif-pool"><span class="item" data-cat="u">Se crea una sola vez</span><span class="item" data-cat="s">Aparece al entrar</span><span class="item" data-cat="s">Se borra al salir</span><span class="item" data-cat="u">Sigue existiendo aunque salgas</span></div>
+    <div class="cubos"><div class="cubo" data-cat="u"><h4>Usuario (la cuenta)</h4><div class="cubo-zona"></div></div><div class="cubo" data-cat="s"><h4>Sesión (la prueba de que entró)</h4><div class="cubo-zona"></div></div></div>
+    <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-sesion"><div class="nota"><h3>Quién hace qué</h3><p>La app muestra el formulario. <b>Supabase Auth</b> guarda las cuentas, revisa la contraseña y entrega la sesión.</p></div></div>
+<div class="w-quiz reto-caja oculto" id="r-sesion2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol>
+    <p class="w-pregunta">Lucía escribe su contraseña en el formulario. ¿Quién la guarda?</p>
+    <div class="w-opciones"><button class="w-opcion" data-ok>Supabase, convertida en un texto que no se puede revertir</button><button class="w-opcion" data-pista="El estado la tiene mientras Lucía escribe. Se pierde al recargar y no es un lugar para guardarla.">React, en un <code class="inline">useState</code></button><button class="w-opcion" data-pista="Nunca se guardan contraseñas en una tabla propia. De eso se encarga Supabase Auth.">Tu app, en una tabla propia</button><button class="w-opcion" data-pista="Ahí van la URL y la llave del proyecto, iguales para todos.">El archivo <code class="inline">.env</code></button></div>
+    <p class="w-explica">Tu código manda la contraseña a Supabase y no la guarda en ningún lado.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-registro" data-reto data-emote="tip" data-ayuda="Completa la función y las propiedades. Pulsa Comprobar. Después aparece la pregunta." data-nova="Paso 2: `supabase.auth.signUp` crea la cuenta. Recibe un objeto con el correo y la contraseña, de 6 caracteres como mínimo. Los datos propios, como el nombre, van en `options.data`." data-nova-fin="`signUp` devuelve `error`, igual que las consultas a tablas. El nombre se lee después en `lector.user_metadata.nombre`.">
+<div class="marco">
+<span class="etiqueta">PASO 2 · CREAR LA CUENTA</span>
+<h2><code class="inline">signUp</code></h2>
+<div class="col-ancha"><div><div class="w-huecos reto-caja " id="r-registro1" data-xp="15" data-pista="La función para registrarse es `signUp`. La contraseña va en `password` y los datos propios en `options.data`.">
+    <ol class="pasos"><li>Crea la cuenta de Lucía y guarda su nombre.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+    <script type="text/x-jsx">
+const { [[error]] } = await supabase.auth.[[signUp]]({
+    email: "lucia@correo.com",
+    [[password]]: "lectora2027",
+    options: { [[data]]: { nombre: "Lucía" } },
+});
+    </script>
+    <div class="fichas"><span class="ficha">password</span><span class="ficha">data</span><span class="ficha">signUp</span><span class="ficha">contraseña</span><span class="ficha">error</span><span class="ficha">insert</span></div>
+    <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-registro"><div class="nota"><h3>Dónde queda el nombre</h3><p>Lo que mandas en <code class="inline">options.data</code> aparece en <code class="inline">user_metadata</code>:</p><pre class="codigo codigo-chico" data-codigo="lector.email;                // &quot;lucia@correo.com&quot;
+lector.user_metadata.nombre; // &quot;Lucía&quot;"></pre></div></div>
+<div class="w-quiz reto-caja oculto" id="r-registro2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol>
+    <p class="w-pregunta"><code class="inline">lector</code> es el usuario que entrega Supabase. ¿Cómo muestras su nombre en el menú?</p>
+    <div class="w-opciones"><button class="w-opcion" data-ok><code class="inline">{lector.user_metadata.nombre}</code></button><button class="w-opcion" data-pista="El nombre no queda suelto en el usuario. Está dentro de `user_metadata`."><code class="inline">{lector.nombre}</code></button><button class="w-opcion" data-pista="`options.data` es como lo mandas. Al leerlo se llama `user_metadata`."><code class="inline">{lector.options.data.nombre}</code></button><button class="w-opcion" data-pista="`email` es un texto con el correo. No tiene un nombre adentro."><code class="inline">{lector.email.nombre}</code></button></div>
+    <p class="w-explica">Los datos que mandas en <code class="inline">options.data</code> se leen en <code class="inline">user_metadata</code>.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-entrar" data-reto data-emote="recuerda" data-ayuda="Pulsa Entrar con la contraseña que ya está escrita. Cámbiala por lectora2027 y entra. Luego pulsa Salir." data-nova="Paso 3: Lucía ya tiene cuenta. Prueba primero con una contraseña equivocada, después con la correcta (`lectora2027`) y al final sal. Mira la consola en cada caso." data-nova-fin="Al entrar, el navegador guarda la sesión. Al salir, `signOut` la borra. La cuenta sigue existiendo en Supabase.">
+<div class="marco">
+<span class="etiqueta">PASO 3 · ENTRAR Y SALIR</span>
+<h2><code class="inline">signInWithPassword</code> y <code class="inline">signOut</code></h2>
+<div class="col-ancha"><div><div class="reto-caja reto-texto tarea lab " id="r-entrar1" data-xp="15">
+    <ol class="pasos"><li data-obj="mal">Pulsa <b>Entrar</b> con la contraseña equivocada.</li><li data-obj="bien">Escribe <code class="inline">lectora2027</code> y pulsa <b>Entrar</b>.</li><li data-obj="salir">Pulsa <b>Salir</b>.</li></ol>
+    <div class="controles"><input type="text" id="en-mail" value="lucia@correo.com" aria-label="Correo"><input type="text" id="en-pass" value="lectora" aria-label="Contraseña"></div>
+<div class="controles"><button class="btn" id="en-entrar" data-guia="entra o cambia la contraseña">Entrar</button><button class="btn btn-sec" id="en-salir" disabled>Salir</button><span id="en-menu">Menú: Hacer carnet</span></div>
+<div class="consola-log" id="en-log" role="log"></div>
+</div></div>
+<div><div id="n-entrar"><div class="nota"><h3>Las dos llamadas</h3><p>Las dos llevan <code class="inline">await</code>:</p><pre class="codigo codigo-chico" data-codigo="await supabase.auth.signInWithPassword({
+    email, password,
+});
+
+await supabase.auth.signOut();"></pre></div></div>
+<div class="w-quiz reto-caja oculto" id="r-entrar2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol>
+    <p class="w-pregunta">Supabase responde <code class="inline">Invalid login credentials</code>. ¿Qué sabes con ese mensaje?</p>
+    <div class="w-opciones"><button class="w-opcion" data-ok>Que el correo o la contraseña no coinciden, sin decir cuál</button><button class="w-opcion" data-pista="El mensaje es el mismo si la cuenta existe y la contraseña está mal.">Que el correo no tiene cuenta</button><button class="w-opcion" data-pista="También sale cuando el correo no existe.">Que la contraseña está mal</button><button class="w-opcion" data-pista="Ese es otro error. Este habla de los datos de la persona.">Que la llave publishable está vencida</button></div>
+    <p class="w-explica">Si dijera cuál falló, cualquiera podría averiguar qué correos tienen cuenta.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-aviso" data-reto data-emote="tip" data-ayuda="Completa la suscripción, el usuario, el estado y la limpieza. Pulsa Comprobar. Después aparece la pregunta." data-nova="Paso 4: Lucía entra en una página y el menú, que es otro componente, tiene que saberlo. `onAuthStateChange` recibe una función y Supabase la llama cada vez que la sesión cambia." data-nova-fin="También avisa al abrir la página, con la sesión que estaba guardada o con `null`. El resultado queda en un Context y lo lee cualquier componente.">
+<div class="marco">
+<span class="etiqueta">PASO 4 · ENTERARSE</span>
+<h2><code class="inline">onAuthStateChange</code> en un Context</h2>
+<div class="col-ancha"><div><div class="w-huecos reto-caja " id="r-aviso1" data-xp="15" data-pista="La función que avisa es `onAuthStateChange`. El usuario está en `sesion.user`. Con el primer aviso, `buscando` pasa a `false`, y al final se usa `unsubscribe`.">
+    <ol class="pasos"><li>Guarda quién entró y deja de escuchar cuando el componente desaparezca.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+    <script type="text/x-jsx">
+useEffect(() => {
+    const { data } = supabase.auth.[[onAuthStateChange]](
+        (evento, sesion) => {
+            [[setLector]](sesion ? sesion.[[user]] : null);
+            setBuscando([[false]]);
+        }
+    );
+    return () => data.subscription.[[unsubscribe]]();
+}, []);
+    </script>
+    <div class="fichas"><span class="ficha">false</span><span class="ficha">user</span><span class="ficha">setLector</span><span class="ficha">signOut</span><span class="ficha">onAuthStateChange</span><span class="ficha">true</span><span class="ficha">unsubscribe</span></div>
+    <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-aviso"><div class="nota"><h3>Los avisos</h3><p><code class="inline">INITIAL_SESSION</code>: al abrir la página.</p><p><code class="inline">SIGNED_IN</code>: al entrar.</p><p><code class="inline">SIGNED_OUT</code>: al salir. La sesión llega como <code class="inline">null</code>.</p></div></div>
+<div class="w-quiz reto-caja oculto" id="r-aviso2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol>
+    <p class="w-pregunta">¿Para qué está el <code class="inline">return</code> con <code class="inline">unsubscribe()</code>?</p>
+    <div class="w-opciones"><button class="w-opcion" data-ok>Para dejar de escuchar cuando el componente desaparece</button><button class="w-opcion" data-pista="La sesión se cierra con `signOut`. Esto solo apaga el aviso.">Para cerrar la sesión de Lucía</button><button class="w-opcion" data-pista="Nada de este código toca la cuenta.">Para borrar la cuenta</button><button class="w-opcion" data-pista="La limpieza corre al final, cuando el componente se va.">Para que el aviso llegue más rápido</button></div>
+    <p class="w-explica">Es la limpieza de <code class="inline">useEffect</code> que vieron con los intervalos. Sin ella quedan avisos repetidos.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-buscando" data-reto data-emote="advertencia" data-ayuda="Pulsa Recargar con la casilla apagada. Enciéndela y recarga otra vez." data-nova="Paso 5: Lucía ya tiene sesión y recarga con F5 en su página privada. Por un instante la app no sabe si hay alguien. Prueba qué pasa si solo mira `lector`, y luego si revisa `buscando` primero." data-nova-fin="`lector` en `null` significa dos cosas: &quot;no hay nadie&quot; y &quot;todavía no sé&quot;. `buscando` las separa.">
+<div class="marco">
+<span class="etiqueta">PASO 5 · TODAVÍA NO SÉ</span>
+<h2>Por qué existe <code class="inline">buscando</code></h2>
+<div class="col-ancha"><div><div class="reto-caja reto-texto tarea lab " id="r-buscando1" data-xp="15">
+    <ol class="pasos"><li data-obj="sin">Pulsa <b>Recargar (F5)</b> con la casilla apagada.</li><li data-obj="con">Marca la casilla y recarga otra vez.</li></ol>
+    <div class="controles"><label><input type="checkbox" id="bu-on"> revisar <code class="inline">buscando</code> primero</label><button class="btn" id="bu-btn" data-guia="recarga la página">Recargar (F5)</button></div>
+<div class="consola-log" id="bu-log" role="log"></div>
+</div></div>
+<div><div id="n-buscando"><div class="nota"><h3>Tres casos</h3><p><code class="inline">buscando</code> es <code class="inline">true</code>: todavía no se sabe.</p><p><code class="inline">buscando</code> es <code class="inline">false</code> y <code class="inline">lector</code> es <code class="inline">null</code>: no hay nadie.</p><p><code class="inline">buscando</code> es <code class="inline">false</code> y hay <code class="inline">lector</code>: está adentro.</p></div></div>
+<div class="w-quiz reto-caja oculto" id="r-buscando2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol>
+    <p class="w-pregunta"><code class="inline">buscando</code> vale <code class="inline">true</code>. ¿Qué debe mostrar la página privada?</p>
+    <div class="w-opciones"><button class="w-opcion" data-ok>Un texto como "Buscando tu carnet..."</button><button class="w-opcion" data-pista="Todavía no se sabe si hay sesión. Mandarla a entrar sería apurarse.">La página de entrada</button><button class="w-opcion" data-pista="Aún no se sabe quién es. Hay que esperar el primer aviso.">Los préstamos de Lucía</button><button class="w-opcion" data-pista="Nada falló. La respuesta viene en camino.">Un mensaje de error</button></div>
+    <p class="w-explica">Se espera el primer aviso y después se decide.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-ruta" data-reto data-emote="tip" data-ayuda="Completa las dos condiciones, el componente que cambia de página y el que muestra la ruta. Pulsa Comprobar." data-nova="Paso 6: un layout puede revisar la sesión antes de mostrar la página. Usa `&lt;Outlet /&gt;`, como en la Misión 40, y `&lt;Navigate&gt;`, que cambia de página cuando React lo pinta." data-nova-fin="Primero espera, después revisa y al final muestra. `replace` evita que la flecha de atrás regrese a la página privada.">
+<div class="marco">
+<span class="etiqueta">PASO 6 · LA PUERTA</span>
+<h2>Una ruta que pide sesión</h2>
+<div class="col-ancha"><div><div class="w-huecos reto-caja " id="r-ruta1" data-xp="15" data-pista="Primero se espera con `buscando`. Si no hay lector (`!lector`) se cambia de página con `Navigate`. Si hay, se muestra `Outlet`.">
+    <ol class="pasos"><li>Espera, revisa y muestra la página, en ese orden.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+    <script type="text/x-jsx">
+function SalaDeLectura() {
+    const { lector, buscando } = useContext(LectorContext);
+
+    if ([[buscando]]) return <p>Buscando tu carnet...</p>;
+
+    if ([[!lector]])
+        return <[[Navigate]] to="/carnet" replace />;
+
+    return <[[Outlet]] />;
+}
+    </script>
+    <div class="fichas"><span class="ficha">Outlet</span><span class="ficha">lector</span><span class="ficha">Navigate</span><span class="ficha">buscando</span><span class="ficha">Link</span><span class="ficha">!lector</span></div>
+    <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-ruta"><div class="nota"><h3>En App.jsx</h3><p>El layout no lleva <code class="inline">path</code>:</p><pre class="codigo codigo-chico" data-codigo="&lt;Route element={&lt;SalaDeLectura /&gt;}&gt;
+    &lt;Route path=&quot;mis-prestamos&quot;
+        element={&lt;PaginaPrestamos /&gt;} /&gt;
+&lt;/Route&gt;"></pre></div></div>
+<div class="w-quiz reto-caja oculto" id="r-ruta2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol>
+    <p class="w-pregunta">Alguien sin sesión escribe <code class="inline">/mis-prestamos</code> en la barra del navegador. ¿Qué pasa?</p>
+    <div class="w-opciones"><button class="w-opcion" data-ok>Llega a <code class="inline">/carnet</code></button><button class="w-opcion" data-pista="La página ni siquiera se pinta: el layout la reemplaza antes.">Ve los préstamos vacíos</button><button class="w-opcion" data-pista="La ruta existe. Lo que falta es la sesión.">Ve la página 404</button><button class="w-opcion" data-pista="`Navigate` solo cambia de página.">Se le crea una cuenta</button></div>
+    <p class="w-explica">El layout no encuentra lector y pinta <code class="inline">Navigate</code>.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-dos" data-reto data-emote="idea" data-ayuda="Lleva cada tarea a su caja y pulsa Comprobar. Después aparece la pregunta." data-nova="Paso 7: la ruta privada corre en el navegador, y cada persona controla el suyo. Las políticas RLS corren en la base de datos. Clasifica quién se encarga de cada cosa." data-nova-fin="Se usan las dos: la ruta para que la página se sienta bien hecha y RLS para que los datos ajenos no salgan de la base.">
+<div class="marco">
+<span class="etiqueta">PASO 7 · DOS PROTECCIONES</span>
+<h2>La ruta esconde. RLS protege</h2>
+<div class="col-ancha"><div><div class="w-clasificar reto-caja " id="r-dos1" data-xp="15" data-pista="React corre en el navegador y decide qué se ve. RLS corre en la base de datos y decide qué filas salen.">
+    <ol class="pasos"><li>Lleva cada tarea a su caja.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+    <div class="clasif-pool"><span class="item" data-cat="r">Decide qué página se ve</span><span class="item" data-cat="p">Decide qué filas se entregan</span><span class="item" data-cat="r">Corre en el navegador</span><span class="item" data-cat="p">Corre en la base de datos</span></div>
+    <div class="cubos"><div class="cubo" data-cat="r"><h4>Ruta privada (React)</h4><div class="cubo-zona"></div></div><div class="cubo" data-cat="p"><h4>Políticas RLS (Supabase)</h4><div class="cubo-zona"></div></div></div>
+    <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-dos"><div class="nota"><h3>Por qué dos</h3><p>Quien sabe programar puede pedir datos a Supabase sin abrir tu página.</p><p>En ese caso tu ruta no participa.</p></div></div>
+<div class="w-quiz reto-caja oculto" id="r-dos2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol>
+    <p class="w-pregunta">Una tabla de préstamos tiene lectura pública y la página está en una ruta privada. ¿Están protegidos los préstamos?</p>
+    <div class="w-opciones"><button class="w-opcion" data-ok>No, cualquiera puede pedirlos directo a Supabase</button><button class="w-opcion" data-pista="La ruta cierra la página. La tabla sigue abierta.">Sí, porque la ruta está cerrada</button><button class="w-opcion" data-pista="Con lectura pública, Supabase no pide sesión.">Sí, porque hay que tener contraseña</button><button class="w-opcion" data-pista="`replace` cambia el historial del navegador. No protege datos.">Solo si la página usa <code class="inline">replace</code></button></div>
+    <p class="w-explica">Los datos los protege la política de la tabla.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-mini" data-reto data-emote="idea" data-ayuda="En cada fragmento hay una línea con el error. Haz clic en ella (con teclado: Tab y Enter)." data-nova="Mini reto: tres errores que aparecen mucho al hacer un login. Uno olvida esperar, otro arranca con el valor equivocado y otro falla al salir. Marca la línea en cada uno." data-nova-fin="Las llamadas de auth llevan `await`, `buscando` arranca en `true` y al salir la sesión llega en `null`.">
+<div class="marco"><span class="etiqueta">MINI RETO · ERRORES TÍPICOS</span><h2>Encuentra la línea con el error</h2>
+<ol class="pasos" style="margin:0 0 8px"><li>Haz clic en la línea con el error de cada fragmento (con teclado: Tab y Enter).</li></ol>
+<div class="bug-grid tres-bugs"><div class="w-bug reto-caja" data-xp="10" data-pista="La respuesta tarda. ¿Quién la espera?"><p class="w-pregunta">1 · Con una contraseña mala no aparece el error</p><div class="codigo bug-codigo"><div class="bug-linea">async function entrar() {</div><div class="bug-linea" data-bug>    const { error } = supabase.auth.signInWithPassword({</div><div class="bug-linea">        email, password,</div><div class="bug-linea">    });</div><div class="bug-linea">    if (error) setMensaje(&quot;No coinciden&quot;);</div><div class="bug-linea">}</div></div><p class="w-explica">Falta <code class="inline">await</code>. Sin él, <code class="inline">error</code> queda en <code class="inline">undefined</code> y el <code class="inline">if</code> nunca corre.</p></div>
+<div class="w-bug reto-caja" data-xp="10" data-pista="Al abrir la página todavía no se sabe si hay alguien."><p class="w-pregunta">2 · Con sesión abierta, F5 te manda a <code class="inline">/carnet</code></p><div class="codigo bug-codigo"><div class="bug-linea">const [lector, setLector] = useState(null);</div><div class="bug-linea" data-bug>const [buscando, setBuscando] = useState(false);</div></div><p class="w-explica"><code class="inline">buscando</code> debe arrancar en <code class="inline">true</code>. Pasa a <code class="inline">false</code> con el primer aviso.</p></div>
+<div class="w-bug reto-caja" data-xp="10" data-pista="Al salir, `sesion` llega como `null`."><p class="w-pregunta">3 · Al salir, la página se rompe</p><div class="codigo bug-codigo"><div class="bug-linea">supabase.auth.onAuthStateChange(</div><div class="bug-linea">    (evento, sesion) =&gt; {</div><div class="bug-linea" data-bug>        setLector(sesion.user);</div><div class="bug-linea">        setBuscando(false);</div><div class="bug-linea">    }</div><div class="bug-linea">);</div></div><p class="w-explica">No se puede leer <code class="inline">user</code> de <code class="inline">null</code>. Va <code class="inline">sesion ? sesion.user : null</code>.</p></div>
+</div></div>
+</section>
+<section class="slide" id="s-final" data-final data-emote="celebra" data-nova="Misión completa. En el ejercicio AT-301 le pones cuentas al Álbum BIT WARS: registro, entrada, salida, el nombre en el menú y una página de perfil que solo se ve con sesión.">
+<div class="marco final"><span class="etiqueta">MISIÓN COMPLETA</span><h2>Auth en React</h2><div class="final-estrellas"></div><div class="final-xp"></div>
+<p class="mini-ayuda" style="margin:2px 0 0">Tiempo: <b data-tiempo-final>0:00</b></p>
+<a class="btn" href="../../index.html" style="text-decoration:none;display:inline-block;margin-top:10px">← Volver al hangar</a>
+<p class="receta-titulo">Tu lista de repaso para el ejercicio de la semana</p>
+<div class="checklist"><div title="Volver a este paso" data-ir="s-sesion">1 · El usuario es la cuenta. La sesión es la prueba de que entró.</div><div title="Volver a este paso" data-ir="s-registro">2 · <code class="inline">signUp({ email, password, options })</code> crea la cuenta.</div><div title="Volver a este paso" data-ir="s-entrar">3 · <code class="inline">signInWithPassword</code> abre la sesión y <code class="inline">signOut</code> la cierra.</div><div title="Volver a este paso" data-ir="s-aviso">4 · <code class="inline">onAuthStateChange</code> avisa y un Context comparte quién entró.</div><div title="Volver a este paso" data-ir="s-buscando">5 · Primero se revisa <code class="inline">buscando</code> y después <code class="inline">lector</code>.</div><div title="Volver a este paso" data-ir="s-ruta">6 · Un layout con <code class="inline">Navigate</code> y <code class="inline">Outlet</code> protege varias rutas.</div><div title="Volver a este paso" data-ir="s-dos">7 · La ruta decide qué se ve. RLS decide qué se entrega.</div></div></div>
+</section>
+    </main>
+
+    <footer class="nova-dock">
+        <div class="nova-retrato"></div>
+        <div class="nova-globo"><b>VEREK</b><p class="nova-texto"></p></div>
+        <div class="nav">
+            <button class="btn btn-sec nav-anterior" aria-label="Slide anterior">←</button>
+            <button class="btn btn-sec nav-pista" hidden>Pista</button>
+            <button class="btn nav-siguiente">Siguiente →</button>
+        </div>
+    </footer>
+</div>
+
+<script src="../../assets/vendor/three.min.js"></script>
+<script src="../../assets/js/fondo-espacio.js"></script>
+<script src="../../assets/js/audio.js"></script>
+<script src="../../assets/js/motor.js"></script>
+<script src="../../assets/js/guia.js"></script>
+<script src="mision.js"></script>
+</body>
+</html>

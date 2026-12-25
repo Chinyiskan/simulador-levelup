@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>¿Dónde vive la sesión? · Simulador</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%233ecf8e' stroke-width='16' stroke-dasharray='18 8'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%233ecf8e'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="../../assets/css/fuentes.css">
+    <link rel="stylesheet" href="../../assets/css/base.css">
+    <link rel="stylesheet" href="../../assets/css/mision.css">
+    <link rel="stylesheet" href="../../assets/css/guia.css">
+    <link rel="stylesheet" href="mision.css">
+</head>
+<body class="mision" data-raiz="../../" data-personaje="verek" data-fase="supabase">
+<div id="fondo-espacio"></div>
+<a class="saltar" href="#escenario">Saltar al contenido</a>
+<div class="aviso-pantalla">La ventana es muy angosta. Agrándala o ponla en pantalla completa para jugar la misión.</div>
+
+<div class="capa app">
+    <header class="hud">
+        <a class="hud-volver" href="../../index.html">← Hangar</a>
+        <div class="hud-titulo">¿Dónde vive la sesión? <small>Módulo 3 · Semana 5</small></div>
+        <div class="hud-progreso"><div class="hud-barra"><span></span></div><span class="hud-paso">1 / 10</span></div>
+        <div class="hud-xp"><b>0</b> XP</div>
+        <button class="hud-sonido" title="Sonido (efectos y música)" aria-label="Silenciar todo el sonido"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button class="hud-musica" title="Música de fondo" aria-label="Encender la música"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 17V5l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.7" fill="currentColor"/><circle cx="17.5" cy="15.5" r="2.7" fill="currentColor"/></svg></button>
+        <input class="hud-vol" type="range" min="0" max="50" value="14" title="Volumen de la música" aria-label="Volumen de la música">
+    </header>
+
+    <main class="escenario" id="escenario" tabindex="-1">
+
+<section class="slide" id="s-portada" data-emote="hola" data-nova="Cadete, entraste ayer a la biblioteca en línea, cerraste el navegador y hoy sigues adentro. Algo quedó guardado en tu computador. Hoy vemos dónde, cuánto dura y cuándo hay que pedir permiso.">
+<div class="portada"><div class="mision-num">MÓDULO 3 · SEMANA 5</div><h1>¿Dónde vive la sesión?</h1><p class="lead">Comparas <code class="inline">sessionStorage</code>, <code class="inline">localStorage</code> y las cookies, encuentras la sesión y armas un aviso que pide permiso antes de guardar.</p>
+<ol class="ruta" aria-label="Pasos de la misión"><li>Tres lugares</li><li>localStorage</li><li>Cookies</li><li>El servidor</li><li>El token</li><li>XSS</li><li>El permiso</li><li>Mini reto</li></ol>
+<div class="portada-datos"><div class="dato"><b>20–25 min</b><span>tiempo sugerido (el reloj de arriba cuenta)</span></div><div class="dato"><b><span data-total-retos>0</span> retos</b><span>para ganar XP</span></div><div class="dato"><b>3 estrellas</b><span>al final según tu XP</span></div></div>
+<p class="prereq"><b>Antes de empezar:</b> basta con conocer <code class="inline">useState</code> y el login con Supabase de la Misión 45. Lo que haga falta se recuerda en cada paso.</p>
+                <div class="portada-botones">
+                    <button class="btn" data-siguiente>Empezar →</button>
+                    <button class="btn btn-sec" data-musica-toggle data-texto-off="Encender música (mejor con audífonos)" data-texto-on="Música encendida · apagar" aria-pressed="false">Encender música (mejor con audífonos)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== TUTORIAL ===================== -->
+        <section class="slide" id="s-tutorial" data-reto data-emote="tip"
+            data-ayuda="Pulsa el botón que brilla. Después haz clic en la ficha libro, luego en el hueco, y pulsa Comprobar."
+            data-nova="Soy Verek, de soporte. Antes de empezar, un minuto de práctica. Lo que brilla en amarillo es lo siguiente que debes tocar, y el globito amarillo te dice qué hacer. Haz los dos retos de la derecha."
+            data-nova-fin="Eso es todo. En cada reto, sigue el brillo amarillo y los pasos numerados. Si fallas dos veces aparece «Ver solución»; el botón Pista de abajo te repite qué hacer.">
+            <div class="marco">
+                <span class="etiqueta">ANTES DE EMPEZAR · CÓMO SE JUEGA</span>
+                <h2>Calentamiento de un minuto</h2>
+                <div class="dos-col">
+                    <ul class="leyenda">
+                        <li><b class="etq brillo">Brillo amarillo</b><span>Es lo siguiente que debes tocar. El globito te dice qué hacer.</span></li>
+                        <li><b class="etq">RETO 1 DE 2</b><span>Los retos se hacen en orden. El que todavía no toca se ve apagado.</span></li>
+                        <li><b class="etq">Pista</b><span>Botón de abajo a la derecha. Te repite qué hacer en la slide.</span></li>
+                        <li><b class="etq">Ver solución</b><span>Aparece después de dos errores en un reto. Da menos XP.</span></li>
+                        <li><b class="etq">← →</b><span>Las flechas del teclado cambian de slide. «Siguiente» se activa al terminar los retos.</span></li>
+                    </ul>
+                    <div>
+                        <div class="reto-caja reto-texto tarea reto-fila" id="reto-tut-1" data-xp="5" style="margin:0 0 14px">
+                            <ol class="pasos"><li>Pulsa el botón que brilla.</li></ol>
+                            <button class="btn" id="tut-btn" data-guia="clic aquí">Probar el botón</button>
+                        </div>
+                        <div class="w-huecos reto-caja" data-xp="5" data-pista="La ficha correcta es `libro`: la ficha muestra un solo libro.">
+                            <ol class="pasos">
+                                <li>Haz clic en la ficha <b>libro</b> y luego en el hueco. También puedes arrastrarla.</li>
+                                <li>Pulsa <b>Comprobar</b>.</li>
+                            </ol>
+                            <script type="text/x-jsx">
+                                <Ficha libro={[[libro]]} />
+                            </script>
+                            <div class="fichas">
+                                <span class="ficha">libro</span>
+                                <span class="ficha">libros</span>
+                            </div>
+                            <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+<section class="slide" id="s-lugares" data-reto data-emote="idea" data-ayuda="Pulsa Guardar en los tres, luego Cerrar la pestaña y volver, y después Dejar pasar 30 días." data-nova="Paso 1: el sello en la mano dura hasta que sales de la biblioteca. El casillero guarda tus cosas hasta que las saques. El carnet tiene fecha. Guarda un dato en los tres y mira cuál sobrevive." data-nova-fin="`sessionStorage` termina al cerrar la pestaña. La cookie termina en su fecha. `localStorage` se queda hasta que alguien lo borre.">
+<div class="marco">
+<span class="etiqueta">PASO 1 · TRES LUGARES</span>
+<h2>Cuánto dura cada uno</h2>
+<div class="col-ancha"><div><div class="reto-caja reto-texto tarea lab " id="r-lugares1" data-xp="15">
+    <ol class="pasos"><li data-obj="g">Pulsa <b>Guardar en los tres</b>.</li><li data-obj="c">Pulsa <b>Cerrar la pestaña y volver</b>.</li><li data-obj="d">Pulsa <b>Dejar pasar 30 días</b>.</li></ol>
+    <div class="controles"><button class="btn" id="lu-g" data-guia="guarda, cierra y deja pasar los días">Guardar en los tres</button><button class="btn btn-sec" id="lu-c" disabled>Cerrar la pestaña y volver</button><button class="btn btn-sec" id="lu-d" disabled>Dejar pasar 30 días</button></div>
+<div class="lab-paneles"><div class="lab-panel"><h4>sessionStorage</h4><p id="lu-1">vacío</p></div><div class="lab-panel"><h4>localStorage</h4><p id="lu-2">vacío</p></div><div class="lab-panel"><h4>Cookie de 30 días</h4><p id="lu-3">vacío</p></div></div>
+</div></div>
+<div><div id="n-lugares"><div class="nota"><h3>En la biblioteca</h3><p>El sello en la mano es <code class="inline">sessionStorage</code>.</p><p>El casillero es <code class="inline">localStorage</code>.</p><p>El carnet es la cookie: tiene fecha y lo muestras en cada visita.</p></div></div>
+<div class="w-quiz reto-caja oculto" id="r-lugares2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol>
+    <p class="w-pregunta">Una página debe recordar un borrador solo mientras la pestaña está abierta. ¿Dónde lo guarda?</p>
+    <div class="w-opciones"><button class="w-opcion" data-ok>En <code class="inline">sessionStorage</code></button><button class="w-opcion" data-pista="Ahí se queda después de cerrar la pestaña.">En <code class="inline">localStorage</code></button><button class="w-opcion" data-pista="Duraría 30 días y viajaría al servidor en cada petición.">En una cookie de 30 días</button><button class="w-opcion" data-pista="Se pierde al recargar con F5, con la pestaña todavía abierta.">En un <code class="inline">useState</code></button></div>
+    <p class="w-explica"><code class="inline">sessionStorage</code> aguanta un F5 y se borra al cerrar la pestaña.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-local" data-reto data-emote="tip" data-ayuda="Completa las tres funciones. Pulsa Comprobar. Después aparece la pregunta." data-nova="Paso 2: `localStorage` guarda un nombre y un valor, los dos en texto. La biblioteca recuerda la última sala que visitaste. `sessionStorage` tiene las mismas funciones." data-nova-fin="`setItem` guarda, `getItem` lee y `removeItem` borra. Si no hay nada con ese nombre, `getItem` devuelve `null`.">
+<div class="marco">
+<span class="etiqueta">PASO 2 · GUARDAR TEXTO</span>
+<h2><code class="inline">localStorage</code> en código</h2>
+<div class="col-ancha"><div><div class="w-huecos reto-caja " id="r-local1" data-xp="15" data-pista="Guardar es `setItem`, leer es `getItem` y borrar es `removeItem`.">
+    <ol class="pasos"><li>Guarda la sala, léela y bórrala.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+    <script type="text/x-jsx">
+// Guardar
+localStorage.[[setItem]]("sala", "infantil");
+
+// Leer
+localStorage.[[getItem]]("sala"); // "infantil"
+
+// Borrar
+localStorage.[[removeItem]]("sala");
+    </script>
+    <div class="fichas"><span class="ficha">getItem</span><span class="ficha">deleteItem</span><span class="ficha">setItem</span><span class="ficha">removeItem</span><span class="ficha">saveItem</span></div>
+    <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-local"><div class="nota"><h3>Dónde verlo</h3><p>En Chrome: F12, pestaña <b>Application</b>, y a la izquierda <b>Local storage</b>.</p><p>Cada sitio ve solamente lo suyo.</p></div></div>
+<div class="w-quiz reto-caja oculto" id="r-local2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol>
+    <p class="w-pregunta">Es la primera visita y nadie ha guardado nada. ¿Qué devuelve <code class="inline">localStorage.getItem("sala")</code>?</p>
+    <div class="w-opciones"><button class="w-opcion" data-ok><code class="inline">null</code></button><button class="w-opcion" data-pista="`getItem` responde con `null` cuando no encuentra el nombre."><code class="inline">undefined</code></button><button class="w-opcion" data-pista="Un texto vacío sería algo guardado. Aquí no hay nada.">Un texto vacío</button><button class="w-opcion" data-pista="Leer algo que no existe no falla.">Un error</button></div>
+    <p class="w-explica"><code class="inline">null</code> significa que no hay nada guardado con ese nombre.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-cookie" data-reto data-emote="tip" data-ayuda="Completa las tres instrucciones. Pulsa Comprobar. Después aparece la pregunta." data-nova="Paso 3: una cookie es `nombre=valor` y unas instrucciones separadas por punto y coma. La biblioteca recuerda tu idioma durante 30 días, que son 2592000 segundos." data-nova-fin="`Max-Age` son los segundos que dura, `Path=/` la hace valer en todo el sitio y `Secure` la manda solo con `https`.">
+<div class="marco">
+<span class="etiqueta">PASO 3 · UNA COOKIE</span>
+<h2>Un texto con instrucciones</h2>
+<div class="col-ancha"><div><div class="w-huecos reto-caja " id="r-cookie1" data-xp="15" data-pista="La duración es `Max-Age`, en segundos. El lugar donde vale es `Path` y lo de `https` es `Secure`.">
+    <ol class="pasos"><li>Que dure 30 días, valga en todo el sitio y viaje solo con https.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+    <script type="text/x-jsx">
+document.[[cookie]] =
+    "idioma=es; [[Max-Age]]=2592000; [[Path]]=/; [[Secure]]";
+    </script>
+    <div class="fichas"><span class="ficha">Path</span><span class="ficha">HttpOnly</span><span class="ficha">cookie</span><span class="ficha">Secure</span><span class="ficha">Max-Age</span><span class="ficha">Days</span></div>
+    <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-cookie"><div class="nota"><h3>Leerlas</h3><p><code class="inline">document.cookie</code> entrega todas juntas en un texto:</p><pre class="codigo codigo-chico" data-codigo="document.cookie;
+// &quot;idioma=es; sala=infantil&quot;"></pre></div></div>
+<div class="w-quiz reto-caja oculto" id="r-cookie2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol>
+    <p class="w-pregunta">¿Cómo se borra una cookie desde JavaScript?</p>
+    <div class="w-opciones"><button class="w-opcion" data-ok>Guardándola otra vez con <code class="inline">Max-Age=0</code></button><button class="w-opcion" data-pista="Esa función no existe en el navegador.">Con <code class="inline">removeCookie("idioma")</code></button><button class="w-opcion" data-pista="Esa línea no borra las cookies que ya hay.">Con <code class="inline">document.cookie = ""</code></button><button class="w-opcion" data-pista="Eso borra de `localStorage`. La cookie está en otro lugar.">Con <code class="inline">localStorage.removeItem("idioma")</code></button></div>
+    <p class="w-explica">Con duración cero, el navegador la elimina en ese momento.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-servidor" data-reto data-emote="recuerda" data-ayuda="Lleva cada frase a su caja y pulsa Comprobar. Después aparece la pregunta." data-nova="Paso 4: el carnet lo muestras cada vez que pasas por la puerta. Las cookies hacen eso: el navegador las manda en cada petición a su sitio. Los otros dos se quedan. Clasifica." data-nova-fin="Las cookies viajan solas en cada petición a su sitio. Por eso caben unos 4 KB, y en los otros dos lugares unos 5 MB.">
+<div class="marco">
+<span class="etiqueta">PASO 4 · EL SERVIDOR</span>
+<h2>Cuál viaja</h2>
+<div class="col-ancha"><div><div class="w-clasificar reto-caja " id="r-servidor1" data-xp="15" data-pista="Lo que viaja en cada petición tiene que ser pequeño: la cookie. `localStorage` se queda y tiene más espacio.">
+    <ol class="pasos"><li>Lleva cada frase a su caja.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+    <div class="clasif-pool"><span class="item" data-cat="c">Viaja en cada petición</span><span class="item" data-cat="l">Se queda en el navegador</span><span class="item" data-cat="c">Caben unos 4 KB</span><span class="item" data-cat="l">Caben unos 5 MB</span></div>
+    <div class="cubos"><div class="cubo" data-cat="c"><h4>Cookie</h4><div class="cubo-zona"></div></div><div class="cubo" data-cat="l"><h4>localStorage</h4><div class="cubo-zona"></div></div></div>
+    <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-servidor"><div class="nota"><h3>De quién es la cookie</h3><p><b>Propia:</b> la pone el sitio que visitas.</p><p><b>De terceros:</b> la pone otra empresa con código en la página, como un anuncio. Sirve para seguir a la misma persona por varios sitios.</p></div></div>
+<div class="w-quiz reto-caja oculto" id="r-servidor2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol>
+    <p class="w-pregunta">Un servidor pone una cookie con <code class="inline">HttpOnly</code>. ¿Qué cambia?</p>
+    <div class="w-opciones"><button class="w-opcion" data-ok>JavaScript no la puede leer, pero sigue viajando al servidor</button><button class="w-opcion" data-pista="Viaja igual. Lo que cambia es quién la puede leer en la página.">Deja de viajar al servidor</button><button class="w-opcion" data-pista="La duración la pone `Max-Age`.">Dura para siempre</button><button class="w-opcion" data-pista="React es JavaScript. Tampoco la puede leer.">Solo se puede leer con React</button></div>
+    <p class="w-explica"><code class="inline">HttpOnly</code> esconde la cookie del código de la página.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-token" data-reto data-emote="advertencia" data-ayuda="Lleva cada acción a su caja y pulsa Comprobar. Después aparece la pregunta." data-nova="Paso 5: en una app hecha solo con React, `supabase-js` guarda la sesión en `localStorage`, en una clave que empieza por `sb-`. Adentro está el token. Clasifica qué es seguro hacer." data-nova-fin="Quien tenga tu token entra a tu cuenta sin saber la contraseña. No sale en capturas ni en chats.">
+<div class="marco">
+<span class="etiqueta">PASO 5 · LA SESIÓN</span>
+<h2>El token está en <code class="inline">localStorage</code></h2>
+<div class="col-ancha"><div><div class="w-clasificar reto-caja " id="r-token1" data-xp="15" data-pista="El riesgo aparece cuando otra persona puede ver tu token o correr código en tu página.">
+    <ol class="pasos"><li>Lleva cada acción a su caja.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+    <div class="clasif-pool"><span class="item" data-cat="s">Mirar tu propio localStorage</span><span class="item" data-cat="p">Pegar en la consola código de un chat</span><span class="item" data-cat="s">Cerrar sesión en un computador ajeno</span><span class="item" data-cat="p">Mandar una captura del token</span></div>
+    <div class="cubos"><div class="cubo" data-cat="s"><h4>Sin problema</h4><div class="cubo-zona"></div></div><div class="cubo" data-cat="p"><h4>Pone en riesgo la cuenta</h4><div class="cubo-zona"></div></div></div>
+    <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-token"><div class="nota"><h3>Por qué ahí</h3><p><code class="inline">supabase-js</code> necesita leer el token para mandarlo en cada petición.</p><p>Al volver otro día lo encuentra, y por eso sigues adentro.</p></div></div>
+<div class="w-quiz reto-caja oculto" id="r-token2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol>
+    <p class="w-pregunta">Borras la clave que empieza por <code class="inline">sb-</code> y recargas la página. ¿Qué pasa?</p>
+    <div class="w-opciones"><button class="w-opcion" data-ok>Apareces sin sesión y tienes que entrar otra vez</button><button class="w-opcion" data-pista="La cuenta está en Supabase. Aquí solo se borró la prueba de que entraste.">Se borra tu cuenta</button><button class="w-opcion" data-pista="La página ya no encuentra la sesión guardada.">Sigues adentro</button><button class="w-opcion" data-pista="La contraseña no está en el navegador.">Cambia tu contraseña</button></div>
+    <p class="w-explica">La sesión vive en esa clave. Sin ella, la app no sabe quién eres.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-xss" data-reto data-emote="oops" data-ayuda="Pulsa Publicar con las llaves. Cambia la forma de mostrarlo y publica otra vez." data-nova="Paso 6: XSS es un ataque: alguien logra que su código corra en tu página y desde ahí lee `localStorage`. Publica el comentario de las dos formas y compara." data-nova-fin="Lo que va entre llaves se pinta como texto. `dangerouslySetInnerHTML` mete el HTML tal como llega, y con textos de otras personas no se usa.">
+<div class="marco">
+<span class="etiqueta">PASO 6 · CÓDIGO AJENO</span>
+<h2>XSS y las llaves de React</h2>
+<div class="col-ancha"><div><div class="reto-caja reto-texto tarea lab " id="r-xss1" data-xp="15">
+    <ol class="pasos"><li data-obj="ll">Publica el comentario con <code class="inline">{comentario}</code>.</li><li data-obj="dg">Cambia a <code class="inline">dangerouslySetInnerHTML</code> y publica otra vez.</li></ol>
+    <p class="mini-ayuda">Comentario: <code class="inline">&lt;img src=x onerror=robar()&gt;</code></p>
+<div class="controles"><label><input type="radio" name="xs" value="ll" checked> <code class="inline">{comentario}</code></label><label><input type="radio" name="xs" value="dg"> <code class="inline">dangerouslySetInnerHTML</code></label></div>
+<div class="controles"><button class="btn" id="xs-btn" data-guia="publica el comentario">Publicar</button></div>
+<div class="lab-paneles"><div class="lab-panel"><h4>Lo que se ve en la página</h4><p id="xs-ui"></p></div></div>
+<div class="consola-log" id="xs-log" role="log"></div>
+</div></div>
+<div><div id="n-xss"><div class="nota"><h3>Cómo funciona el truco</h3><p>La imagen <code class="inline">x</code> no existe. Al fallar, el navegador corre lo que diga <code class="inline">onerror</code>.</p></div></div>
+<div class="w-quiz reto-caja oculto" id="r-xss2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol>
+    <p class="w-pregunta">Muestras el comentario de una visita. ¿Cuál es la forma segura?</p>
+    <div class="w-opciones"><button class="w-opcion" data-ok><code class="inline">&lt;p&gt;{comentario}&lt;/p&gt;</code></button><button class="w-opcion" data-pista="Así el HTML del comentario entra a la página y puede correr código."><code class="inline">&lt;p dangerouslySetInnerHTML={{ __html: comentario }} /&gt;</code></button><button class="w-opcion" data-pista="Dónde lo guardes no cambia cómo se pinta.">Guardarlo primero en <code class="inline">localStorage</code></button><button class="w-opcion" data-pista="Un ataque cabe en muy pocas letras.">Pintarlo solo si es corto</button></div>
+    <p class="w-explica">React convierte en texto todo lo que va entre llaves.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-permiso" data-reto data-emote="tip" data-ayuda="Pulsa Visitar la sala sin responder. Responde Sí en el aviso y visítala otra vez." data-nova="Paso 7: la Ley 1581 de Colombia pide autorización previa, expresa e informada para usar datos personales. Visita la sala antes de responder, luego responde Sí y visítala otra vez." data-nova-fin="El aviso sale cuando `permiso` es `null`. La respuesta también se guarda, para no preguntar en cada visita, y se revisa antes de guardar la sala.">
+<div class="marco">
+<span class="etiqueta">PASO 7 · EL PERMISO</span>
+<h2>Preguntar antes de guardar</h2>
+<div class="dos-col"><div><div class="reto-caja reto-texto tarea lab " id="r-permiso1" data-xp="15">
+    <ol class="pasos"><li data-obj="antes">Pulsa <b>Visitar la sala</b> sin responder el aviso.</li><li data-obj="si">Responde <b>Sí</b> en el aviso.</li><li data-obj="despues">Visita la sala otra vez.</li></ol>
+    <div class="controles"><button class="btn" id="pe-sala" data-guia="visita la sala">Visitar la sala infantil</button><button class="btn btn-sec" id="pe-otra">Borrar mi respuesta</button></div>
+<div class="lab-aviso" id="pe-aviso"><p>¿Guardamos la última sala que visitaste?</p><button class="btn btn-sec" id="pe-no">No</button> <button class="btn btn-sec" id="pe-si">Sí</button></div>
+<div class="lab-paneles"><div class="lab-panel"><h4>localStorage</h4><p id="pe-ls"></p></div></div>
+</div></div>
+<div><div id="n-permiso"><div class="nota"><h3>Un buen aviso</h3><p>Dice qué se guarda y para qué.</p><p>Pregunta antes de guardar.</p><p>Rechazar es tan fácil como aceptar.</p><p>Se puede cambiar de opinión.</p></div></div>
+<div class="w-huecos reto-caja oculto" id="r-permiso2" data-xp="15" data-pista="El estado arranca con lo guardado (`getItem`). Al responder se actualiza con `setPermiso`. La sala se guarda con `setItem`, solo si `permiso` es `&quot;si&quot;`.">
+    <ol class="pasos"><li>Guarda la sala solo con permiso.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+    <script type="text/x-jsx">
+const [permiso, setPermiso] = useState(
+    localStorage.[[getItem]]("permiso")
+);
+
+function responder(respuesta) {
+    localStorage.setItem("permiso", respuesta);
+    [[setPermiso]](respuesta);
+}
+
+function visitarSala(sala) {
+    if (permiso === [["si"]]) {
+        localStorage.[[setItem]]("sala", sala);
+    }
+}
+    </script>
+    <div class="fichas"><span class="ficha">setItem</span><span class="ficha">null</span><span class="ficha">getItem</span><span class="ficha">&quot;si&quot;</span><span class="ficha">setPermiso</span></div>
+    <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-mini" data-reto data-emote="idea" data-ayuda="En cada fragmento hay una línea con el error. Haz clic en ella (con teclado: Tab y Enter)." data-nova="Mini reto: tres avisos mal hechos. Uno nunca aparece, otro guarda antes de preguntar y otro pone una cookie que no dura. Marca la línea en cada uno." data-nova-fin="Sin respuesta, `getItem` da `null`. El permiso se revisa antes de guardar. Las instrucciones de una cookie se separan con punto y coma.">
+<div class="marco"><span class="etiqueta">MINI RETO · ERRORES TÍPICOS</span><h2>Encuentra la línea con el error</h2>
+<ol class="pasos" style="margin:0 0 8px"><li>Haz clic en la línea con el error de cada fragmento (con teclado: Tab y Enter).</li></ol>
+<div class="bug-grid tres-bugs"><div class="w-bug reto-caja" data-xp="10" data-pista="¿Qué devuelve `getItem` cuando no hay nada?"><p class="w-pregunta">1 · El aviso nunca aparece</p><div class="codigo bug-codigo"><div class="bug-linea">const [permiso] = useState(</div><div class="bug-linea">    localStorage.getItem(&quot;permiso&quot;)</div><div class="bug-linea">);</div><div class="bug-linea" data-bug>{permiso === &quot;&quot; &amp;&amp; &lt;Aviso /&gt;}</div></div><p class="w-explica">Sin nada guardado, <code class="inline">permiso</code> es <code class="inline">null</code>. Va <code class="inline">permiso === null</code>.</p></div>
+<div class="w-bug reto-caja" data-xp="10" data-pista="Mira el orden: ¿qué pasa primero?"><p class="w-pregunta">2 · Guarda la sala aunque respondiste que no</p><div class="codigo bug-codigo"><div class="bug-linea">function visitarSala(sala) {</div><div class="bug-linea" data-bug>    localStorage.setItem(&quot;sala&quot;, sala);</div><div class="bug-linea">    if (permiso === &quot;no&quot;) return;</div><div class="bug-linea">}</div></div><p class="w-explica">Se guarda antes de revisar. Va dentro de <code class="inline">if (permiso === "si")</code>.</p></div>
+<div class="w-bug reto-caja" data-xp="10" data-pista="Revisa el signo que separa el valor de la instrucción."><p class="w-pregunta">3 · La cookie no dura 30 días</p><div class="codigo bug-codigo"><div class="bug-linea">// 30 días en segundos: 2592000</div><div class="bug-linea">document.cookie =</div><div class="bug-linea" data-bug>    &quot;idioma=es, Max-Age=2592000&quot;;</div></div><p class="w-explica">Va punto y coma. Con la coma, todo queda como parte del valor.</p></div>
+</div></div>
+</section>
+<section class="slide" id="s-final" data-final data-emote="celebra" data-nova="Misión completa. En el ejercicio AT-501 buscas la sesión del Álbum BIT WARS en tu navegador y conectas un aviso de cookies que recuerda el color favorito solo si el jugador aceptó.">
+<div class="marco final"><span class="etiqueta">MISIÓN COMPLETA</span><h2>¿Dónde vive la sesión?</h2><div class="final-estrellas"></div><div class="final-xp"></div>
+<p class="mini-ayuda" style="margin:2px 0 0">Tiempo: <b data-tiempo-final>0:00</b></p>
+<a class="btn" href="../../index.html" style="text-decoration:none;display:inline-block;margin-top:10px">← Volver al hangar</a>
+<p class="receta-titulo">Tu lista de repaso para el ejercicio de la semana</p>
+<div class="checklist"><div title="Volver a este paso" data-ir="s-lugares">1 · <code class="inline">sessionStorage</code>: la pestaña. <code class="inline">localStorage</code>: hasta borrarlo. Cookie: su fecha.</div><div title="Volver a este paso" data-ir="s-local">2 · <code class="inline">setItem</code>, <code class="inline">getItem</code> y <code class="inline">removeItem</code>. Sin dato, <code class="inline">null</code>.</div><div title="Volver a este paso" data-ir="s-cookie">3 · <code class="inline">nombre=valor; Max-Age=...; Path=/; Secure</code>.</div><div title="Volver a este paso" data-ir="s-servidor">4 · La cookie viaja al servidor. <code class="inline">localStorage</code> se queda.</div><div title="Volver a este paso" data-ir="s-token">5 · La sesión de Supabase vive en la clave <code class="inline">sb-</code> de <code class="inline">localStorage</code>.</div><div title="Volver a este paso" data-ir="s-xss">6 · <code class="inline">{texto}</code> se pinta como texto. Eso frena el XSS.</div><div title="Volver a este paso" data-ir="s-permiso">7 · Primero el permiso y después guardar.</div></div></div>
+</section>
+    </main>
+
+    <footer class="nova-dock">
+        <div class="nova-retrato"></div>
+        <div class="nova-globo"><b>VEREK</b><p class="nova-texto"></p></div>
+        <div class="nav">
+            <button class="btn btn-sec nav-anterior" aria-label="Slide anterior">←</button>
+            <button class="btn btn-sec nav-pista" hidden>Pista</button>
+            <button class="btn nav-siguiente">Siguiente →</button>
+        </div>
+    </footer>
+</div>
+
+<script src="../../assets/vendor/three.min.js"></script>
+<script src="../../assets/js/fondo-espacio.js"></script>
+<script src="../../assets/js/audio.js"></script>
+<script src="../../assets/js/motor.js"></script>
+<script src="../../assets/js/guia.js"></script>
+<script src="mision.js"></script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cada quien sus datos · Simulador</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%233ecf8e' stroke-width='16' stroke-dasharray='18 8'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%233ecf8e'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="../../assets/css/fuentes.css">
+    <link rel="stylesheet" href="../../assets/css/base.css">
+    <link rel="stylesheet" href="../../assets/css/mision.css">
+    <link rel="stylesheet" href="../../assets/css/guia.css">
+    <link rel="stylesheet" href="mision.css">
+</head>
+<body class="mision" data-raiz="../../" data-personaje="verek" data-fase="supabase">
+<div id="fondo-espacio"></div>
+<a class="saltar" href="#escenario">Saltar al contenido</a>
+<div class="aviso-pantalla">La ventana es muy angosta. Agrándala o ponla en pantalla completa para jugar la misión.</div>
+
+<div class="capa app">
+    <header class="hud">
+        <a class="hud-volver" href="../../index.html">← Hangar</a>
+        <div class="hud-titulo">Cada quien sus datos <small>Módulo 3 · Semana 4</small></div>
+        <div class="hud-progreso"><div class="hud-barra"><span></span></div><span class="hud-paso">1 / 10</span></div>
+        <div class="hud-xp"><b>0</b> XP</div>
+        <button class="hud-sonido" title="Sonido (efectos y música)" aria-label="Silenciar todo el sonido"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button class="hud-musica" title="Música de fondo" aria-label="Encender la música"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 17V5l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.7" fill="currentColor"/><circle cx="17.5" cy="15.5" r="2.7" fill="currentColor"/></svg></button>
+        <input class="hud-vol" type="range" min="0" max="50" value="14" title="Volumen de la música" aria-label="Volumen de la música">
+    </header>
+
+    <main class="escenario" id="escenario" tabindex="-1">
+
+<section class="slide" id="s-portada" data-emote="hola" data-nova="Cadete, en la biblioteca todas las fichas están en el mismo cajón, y cada una tiene el número de carnet de su dueño. Hoy Ana y Beto guardan sus listas de lectura, y cada quien ve solo la suya.">
+<div class="portada"><div class="mision-num">MÓDULO 3 · SEMANA 4</div><h1>Cada quien sus datos</h1><p class="lead">Creas, lees, cambias y borras filas propias, y escribes las políticas que las cuidan. Practicas con la lista de lectura de una biblioteca.</p>
+<ol class="ruta" aria-label="Pasos de la misión"><li>user_id</li><li>Crear</li><li>Cambiar y borrar</li><li>Un objeto</li><li>using</li><li>with check</li><li>Dos cuentas</li><li>Mini reto</li></ol>
+<div class="portada-datos"><div class="dato"><b>20–25 min</b><span>tiempo sugerido (el reloj de arriba cuenta)</span></div><div class="dato"><b><span data-total-retos>0</span> retos</b><span>para ganar XP</span></div><div class="dato"><b>3 estrellas</b><span>al final según tu XP</span></div></div>
+<p class="prereq"><b>Antes de empezar:</b> basta con conocer <code class="inline">useQuery</code>, <code class="inline">useMutation</code> y el usuario que entrega Supabase Auth. Lo que haga falta se recuerda en cada paso.</p>
+                <div class="portada-botones">
+                    <button class="btn" data-siguiente>Empezar →</button>
+                    <button class="btn btn-sec" data-musica-toggle data-texto-off="Encender música (mejor con audífonos)" data-texto-on="Música encendida · apagar" aria-pressed="false">Encender música (mejor con audífonos)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== TUTORIAL ===================== -->
+        <section class="slide" id="s-tutorial" data-reto data-emote="tip"
+            data-ayuda="Pulsa el botón que brilla. Después haz clic en la ficha libro, luego en el hueco, y pulsa Comprobar."
+            data-nova="Soy Verek, de soporte. Antes de empezar, un minuto de práctica. Lo que brilla en amarillo es lo siguiente que debes tocar, y el globito amarillo te dice qué hacer. Haz los dos retos de la derecha."
+            data-nova-fin="Eso es todo. En cada reto, sigue el brillo amarillo y los pasos numerados. Si fallas dos veces aparece «Ver solución»; el botón Pista de abajo te repite qué hacer.">
+            <div class="marco">
+                <span class="etiqueta">ANTES DE EMPEZAR · CÓMO SE JUEGA</span>
+                <h2>Calentamiento de un minuto</h2>
+                <div class="dos-col">
+                    <ul class="leyenda">
+                        <li><b class="etq brillo">Brillo amarillo</b><span>Es lo siguiente que debes tocar. El globito te dice qué hacer.</span></li>
+                        <li><b class="etq">RETO 1 DE 2</b><span>Los retos se hacen en orden. El que todavía no toca se ve apagado.</span></li>
+                        <li><b class="etq">Pista</b><span>Botón de abajo a la derecha. Te repite qué hacer en la slide.</span></li>
+                        <li><b class="etq">Ver solución</b><span>Aparece después de dos errores en un reto. Da menos XP.</span></li>
+                        <li><b class="etq">← →</b><span>Las flechas del teclado cambian de slide. «Siguiente» se activa al terminar los retos.</span></li>
+                    </ul>
+                    <div>
+                        <div class="reto-caja reto-texto tarea reto-fila" id="reto-tut-1" data-xp="5" style="margin:0 0 14px">
+                            <ol class="pasos"><li>Pulsa el botón que brilla.</li></ol>
+                            <button class="btn" id="tut-btn" data-guia="clic aquí">Probar el botón</button>
+                        </div>
+                        <div class="w-huecos reto-caja" data-xp="5" data-pista="La ficha correcta es `libro`: la ficha muestra un solo libro.">
+                            <ol class="pasos">
+                                <li>Haz clic en la ficha <b>libro</b> y luego en el hueco. También puedes arrastrarla.</li>
+                                <li>Pulsa <b>Comprobar</b>.</li>
+                            </ol>
+                            <script type="text/x-jsx">
+                                <Ficha libro={[[libro]]} />
+                            </script>
+                            <div class="fichas">
+                                <span class="ficha">libro</span>
+                                <span class="ficha">libros</span>
+                            </div>
+                            <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+<section class="slide" id="s-dueno" data-reto data-emote="idea" data-ayuda="Mira el user_id de cada fila, llévala a su dueño y pulsa Comprobar." data-nova="Paso 1: la tabla `lista_lectura` guarda los libros de todos. La columna `user_id` lleva el id del dueño. El id de Ana empieza por `a41f` y el de Beto por `9c07`. Reparte las filas." data-nova-fin="El id de cada persona lo crea Supabase Auth al registrarse. En React está en `usuario.id`.">
+<div class="marco">
+<span class="etiqueta">PASO 1 · DE QUIÉN ES</span>
+<h2>La columna <code class="inline">user_id</code></h2>
+<div class="col-ancha"><div><div class="w-clasificar reto-caja " id="r-dueno1" data-xp="15" data-pista="Compara el principio del `user_id` con el id que aparece arriba de cada caja.">
+    <ol class="pasos"><li>Lleva cada fila a su dueño. Fíjate en el <code class="inline">user_id</code>.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+    <div class="clasif-pool"><span class="item" data-cat="a">a41f · Rayuela</span><span class="item" data-cat="b">9c07 · El principito</span><span class="item" data-cat="a">a41f · Pedro Páramo</span><span class="item" data-cat="b">9c07 · Momo</span></div>
+    <div class="cubos"><div class="cubo" data-cat="a"><h4>Ana (a41f)</h4><div class="cubo-zona"></div></div><div class="cubo" data-cat="b"><h4>Beto (9c07)</h4><div class="cubo-zona"></div></div></div>
+    <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-dueno"><div class="nota"><h3>Una sola tabla</h3><p>No se crea una tabla por persona. Todas las filas están juntas y <code class="inline">user_id</code> las separa.</p></div></div>
+<div class="w-quiz reto-caja oculto" id="r-dueno2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol>
+    <p class="w-pregunta">Llega una lectora nueva, Sara. ¿Qué cambia en la base de datos cuando agrega su primer libro?</p>
+    <div class="w-opciones"><button class="w-opcion" data-ok>Se suma una fila con el <code class="inline">user_id</code> de Sara</button><button class="w-opcion" data-pista="La tabla es la misma para todos. Cambia el `user_id`.">Se crea una tabla para Sara</button><button class="w-opcion" data-pista="Las columnas describen al libro y a su dueño. Las personas van en las filas.">Se suma una columna llamada Sara</button><button class="w-opcion" data-pista="Las filas de Ana siguen siendo de Ana.">Se cambia el <code class="inline">user_id</code> de las filas de Ana</button></div>
+    <p class="w-explica">Una tabla, muchas filas, y cada una con su dueño.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-crear" data-reto data-emote="tip" data-ayuda="Completa la operación, la columna del dueño y su valor. Pulsa Comprobar. Después aparece la pregunta." data-nova="Paso 2: al agregar un libro, la fila tiene que llevar el id de quien está adentro. Ese id sale de `usuario.id`, el usuario que comparte el Context de la sesión." data-nova-fin="El `id` de la fila y `leido` los llena la base de datos, porque tienen un valor por defecto.">
+<div class="marco">
+<span class="etiqueta">PASO 2 · CREAR</span>
+<h2><code class="inline">insert</code> con dueño</h2>
+<div class="col-ancha"><div><div class="w-huecos reto-caja " id="r-crear1" data-xp="15" data-pista="Para crear se usa `insert`. La columna del dueño es `user_id` y su valor es el id del usuario.">
+    <ol class="pasos"><li>Agrega Rayuela a la lista de quien tiene la sesión abierta.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+    <script type="text/x-jsx">
+const { error } = await supabase
+    .from("lista_lectura")
+    .[[insert]]({
+        titulo: "Rayuela",
+        [[user_id]]: [[usuario.id]],
+    });
+
+if (error) throw error;
+    </script>
+    <div class="fichas"><span class="ficha">usuario.id</span><span class="ficha">usuario.email</span><span class="ficha">insert</span><span class="ficha">user_id</span><span class="ficha">update</span><span class="ficha">id</span></div>
+    <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-crear"><div class="nota"><h3>Las cuatro operaciones</h3><p><code class="inline">insert</code> crea · <code class="inline">select</code> lee · <code class="inline">update</code> cambia · <code class="inline">delete</code> borra</p><p>Juntas se llaman CRUD, por sus nombres en inglés.</p></div></div>
+<div class="w-quiz reto-caja oculto" id="r-crear2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol>
+    <p class="w-pregunta">Después de este <code class="inline">insert</code>, ¿qué valor tiene la columna <code class="inline">leido</code> de la fila nueva?</p>
+    <div class="w-opciones"><button class="w-opcion" data-ok>El que la tabla tiene por defecto: <code class="inline">false</code></button><button class="w-opcion" data-pista="La tabla define un valor por defecto para esa columna."><code class="inline">null</code>, porque no se mandó</button><button class="w-opcion" data-pista="El libro se acaba de agregar. El valor por defecto es `false`."><code class="inline">true</code></button><button class="w-opcion" data-pista="Las columnas con valor por defecto se pueden omitir.">Ninguno: el <code class="inline">insert</code> falla</button></div>
+    <p class="w-explica">Lo que no mandas lo llena la tabla, si tiene un valor por defecto.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-cambiar" data-reto data-emote="advertencia" data-ayuda="Completa la operación, el filtro y la columna. Pulsa Comprobar. Después aparece la pregunta." data-nova="Paso 3: `update` recibe las columnas que cambian. `eq` dice en cuál fila: viene de &quot;equal&quot;, igual. `delete` borra, y también necesita `eq`." data-nova-fin="`.eq(&quot;id&quot;, 1)` significa: donde la columna `id` sea igual a 1. Sin esa línea, la orden sería para todas las filas.">
+<div class="marco">
+<span class="etiqueta">PASO 3 · CAMBIAR Y BORRAR</span>
+<h2><code class="inline">update</code> y <code class="inline">delete</code> con <code class="inline">eq</code></h2>
+<div class="col-ancha"><div><div class="w-huecos reto-caja " id="r-cambiar1" data-xp="15" data-pista="Para cambiar va `update`, con la columna `leido`. La fila se elige con `eq` y la columna `id`.">
+    <ol class="pasos"><li>Marca como leído el libro que tiene <code class="inline">id</code> 1.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+    <script type="text/x-jsx">
+const { error } = await supabase
+    .from("lista_lectura")
+    .[[update]]({ [[leido]]: true })
+    .[[eq]]("[[id]]", 1);
+    </script>
+    <div class="fichas"><span class="ficha">id</span><span class="ficha">insert</span><span class="ficha">eq</span><span class="ficha">titulo</span><span class="ficha">leido</span><span class="ficha">update</span></div>
+    <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-cambiar"><div class="nota"><h3>Borrar</h3><p>La misma idea, sin datos:</p><pre class="codigo codigo-chico" data-codigo="await supabase
+    .from(&quot;lista_lectura&quot;)
+    .delete()
+    .eq(&quot;id&quot;, 1);"></pre></div></div>
+<div class="w-quiz reto-caja oculto" id="r-cambiar2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol>
+    <p class="w-pregunta">Alguien escribe <code class="inline">.delete().eq("leido", true)</code> para borrar un solo libro. ¿Qué se borra?</p>
+    <div class="w-opciones"><button class="w-opcion" data-ok>Todos sus libros marcados como leídos</button><button class="w-opcion" data-pista="`eq` elige todas las filas que cumplen, sin importar cuántas sean.">Solo el primer libro leído</button><button class="w-opcion" data-pista="El filtro es válido. Solo que elige más filas de las esperadas.">Nada, porque falta el <code class="inline">id</code></button><button class="w-opcion" data-pista="`delete` borra filas completas, nunca columnas.">La columna <code class="inline">leido</code></button></div>
+    <p class="w-explica"><code class="inline">eq</code> elige todas las filas que cumplen la condición. Para una sola se usa <code class="inline">id</code>.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-objeto" data-reto data-emote="recuerda" data-ayuda="Completa los parámetros y la llamada. Pulsa Comprobar. Después aparece la pregunta." data-nova="Paso 4: para marcar un libro hacen falta dos datos: cuál fila y qué valor. `mutate` recibe uno solo, así que los dos viajan juntos en un objeto." data-nova-fin="Las llaves en los parámetros separan el objeto en dos variables, igual que con las props.">
+<div class="marco">
+<span class="etiqueta">PASO 4 · DOS DATOS</span>
+<h2><code class="inline">mutate</code> recibe un solo valor</h2>
+<div class="col-ancha"><div><div class="w-huecos reto-caja " id="r-objeto1" data-xp="15" data-pista="La función recibe un objeto y lo separa con llaves: `{ id, leido }`. La llamada arma ese mismo objeto con sus valores.">
+    <ol class="pasos"><li>Recibe los dos datos y mándalos desde la casilla.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+    <script type="text/x-jsx">
+async function cambiarLeido([[{ id, leido }]]) {
+    const { error } = await supabase
+        .from("lista_lectura")
+        .update({ leido })
+        .eq("id", [[id]]);
+    if (error) throw error;
+}
+
+cambiar.mutate([[{ id: 1, leido: true }]]);
+    </script>
+    <div class="fichas"><span class="ficha">{ id: 1, leido: true }</span><span class="ficha">id</span><span class="ficha">{ id, leido }</span><span class="ficha">id, leido</span><span class="ficha">1, true</span></div>
+    <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-objeto"><div class="nota"><h3>En la casilla</h3><p>Se manda lo contrario de lo que hay:</p><pre class="codigo codigo-chico" data-codigo="onChange={() =&gt; cambiar.mutate({
+    id: libro.id,
+    leido: !libro.leido,
+})}"></pre></div></div>
+<div class="w-quiz reto-caja oculto" id="r-objeto2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol>
+    <p class="w-pregunta">Alguien escribe <code class="inline">cambiar.mutate(1, true)</code>. ¿Qué recibe <code class="inline">cambiarLeido</code>?</p>
+    <div class="w-opciones"><button class="w-opcion" data-ok>Solo el <code class="inline">1</code>, y <code class="inline">leido</code> queda en <code class="inline">undefined</code></button><button class="w-opcion" data-pista="`mutate` le pasa a la función únicamente el primer valor.">Los dos valores en orden</button><button class="w-opcion" data-pista="Nadie arma un arreglo. Tienes que mandar un objeto.">Un arreglo <code class="inline">[1, true]</code></button><button class="w-opcion" data-pista="El objeto lo tienes que armar tú, con llaves.">Un objeto con <code class="inline">id</code> y <code class="inline">leido</code></button></div>
+    <p class="w-explica"><code class="inline">mutate</code> pasa un solo valor. Por eso los dos datos van en un objeto.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-using" data-reto data-emote="tip" data-ayuda="Completa la operación, la función y la columna. Pulsa Comprobar. Después aparece la pregunta." data-nova="Paso 5: el código corre en el navegador de Beto y él puede cambiarlo. Quien revisa es la base de datos. `auth.uid()` devuelve el id de quien hace la petición, y se compara con el dueño." data-nova-fin="`using` revisa las filas que ya existen. Si la respuesta es no, para esa persona la fila no aparece. Se usa en `select`, `update` y `delete`.">
+<div class="marco">
+<span class="etiqueta">PASO 5 · LA POLÍTICA</span>
+<h2><code class="inline">using</code>: ¿esta fila es tuya?</h2>
+<div class="col-ancha"><div><div class="w-huecos reto-caja " id="r-using1" data-xp="15" data-pista="Leer es `select`. Aplica a quien tiene sesión, `authenticated`. Se compara `auth.uid()` con la columna `user_id`.">
+    <ol class="pasos"><li>Deja que cada quien lea solo sus filas.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+    <script type="text/x-jsx">
+create policy "Cada quien ve su lista"
+    on lista_lectura
+    for [[select]]
+    to [[authenticated]]
+    using ([[auth.uid()]] = [[user_id]]);
+    </script>
+    <div class="fichas"><span class="ficha">user_id</span><span class="ficha">anon</span><span class="ficha">auth.uid()</span><span class="ficha">usuario.id</span><span class="ficha">select</span><span class="ficha">authenticated</span></div>
+    <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-using"><div class="nota"><h3>De dónde sale el id</h3><p>Cada petición lleva el token de la sesión. <code class="inline">auth.uid()</code> lee el id de ahí.</p><p>El token va firmado: si alguien lo cambia, deja de servir.</p></div></div>
+<div class="w-quiz reto-caja oculto" id="r-using2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol>
+    <p class="w-pregunta">Con esta política, Beto pide <code class="inline">select("*")</code> de toda la tabla. ¿Qué recibe?</p>
+    <div class="w-opciones"><button class="w-opcion" data-ok>Solo sus filas, sin ningún error</button><button class="w-opcion" data-pista="La política deja pasar solo las que tienen su `user_id`.">Todas las filas</button><button class="w-opcion" data-pista="La consulta funciona. Las filas ajenas simplemente no aparecen.">Un error de permiso</button><button class="w-opcion" data-pista="Vacía estaría si no tuviera filas propias.">Una lista vacía</button></div>
+    <p class="w-explica"><code class="inline">using</code> esconde las filas de otras personas.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-check" data-reto data-emote="idea" data-ayuda="Lleva cada situación a la parte de la política que la revisa y pulsa Comprobar." data-nova="Paso 6: al crear una fila todavía no hay nada que revisar con `using`. `with check` revisa la fila que se quiere guardar. Clasifica cada situación." data-nova-fin="`insert` usa `with check`. `select` y `delete` usan `using`. `update` usa las dos: la fila era tuya y sigue siendo tuya.">
+<div class="marco">
+<span class="etiqueta">PASO 6 · LO QUE SE GUARDA</span>
+<h2><code class="inline">with check</code>: ¿queda a tu nombre?</h2>
+<div class="col-ancha"><div><div class="w-clasificar reto-caja " id="r-check1" data-xp="15" data-pista="Leer y borrar tocan filas que ya existen: `using`. Agregar guarda una nueva: `with check`.">
+    <ol class="pasos"><li>Lleva cada situación a la parte que la revisa.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+    <div class="clasif-pool"><span class="item" data-cat="u">Beto lee la lista</span><span class="item" data-cat="u">Beto borra un libro</span><span class="item" data-cat="w">Beto agrega un libro</span><span class="item" data-cat="w">Beto agrega un libro a nombre de Ana</span></div>
+    <div class="cubos"><div class="cubo" data-cat="u"><h4>using (la fila ya existe)</h4><div class="cubo-zona"></div></div><div class="cubo" data-cat="w"><h4>with check (la fila que se guarda)</h4><div class="cubo-zona"></div></div></div>
+    <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-check"><div class="nota"><h3>La política de crear</h3><pre class="codigo codigo-chico" data-codigo="create policy &quot;Cada quien agrega&quot;
+    on lista_lectura
+    for insert
+    to authenticated
+    with check (auth.uid() = user_id);"></pre></div></div>
+<div class="w-quiz reto-caja oculto" id="r-check2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol>
+    <p class="w-pregunta">Beto manda un <code class="inline">insert</code> con el <code class="inline">user_id</code> de Ana. ¿Qué responde Supabase con esa política?</p>
+    <div class="w-opciones"><button class="w-opcion" data-ok>Un error: <code class="inline">new row violates row-level security policy</code></button><button class="w-opcion" data-pista="`with check` compara el `user_id` con quien pregunta, y no coinciden.">Guarda la fila a nombre de Ana</button><button class="w-opcion" data-pista="Supabase no corrige la fila. La rechaza.">Guarda la fila a nombre de Beto</button><button class="w-opcion" data-pista="Eso pasa al cambiar o borrar filas ajenas. Al crear, sí llega un error.">Nada, y tampoco hay error</button></div>
+    <p class="w-explica">La fila nueva no cumple la condición y se rechaza con un error.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-prueba" data-reto data-emote="advertencia" data-ayuda="Pulsa Borrar la fila 1 sin políticas. Marca la casilla, pulsa Leer y vuelve a pulsar Borrar." data-nova="Paso 7: las políticas se prueban con dos cuentas. La fila 1 es de Ana. Entra como Beto, lee la tabla e intenta borrar la fila 1. Hazlo primero sin políticas y luego con ellas." data-nova-fin="Con las políticas, Beto lee solo lo suyo y su `delete` termina sin error y sin borrar nada.">
+<div class="marco">
+<span class="etiqueta">PASO 7 · DOS CUENTAS</span>
+<h2>Probar como Ana y como Beto</h2>
+<div class="dos-col"><div><div class="reto-caja reto-texto tarea lab " id="r-prueba1" data-xp="15">
+    <ol class="pasos"><li data-obj="sin">Sin políticas por dueño, pulsa <b>Borrar la fila 1</b> como Beto.</li><li data-obj="leer">Marca la casilla y pulsa <b>Leer</b>.</li><li data-obj="con">Con la casilla marcada, pulsa <b>Borrar la fila 1</b>.</li></ol>
+    <div class="controles"><b>Sesión: Beto</b><label><input type="checkbox" id="pr-on"> políticas <code class="inline">auth.uid() = user_id</code></label></div>
+<div class="controles"><button class="btn" id="pr-borrar" data-guia="sigue los pasos">Borrar la fila 1</button><button class="btn btn-sec" id="pr-leer">Leer</button></div>
+<div class="lab-paneles"><div class="lab-panel"><h4>La tabla en Supabase</h4><p id="pr-db"></p></div></div>
+<div class="consola-log" id="pr-log" role="log"></div>
+</div></div>
+<div><div id="n-prueba"><div class="nota"><h3>La caché también</h3><p>Ana sale y Beto entra en el mismo computador. Con la clave <code class="inline">["lista"]</code>, por un momento se vería la copia de Ana.</p></div></div>
+<div class="w-huecos reto-caja oculto" id="r-prueba2" data-xp="15" data-pista="El segundo dato de la clave es el id de quien entró. Para refrescar basta el principio de la clave: `&quot;lista&quot;`.">
+    <ol class="pasos"><li>Separa la caché de cada persona.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+    <script type="text/x-jsx">
+const { data: libros = [] } = useQuery({
+    queryKey: ["lista", [[usuario.id]]],
+    queryFn: pedirLista,
+});
+
+// Después de un cambio, refresca la lista
+queryClient.[[invalidateQueries]]({
+    queryKey: [ [["lista"]] ],
+});
+    </script>
+    <div class="fichas"><span class="ficha">&quot;lista&quot;</span><span class="ficha">usuario.id</span><span class="ficha">&quot;Ana&quot;</span><span class="ficha">invalidateQueries</span><span class="ficha">&quot;libros&quot;</span></div>
+    <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-mini" data-reto data-emote="idea" data-ayuda="En cada fragmento hay una línea con el error. Haz clic en ella (con teclado: Tab y Enter)." data-nova="Mini reto: tres descuidos con datos de varias personas. Un dueño mal puesto, un filtro que borra de más y una política abierta. Marca la línea en cada uno." data-nova-fin="El dueño es `usuario.id`, el filtro va por `id` y la política compara `auth.uid()` con `user_id`.">
+<div class="marco"><span class="etiqueta">MINI RETO · ERRORES TÍPICOS</span><h2>Encuentra la línea con el error</h2>
+<ol class="pasos" style="margin:0 0 8px"><li>Haz clic en la línea con el error de cada fragmento (con teclado: Tab y Enter).</li></ol>
+<div class="bug-grid tres-bugs"><div class="w-bug reto-caja" data-xp="10" data-pista="La columna guarda un id largo, como `9c07...`."><p class="w-pregunta">1 · Error: <code class="inline">invalid input syntax for type uuid</code></p><div class="codigo bug-codigo"><div class="bug-linea">await supabase.from(&quot;lista_lectura&quot;)</div><div class="bug-linea">    .insert({</div><div class="bug-linea">        titulo: &quot;Momo&quot;,</div><div class="bug-linea" data-bug>        user_id: &quot;Beto&quot;,</div><div class="bug-linea">    });</div></div><p class="w-explica"><code class="inline">user_id</code> guarda el id de la cuenta. Va <code class="inline">usuario.id</code>.</p></div>
+<div class="w-bug reto-caja" data-xp="10" data-pista="¿Cuántas filas cumplen esa condición?"><p class="w-pregunta">2 · Quería borrar un libro y se borraron varios</p><div class="codigo bug-codigo"><div class="bug-linea">await supabase</div><div class="bug-linea">    .from(&quot;lista_lectura&quot;)</div><div class="bug-linea">    .delete()</div><div class="bug-linea" data-bug>    .eq(&quot;leido&quot;, true);</div></div><p class="w-explica">Todas las leídas cumplen. Para una sola fila se filtra por <code class="inline">id</code>.</p></div>
+<div class="w-bug reto-caja" data-xp="10" data-pista="¿Qué fila nueva rechazaría esa condición?"><p class="w-pregunta">3 · Beto crea filas a nombre de Ana</p><div class="codigo bug-codigo"><div class="bug-linea">create policy &quot;Cada quien agrega&quot;</div><div class="bug-linea">    on lista_lectura</div><div class="bug-linea">    for insert to authenticated</div><div class="bug-linea" data-bug>    with check (true);</div></div><p class="w-explica">Con <code class="inline">true</code> pasa cualquiera. Va <code class="inline">auth.uid() = user_id</code>.</p></div>
+</div></div>
+</section>
+<section class="slide" id="s-final" data-final data-emote="celebra" data-nova="Misión completa. En el ejercicio AT-401 cada jugador tiene su propia colección en el Álbum BIT WARS: abre sobres, guarda sus cartas, marca favoritas y suelta las repetidas.">
+<div class="marco final"><span class="etiqueta">MISIÓN COMPLETA</span><h2>Cada quien sus datos</h2><div class="final-estrellas"></div><div class="final-xp"></div>
+<p class="mini-ayuda" style="margin:2px 0 0">Tiempo: <b data-tiempo-final>0:00</b></p>
+<a class="btn" href="../../index.html" style="text-decoration:none;display:inline-block;margin-top:10px">← Volver al hangar</a>
+<p class="receta-titulo">Tu lista de repaso para el ejercicio de la semana</p>
+<div class="checklist"><div title="Volver a este paso" data-ir="s-dueno">1 · <code class="inline">user_id</code> dice de quién es cada fila.</div><div title="Volver a este paso" data-ir="s-crear">2 · <code class="inline">insert</code> lleva <code class="inline">user_id: usuario.id</code>.</div><div title="Volver a este paso" data-ir="s-cambiar">3 · <code class="inline">update</code> y <code class="inline">delete</code> siempre con <code class="inline">.eq("id", ...)</code>.</div><div title="Volver a este paso" data-ir="s-objeto">4 · <code class="inline">mutate({ id, leido })</code>: dos datos en un objeto.</div><div title="Volver a este paso" data-ir="s-using">5 · <code class="inline">using (auth.uid() = user_id)</code> para leer, cambiar y borrar.</div><div title="Volver a este paso" data-ir="s-check">6 · <code class="inline">with check</code> revisa la fila que se quiere guardar.</div><div title="Volver a este paso" data-ir="s-prueba">7 · Se prueba con dos cuentas y la clave lleva <code class="inline">usuario.id</code>.</div></div></div>
+</section>
+    </main>
+
+    <footer class="nova-dock">
+        <div class="nova-retrato"></div>
+        <div class="nova-globo"><b>VEREK</b><p class="nova-texto"></p></div>
+        <div class="nav">
+            <button class="btn btn-sec nav-anterior" aria-label="Slide anterior">←</button>
+            <button class="btn btn-sec nav-pista" hidden>Pista</button>
+            <button class="btn nav-siguiente">Siguiente →</button>
+        </div>
+    </footer>
+</div>
+
+<script src="../../assets/vendor/three.min.js"></script>
+<script src="../../assets/js/fondo-espacio.js"></script>
+<script src="../../assets/js/audio.js"></script>
+<script src="../../assets/js/motor.js"></script>
+<script src="../../assets/js/guia.js"></script>
+<script src="mision.js"></script>
+</body>
+</html>

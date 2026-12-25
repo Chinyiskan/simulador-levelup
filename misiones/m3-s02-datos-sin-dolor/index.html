@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Datos sin dolor · Simulador</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%233ecf8e' stroke-width='16' stroke-dasharray='18 8'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%233ecf8e'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="../../assets/css/fuentes.css">
+    <link rel="stylesheet" href="../../assets/css/base.css">
+    <link rel="stylesheet" href="../../assets/css/mision.css">
+    <link rel="stylesheet" href="../../assets/css/guia.css">
+    <link rel="stylesheet" href="mision.css">
+</head>
+<body class="mision" data-raiz="../../" data-personaje="verek" data-fase="supabase">
+<div id="fondo-espacio"></div>
+<a class="saltar" href="#escenario">Saltar al contenido</a>
+<div class="aviso-pantalla">La ventana es muy angosta. Agrándala o ponla en pantalla completa para jugar la misión.</div>
+
+<div class="capa app">
+    <header class="hud">
+        <a class="hud-volver" href="../../index.html">← Hangar</a>
+        <div class="hud-titulo">Datos sin dolor <small>Módulo 3 · Semana 2</small></div>
+        <div class="hud-progreso"><div class="hud-barra"><span></span></div><span class="hud-paso">1 / 10</span></div>
+        <div class="hud-xp"><b>0</b> XP</div>
+        <button class="hud-sonido" title="Sonido (efectos y música)" aria-label="Silenciar todo el sonido"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button class="hud-musica" title="Música de fondo" aria-label="Encender la música"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 17V5l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.7" fill="currentColor"/><circle cx="17.5" cy="15.5" r="2.7" fill="currentColor"/></svg></button>
+        <input class="hud-vol" type="range" min="0" max="50" value="14" title="Volumen de la música" aria-label="Volumen de la música">
+    </header>
+
+    <main class="escenario" id="escenario" tabindex="-1">
+
+<section class="slide" id="s-portada" data-emote="hola" data-nova="Cadete, volvemos a la biblioteca del barrio. Tiene un tablero de novedades: una copia de lo que hay en la bodega, a la vista de todos. TanStack Query hace eso con tus datos. Avanza con el botón o con la flecha →.">
+<div class="portada"><div class="mision-num">MÓDULO 3 · SEMANA 2</div><h1>Datos sin dolor</h1><p class="lead">Pides, guardas y refrescas datos con TanStack Query. Practicas con los libros y las sugerencias de una biblioteca, línea por línea.</p>
+<ol class="ruta" aria-label="Pasos de la misión"><li>Caché</li><li>QueryClient</li><li>La función</li><li>useQuery</li><li>La clave</li><li>useMutation</li><li>Invalidar</li><li>Mini reto</li></ol>
+<div class="portada-datos"><div class="dato"><b>20–25 min</b><span>tiempo sugerido (el reloj de arriba cuenta)</span></div><div class="dato"><b><span data-total-retos>0</span> retos</b><span>para ganar XP</span></div><div class="dato"><b>3 estrellas</b><span>al final según tu XP</span></div></div>
+<p class="prereq"><b>Antes de empezar:</b> basta con conocer <code class="inline">useState</code>, <code class="inline">useEffect</code> y la lectura de una tabla con <code class="inline">supabase-js</code> de la Misión 43. Lo que haga falta se recuerda en cada paso.</p>
+                <div class="portada-botones">
+                    <button class="btn" data-siguiente>Empezar →</button>
+                    <button class="btn btn-sec" data-musica-toggle data-texto-off="Encender música (mejor con audífonos)" data-texto-on="Música encendida · apagar" aria-pressed="false">Encender música (mejor con audífonos)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== TUTORIAL ===================== -->
+        <section class="slide" id="s-tutorial" data-reto data-emote="tip"
+            data-ayuda="Pulsa el botón que brilla. Después haz clic en la ficha libro, luego en el hueco, y pulsa Comprobar."
+            data-nova="Soy Verek, de soporte. Antes de empezar, un minuto de práctica. Lo que brilla en amarillo es lo siguiente que debes tocar, y el globito amarillo te dice qué hacer. Haz los dos retos de la derecha."
+            data-nova-fin="Eso es todo. En cada reto, sigue el brillo amarillo y los pasos numerados. Si fallas dos veces aparece «Ver solución»; el botón Pista de abajo te repite qué hacer.">
+            <div class="marco">
+                <span class="etiqueta">ANTES DE EMPEZAR · CÓMO SE JUEGA</span>
+                <h2>Calentamiento de un minuto</h2>
+                <div class="dos-col">
+                    <ul class="leyenda">
+                        <li><b class="etq brillo">Brillo amarillo</b><span>Es lo siguiente que debes tocar. El globito te dice qué hacer.</span></li>
+                        <li><b class="etq">RETO 1 DE 2</b><span>Los retos se hacen en orden. El que todavía no toca se ve apagado.</span></li>
+                        <li><b class="etq">Pista</b><span>Botón de abajo a la derecha. Te repite qué hacer en la slide.</span></li>
+                        <li><b class="etq">Ver solución</b><span>Aparece después de dos errores en un reto. Da menos XP.</span></li>
+                        <li><b class="etq">← →</b><span>Las flechas del teclado cambian de slide. «Siguiente» se activa al terminar los retos.</span></li>
+                    </ul>
+                    <div>
+                        <div class="reto-caja reto-texto tarea reto-fila" id="reto-tut-1" data-xp="5" style="margin:0 0 14px">
+                            <ol class="pasos"><li>Pulsa el botón que brilla.</li></ol>
+                            <button class="btn" id="tut-btn" data-guia="clic aquí">Probar el botón</button>
+                        </div>
+                        <div class="w-huecos reto-caja" data-xp="5" data-pista="La ficha correcta es `libro`: la ficha muestra un solo libro.">
+                            <ol class="pasos">
+                                <li>Haz clic en la ficha <b>libro</b> y luego en el hueco. También puedes arrastrarla.</li>
+                                <li>Pulsa <b>Comprobar</b>.</li>
+                            </ol>
+                            <script type="text/x-jsx">
+                                <Ficha libro={[[libro]]} />
+                            </script>
+                            <div class="fichas">
+                                <span class="ficha">libro</span>
+                                <span class="ficha">libros</span>
+                            </div>
+                            <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+<section class="slide" id="s-cache" data-reto data-emote="idea" data-ayuda="Lleva cada frase a su caja y pulsa Comprobar. Después aparece la pregunta." data-nova="Paso 1: una caché es una copia guardada cerca para no pedir lo mismo a cada rato. La bodega es Supabase y tiene los libros de verdad. El tablero es la caché y tiene una copia. Clasifica cada frase." data-nova-fin="Supabase guarda el original. La caché vive en la memoria de la página: es rápida y se borra al recargar con F5.">
+<div class="marco">
+<span class="etiqueta">PASO 1 · UNA COPIA CERCA</span>
+<h2>Qué es una caché</h2>
+<div class="col-ancha"><div><div class="w-clasificar reto-caja " id="r-cache1" data-xp="15" data-pista="La caché es la copia, vive en la memoria de la página y desaparece con F5. Supabase tiene el original y está en internet.">
+    <ol class="pasos"><li>Lleva cada frase a su caja: arrastra, o haz clic en la ficha y luego en la caja.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+    <div class="clasif-pool"><span class="item" data-cat="s">Guarda el original</span><span class="item" data-cat="c">Es una copia</span><span class="item" data-cat="c">Se borra al recargar la página</span><span class="item" data-cat="c">Está en la memoria de la página</span></div>
+    <div class="cubos"><div class="cubo" data-cat="s"><h4>Supabase (la bodega)</h4><div class="cubo-zona"></div></div><div class="cubo" data-cat="c"><h4>La caché (el tablero)</h4><div class="cubo-zona"></div></div></div>
+    <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-cache"><div class="nota"><h3>Lo que hacías a mano</h3><p>Para mostrar una tabla usabas tres estados (<code class="inline">libros</code>, <code class="inline">cargando</code>, <code class="inline">error</code>) y un <code class="inline">useEffect</code>.</p><p>Con tres tablas, eso se copia tres veces. TanStack Query lo resuelve con un solo hook por tabla.</p></div></div>
+<div class="w-quiz reto-caja oculto" id="r-cache2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol>
+    <p class="w-pregunta">El menú y el catálogo necesitan los mismos libros. ¿Qué gana la página con una caché?</p>
+    <div class="w-opciones"><button class="w-opcion" data-ok>Se piden una vez y los dos componentes leen la copia</button><button class="w-opcion" data-pista="La caché se borra al recargar. El original está en Supabase.">Los libros quedan guardados para siempre</button><button class="w-opcion" data-pista="La copia sale de la base de datos. Sin ella no hay qué copiar.">Ya no hace falta una base de datos</button><button class="w-opcion" data-pista="Con una copia por componente habría dos peticiones. La caché es una sola.">Cada componente tiene su propia copia</button></div>
+    <p class="w-explica">Hay una petición y una copia. Los dos componentes leen de ahí.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-provider" data-reto data-emote="recuerda" data-ayuda="Completa la clase, el Provider y su prop. Pulsa Comprobar. Después aparece la pregunta." data-nova="Paso 2: `QueryClient` es la caché. `QueryClientProvider` la comparte con toda la app, igual que el Provider de Context de la Misión 42. Va una sola vez, en `main.jsx`." data-nova-fin="La caché se crea fuera de los componentes y el Provider envuelve a `App`. Todo lo que esté adentro puede usar `useQuery`.">
+<div class="marco">
+<span class="etiqueta">PASO 2 · LA CACHÉ EN LA APP</span>
+<h2><code class="inline">QueryClient</code> y su Provider</h2>
+<div class="col-ancha"><div><div class="w-huecos reto-caja " id="r-provider1" data-xp="15" data-pista="Con `new` se crea la caché: `QueryClient`. El Provider se llama igual que su etiqueta de cierre y recibe la constante de arriba.">
+    <ol class="pasos"><li>Crea la caché y compártela con toda la app.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+    <script type="text/x-jsx">
+const queryClient = new [[QueryClient]]();
+
+createRoot(document.getElementById("root")).render(
+    <StrictMode>
+        <[[QueryClientProvider]] client={[[queryClient]]}>
+            <App />
+        </QueryClientProvider>
+    </StrictMode>
+);
+    </script>
+    <div class="fichas"><span class="ficha">queryClient</span><span class="ficha">QueryClientProvider</span><span class="ficha">useQuery</span><span class="ficha">QueryClient</span><span class="ficha">createContext</span></div>
+    <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-provider"><div class="nota"><h3>Instalar</h3><p>Una vez por proyecto:</p><pre class="codigo codigo-chico" data-codigo="pnpm add @tanstack/react-query"></pre></div></div>
+<div class="w-quiz reto-caja oculto" id="r-provider2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol>
+    <p class="w-pregunta">La consola dice <code class="inline">No QueryClient set, use QueryClientProvider to set one</code>. ¿Qué revisas?</p>
+    <div class="w-opciones"><button class="w-opcion" data-ok>Que <code class="inline">App</code> esté dentro de <code class="inline">QueryClientProvider</code></button><button class="w-opcion" data-pista="El mensaje habla del Provider. La tabla todavía no se ha consultado.">Que la tabla tenga una política RLS</button><button class="w-opcion" data-pista="La clave hace falta, pero este mensaje dice que no encuentra la caché.">Que <code class="inline">useQuery</code> tenga una <code class="inline">queryKey</code></button><button class="w-opcion" data-pista="El error sale antes de hacer cualquier petición.">Que haya internet</button></div>
+    <p class="w-explica"><code class="inline">useQuery</code> busca la caché en el Provider más cercano. Si <code class="inline">App</code> quedó afuera, no la encuentra.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-funcion" data-reto data-emote="advertencia" data-ayuda="Completa la línea del error y la línea final. Pulsa Comprobar. Después aparece la pregunta." data-nova="Paso 3: TanStack Query necesita una función que traiga los datos. Supabase entrega el error como un dato más, así que hay que lanzarlo con `throw` para que la librería se entere." data-nova-fin="`throw` interrumpe la función y avisa que algo falló. `return data` entrega las filas cuando todo salió bien.">
+<div class="marco">
+<span class="etiqueta">PASO 3 · LA FUNCIÓN QUE PIDE</span>
+<h2>Una función con <code class="inline">throw</code></h2>
+<div class="col-ancha"><div><div class="w-huecos reto-caja " id="r-funcion1" data-xp="15" data-pista="Si hay error se lanza con `throw`. Si no, se entregan las filas con `return`.">
+    <ol class="pasos"><li>Haz que la función avise si hay error y entregue los datos si no lo hay.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+    <script type="text/x-jsx">
+export async function pedirLibros() {
+    const { data, error } = await supabase
+        .from("libros")
+        .select("*");
+
+    if (error) [[throw]] [[error]];
+
+    [[return]] [[data]];
+}
+    </script>
+    <div class="fichas"><span class="ficha">return</span><span class="ficha">data</span><span class="ficha">throw</span><span class="ficha">error</span><span class="ficha">setLibros</span><span class="ficha">catch</span></div>
+    <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-funcion"><div class="nota"><h3>Qué hace throw</h3><p>Detiene la función en esa línea y manda el error a quien la llamó.</p><p>Aquí quien la llama es TanStack Query.</p></div></div>
+<div class="w-quiz reto-caja oculto" id="r-funcion2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol>
+    <p class="w-pregunta">La función no tiene <code class="inline">throw</code> y la petición falla. ¿Qué cree <code class="inline">useQuery</code>?</p>
+    <div class="w-opciones"><button class="w-opcion" data-ok>Que todo salió bien, y su <code class="inline">error</code> queda en <code class="inline">null</code></button><button class="w-opcion" data-pista="Las variables de adentro no salen solas. Solo salen con `return` o con `throw`.">Que falló, porque lee la variable <code class="inline">error</code> de la función</button><button class="w-opcion" data-pista="Solo reintenta cuando la función lanza un error.">Que debe repetir la petición</button><button class="w-opcion" data-pista="Leer nunca borra una tabla.">Que la tabla está vacía y la borra</button></div>
+    <p class="w-explica">Sin <code class="inline">throw</code>, la función termina normal y entrega <code class="inline">null</code>. La pantalla no muestra ningún mensaje de error.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-usequery" data-reto data-emote="tip" data-ayuda="Completa el hook, la clave y la función. Pulsa Comprobar. Después aparece la pregunta." data-nova="Paso 4: `useQuery` recibe un objeto con dos cosas: `queryKey`, el nombre de los datos, y `queryFn`, la función que los pide. Te devuelve los datos, `isPending` y `error`." data-nova-fin="`useQuery` reemplaza los tres estados y el efecto. `data: libros = []` cambia el nombre a `libros` y pone una lista vacía mientras llegan.">
+<div class="marco">
+<span class="etiqueta">PASO 4 · LEER</span>
+<h2><code class="inline">useQuery</code> en el componente</h2>
+<div class="col-ancha"><div><div class="w-huecos reto-caja " id="r-usequery1" data-xp="15" data-pista="El hook es `useQuery`. La clave se llama `queryKey` y la función se pasa por su nombre, sin paréntesis.">
+    <ol class="pasos"><li>Pide los libros con la función <code class="inline">pedirLibros</code>.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+    <script type="text/x-jsx">
+const { data: libros = [], [[isPending]], error } = [[useQuery]]({
+    [[queryKey]]: ["libros"],
+    queryFn: [[pedirLibros]],
+});
+
+if (isPending) return <p>Cargando libros...</p>;
+if (error) return <p>{error.message}</p>;
+    </script>
+    <div class="fichas"><span class="ficha">queryKey</span><span class="ficha">pedirLibros</span><span class="ficha">useEffect</span><span class="ficha">isPending</span><span class="ficha">pedirLibros()</span><span class="ficha">useQuery</span></div>
+    <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-usequery"><div class="nota"><h3>Lo que entrega</h3><p><code class="inline">isPending</code>: <code class="inline">true</code> mientras no hay datos.</p><p><code class="inline">error</code>: <code class="inline">null</code> si todo salió bien.</p><p>Si falla, reintenta 3 veces. El mensaje de error aparece después de unos 7 segundos.</p></div></div>
+<div class="w-quiz reto-caja oculto" id="r-usequery2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol>
+    <p class="w-pregunta">Los libros todavía no llegan. ¿Qué se ve en la pantalla con el código de la izquierda?</p>
+    <div class="w-opciones"><button class="w-opcion" data-ok>El texto "Cargando libros..."</button><button class="w-opcion" data-pista="`isPending` vale `true`, así que se devuelve el párrafo de carga.">Una pantalla en blanco</button><button class="w-opcion" data-pista="`error` vale `null` mientras no haya fallado.">El mensaje de error</button><button class="w-opcion" data-pista="El `return` de `isPending` está primero y corta ahí.">Una lista vacía</button></div>
+    <p class="w-explica"><code class="inline">isPending</code> vale <code class="inline">true</code> hasta que hay datos. Ese <code class="inline">return</code> sale primero.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-clave" data-reto data-emote="idea" data-ayuda="Pulsa Abrir la página con la clave igual. Cambia la clave del menú y púlsalo otra vez." data-nova="Paso 5: la `queryKey` es el nombre de los datos en la caché. El menú y el catálogo piden libros. Prueba con claves iguales y con claves distintas, y cuenta las peticiones." data-nova-fin="Con `[&quot;libros&quot;]` en los dos, hay una sola petición. Con `[&quot;libro&quot;]` en uno y `[&quot;libros&quot;]` en el otro, son dos copias.">
+<div class="marco">
+<span class="etiqueta">PASO 5 · LA CLAVE</span>
+<h2>Misma clave, mismos datos</h2>
+<div class="col-ancha"><div><div class="reto-caja reto-texto tarea lab " id="r-clave1" data-xp="15">
+    <ol class="pasos"><li data-obj="igual">Pulsa <b>Abrir la página</b> con las dos claves iguales.</li><li data-obj="distinta">Cambia la clave del menú a <code class="inline">["libro"]</code> y abre la página otra vez.</li></ol>
+    <div class="controles"><label><input type="radio" name="cl" value="libros" checked> menú: <code class="inline">["libros"]</code></label><label><input type="radio" name="cl" value="libro"> menú: <code class="inline">["libro"]</code></label></div>
+<div class="controles"><button class="btn" id="cl-abrir" data-guia="abre la página">Abrir la página</button></div>
+<div class="consola-log" id="cl-log" role="log"></div>
+</div></div>
+<div><div id="n-clave"><div class="nota"><h3>Dos componentes</h3><p><b>Menú:</b> muestra cuántos libros hay.</p><p><b>Catálogo:</b> muestra la lista. Siempre usa <code class="inline">["libros"]</code>.</p></div></div>
+<div class="w-quiz reto-caja oculto" id="r-clave2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol>
+    <p class="w-pregunta">Quieres que otra página muestre los mismos libros. ¿Qué clave usas en su <code class="inline">useQuery</code>?</p>
+    <div class="w-opciones"><button class="w-opcion" data-ok><code class="inline">["libros"]</code></button><button class="w-opcion" data-pista="Con otra clave se guarda otra copia y se hace otra petición."><code class="inline">["pagina-nueva"]</code></button><button class="w-opcion" data-pista="Es un nombre distinto: serían otros datos para la caché."><code class="inline">["libros-2"]</code></button><button class="w-opcion" data-pista="`useQuery` siempre necesita una clave para guardar los datos.">Ninguna, la clave es opcional</button></div>
+    <p class="w-explica">La misma clave trae la misma copia.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-mutacion" data-reto data-emote="tip" data-ayuda="Completa el hook, la función y la llamada del botón. Pulsa Comprobar. Después aparece la pregunta." data-nova="Paso 6: leer ocurre solo cuando el componente aparece. Guardar ocurre cuando alguien actúa. Para eso está `useMutation`. La biblioteca abre un buzón de sugerencias." data-nova-fin="`mutationFn` es la función que guarda. `sugerir.mutate(&quot;Rayuela&quot;)` la ejecuta y le pasa el valor.">
+<div class="marco">
+<span class="etiqueta">PASO 6 · CAMBIAR</span>
+<h2><code class="inline">useMutation</code> para guardar</h2>
+<div class="col-ancha"><div><div class="w-huecos reto-caja " id="r-mutacion1" data-xp="15" data-pista="Para cambiar datos el hook es `useMutation`, su función va en `mutationFn` y se ejecuta con `mutate`.">
+    <ol class="pasos"><li>Guarda la sugerencia cuando alguien pulse el botón.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+    <script type="text/x-jsx">
+const sugerir = [[useMutation]]({
+    [[mutationFn]]: guardarSugerencia,
+});
+
+<button onClick={() => sugerir.[[mutate]]("Rayuela")}>
+    Sugerir Rayuela
+</button>
+    </script>
+    <div class="fichas"><span class="ficha">mutate</span><span class="ficha">useQuery</span><span class="ficha">mutationFn</span><span class="ficha">queryFn</span><span class="ficha">useMutation</span></div>
+    <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-mutacion"><div class="nota"><h3>La función que guarda</h3><p><code class="inline">insert</code> agrega una fila.</p><pre class="codigo codigo-chico" data-codigo="export async function guardarSugerencia(titulo) {
+    const { error } = await supabase
+        .from(&quot;sugerencias&quot;)
+        .insert({ titulo });
+
+    if (error) throw error;
+}"></pre></div></div>
+<div class="w-quiz reto-caja oculto" id="r-mutacion2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol>
+    <p class="w-pregunta">Alguien escribe <code class="inline">onClick={sugerir.mutate("Rayuela")}</code>, sin la flecha. ¿Cuándo se guarda?</p>
+    <div class="w-opciones"><button class="w-opcion" data-ok>Al pintar el componente, sin esperar el clic</button><button class="w-opcion" data-pista="Con los paréntesis la función corre en ese momento. La flecha la guarda para el clic.">Al hacer clic, igual que antes</button><button class="w-opcion" data-pista="El código es válido. El problema es cuándo corre.">Nunca, porque es un error de sintaxis</button><button class="w-opcion" data-pista="No hay nada ahí que espere a que se cierre la página.">Al cerrar la página</button></div>
+    <p class="w-explica">Los paréntesis ejecutan la función al pintar. Con <code class="inline">() =&gt;</code> espera el clic.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-invalidar" data-reto data-emote="advertencia" data-ayuda="Pulsa Sugerir Rayuela con la casilla apagada. Enciéndela y pulsa otra vez." data-nova="Paso 7: la sugerencia queda en Supabase, pero la caché tiene la lista de antes. Envía una sugerencia sin invalidar y otra invalidando. Compara los dos números." data-nova-fin="`invalidateQueries` marca la clave como vieja y TanStack Query pide esos datos de nuevo. Va dentro de `onSuccess`, que corre cuando el cambio salió bien.">
+<div class="marco">
+<span class="etiqueta">PASO 7 · REFRESCAR</span>
+<h2>Avisar que la copia quedó vieja</h2>
+<div class="dos-col"><div><div class="reto-caja reto-texto tarea lab " id="r-invalidar1" data-xp="15">
+    <ol class="pasos"><li data-obj="sin">Pulsa <b>Sugerir Rayuela</b> con la casilla apagada.</li><li data-obj="con">Marca la casilla y pulsa otra vez.</li></ol>
+    <div class="controles"><label><input type="checkbox" id="in-on"> invalidar <code class="inline">["sugerencias"]</code> en <code class="inline">onSuccess</code></label></div>
+<div class="controles"><button class="btn" id="in-btn" data-guia="envía una sugerencia">Sugerir Rayuela</button></div>
+<div class="lab-paneles"><div class="lab-panel"><h4>En Supabase</h4><p id="in-db">3 sugerencias</p></div><div class="lab-panel"><h4>En la pantalla</h4><p id="in-ui">3 sugerencias</p></div></div>
+<p class="mini-ayuda" id="in-msg">Las dos empiezan iguales.</p>
+</div></div>
+<div><div id="n-invalidar"><div class="nota"><h3>Cuándo invalidar</h3><p>Después de agregar, cambiar o borrar algo que se ve en pantalla.</p><p>Se usa la misma clave del <code class="inline">useQuery</code> que muestra la lista.</p></div></div>
+<div class="w-huecos reto-caja oculto" id="r-invalidar2" data-xp="15" data-pista="La caché se obtiene con `useQueryClient`. Cuando sale bien corre `onSuccess`, y ahí se invalida la clave de las sugerencias.">
+    <ol class="pasos"><li>Refresca la lista al guardar.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
+    <script type="text/x-jsx">
+const queryClient = [[useQueryClient]]();
+
+const sugerir = useMutation({
+    mutationFn: guardarSugerencia,
+    [[onSuccess]]: () => {
+        queryClient.[[invalidateQueries]]({
+            queryKey: [ [["sugerencias"]] ],
+        });
+    },
+});
+    </script>
+    <div class="fichas"><span class="ficha">onSuccess</span><span class="ficha">&quot;libros&quot;</span><span class="ficha">invalidateQueries</span><span class="ficha">&quot;sugerencias&quot;</span><span class="ficha">onClick</span><span class="ficha">useQueryClient</span></div>
+    <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-mini" data-reto data-emote="idea" data-ayuda="En cada fragmento hay una línea con el error. Haz clic en ella (con teclado: Tab y Enter)." data-nova="Mini reto: tres fragmentos con un error cada uno. Una función que se llama antes de tiempo, un error que nadie lanza y una clave mal escrita. Marca la línea en cada uno." data-nova-fin="`queryFn` va sin paréntesis, el error se lanza con `throw` y la clave que invalidas se escribe igual que la del `useQuery`.">
+<div class="marco"><span class="etiqueta">MINI RETO · ERRORES TÍPICOS</span><h2>Encuentra la línea con el error</h2>
+<ol class="pasos" style="margin:0 0 8px"><li>Haz clic en la línea con el error de cada fragmento (con teclado: Tab y Enter).</li></ol>
+<div class="bug-grid tres-bugs"><div class="w-bug reto-caja" data-xp="10" data-pista="Mira la función: ¿la estás pasando o la estás llamando?"><p class="w-pregunta">1 · <code class="inline">useQuery</code> nunca recibe una función</p><div class="codigo bug-codigo"><div class="bug-linea">const { data } = useQuery({</div><div class="bug-linea">    queryKey: [&quot;libros&quot;],</div><div class="bug-linea" data-bug>    queryFn: pedirLibros(),</div><div class="bug-linea">});</div></div><p class="w-explica">Con paréntesis se llama en ese momento y <code class="inline">queryFn</code> recibe el resultado. Va <code class="inline">pedirLibros</code>.</p></div>
+<div class="w-bug reto-caja" data-xp="10" data-pista="Para que `useQuery` se entere, el error tiene que salir de otra forma."><p class="w-pregunta">2 · La petición falla y la pantalla no avisa</p><div class="codigo bug-codigo"><div class="bug-linea">const { data, error } = await supabase</div><div class="bug-linea">    .from(&quot;libros&quot;).select(&quot;*&quot;);</div><div class="bug-linea" data-bug>if (error) return error;</div><div class="bug-linea">return data;</div></div><p class="w-explica">Con <code class="inline">return</code>, el error llega como si fueran los datos. Va <code class="inline">throw error</code>.</p></div>
+<div class="w-bug reto-caja" data-xp="10" data-pista="Compara la clave, letra por letra, con la de la lista."><p class="w-pregunta">3 · Se guarda la sugerencia y la lista <code class="inline">["sugerencias"]</code> sigue igual</p><div class="codigo bug-codigo"><div class="bug-linea">onSuccess: () =&gt; {</div><div class="bug-linea">    queryClient.invalidateQueries({</div><div class="bug-linea" data-bug>        queryKey: [&quot;sugerencia&quot;],</div><div class="bug-linea">    });</div><div class="bug-linea">},</div></div><p class="w-explica">Falta la s final. Es otro nombre, así que la lista no se entera.</p></div>
+</div></div>
+</section>
+<section class="slide" id="s-final" data-final data-emote="celebra" data-nova="Misión completa. En el ejercicio AT-201 usas esto en el Álbum BIT WARS: pasas la lectura de cartas a TanStack Query, muestras los votos y agregas un botón para votar que refresca el conteo.">
+<div class="marco final"><span class="etiqueta">MISIÓN COMPLETA</span><h2>Datos sin dolor</h2><div class="final-estrellas"></div><div class="final-xp"></div>
+<p class="mini-ayuda" style="margin:2px 0 0">Tiempo: <b data-tiempo-final>0:00</b></p>
+<a class="btn" href="../../index.html" style="text-decoration:none;display:inline-block;margin-top:10px">← Volver al hangar</a>
+<p class="receta-titulo">Tu lista de repaso para el ejercicio de la semana</p>
+<div class="checklist"><div title="Volver a este paso" data-ir="s-cache">1 · La caché es una copia de los datos en la memoria de la página.</div><div title="Volver a este paso" data-ir="s-provider">2 · <code class="inline">QueryClientProvider</code> comparte la caché con toda la app.</div><div title="Volver a este paso" data-ir="s-funcion">3 · La función lanza el error con <code class="inline">throw</code> y entrega <code class="inline">data</code>.</div><div title="Volver a este paso" data-ir="s-usequery">4 · <code class="inline">useQuery({ queryKey, queryFn })</code> entrega datos, <code class="inline">isPending</code> y <code class="inline">error</code>.</div><div title="Volver a este paso" data-ir="s-clave">5 · Misma <code class="inline">queryKey</code>, misma copia y una sola petición.</div><div title="Volver a este paso" data-ir="s-mutacion">6 · <code class="inline">useMutation({ mutationFn })</code> cambia datos cuando llamas a <code class="inline">mutate</code>.</div><div title="Volver a este paso" data-ir="s-invalidar">7 · Después de un cambio, <code class="inline">invalidateQueries</code> con la misma clave.</div></div></div>
+</section>
+    </main>
+
+    <footer class="nova-dock">
+        <div class="nova-retrato"></div>
+        <div class="nova-globo"><b>VEREK</b><p class="nova-texto"></p></div>
+        <div class="nav">
+            <button class="btn btn-sec nav-anterior" aria-label="Slide anterior">←</button>
+            <button class="btn btn-sec nav-pista" hidden>Pista</button>
+            <button class="btn nav-siguiente">Siguiente →</button>
+        </div>
+    </footer>
+</div>
+
+<script src="../../assets/vendor/three.min.js"></script>
+<script src="../../assets/js/fondo-espacio.js"></script>
+<script src="../../assets/js/audio.js"></script>
+<script src="../../assets/js/motor.js"></script>
+<script src="../../assets/js/guia.js"></script>
+<script src="mision.js"></script>
+</body>
+</html>
