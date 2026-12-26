@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Código que se defiende solo · Simulador</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%23f08a4b' stroke-width='16' stroke-dasharray='18 8'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%23f08a4b'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="../../assets/css/fuentes.css">
+    <link rel="stylesheet" href="../../assets/css/base.css">
+    <link rel="stylesheet" href="../../assets/css/mision.css">
+    <link rel="stylesheet" href="../../assets/css/guia.css">
+    <link rel="stylesheet" href="mision.css">
+</head>
+<body class="mision" data-raiz="../../" data-personaje="verek" data-fase="oficio">
+<div id="fondo-espacio"></div>
+<a class="saltar" href="#escenario">Saltar al contenido</a>
+<div class="aviso-pantalla">La ventana es muy angosta. Agrándala o ponla en pantalla completa para jugar la misión.</div>
+
+<div class="capa app">
+    <header class="hud">
+        <a class="hud-volver" href="../../index.html">← Hangar</a>
+        <div class="hud-titulo">Código que se defiende solo <small>Módulo 4 · Semana 2</small></div>
+        <div class="hud-progreso"><div class="hud-barra"><span></span></div><span class="hud-paso">1 / 11</span></div>
+        <div class="hud-xp"><b>0</b> XP</div>
+        <button class="hud-sonido" title="Sonido (efectos y música)" aria-label="Silenciar todo el sonido"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button class="hud-musica" title="Música de fondo" aria-label="Encender la música"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 17V5l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.7" fill="currentColor"/><circle cx="17.5" cy="15.5" r="2.7" fill="currentColor"/></svg></button>
+        <input class="hud-vol" type="range" min="0" max="50" value="14" title="Volumen de la música" aria-label="Volumen de la música">
+    </header>
+
+    <main class="escenario" id="escenario" tabindex="-1">
+
+<section class="slide" id="s-portada" data-emote="hola" data-nova="Cadete, hoy escribes tests: código que usa tu código y revisa la respuesta. Practicamos con Cine Central, que vende entradas a 10 dólares y regala una por cada 5. Avanza con el botón o con la flecha →.">
+<div class="portada"><div class="mision-num">MÓDULO 4 · SEMANA 2</div><h1>Código que se defiende solo</h1><p class="lead">Escribes tests con Vitest y React Testing Library. Practicas con la taquilla de un cine, línea por línea.</p>
+<ol class="ruta" aria-label="Pasos de la misión"><li>Herramientas</li><li>Primer test</li><li>En rojo</li><li>Componente</li><li>Un clic</li><li>Lo que no está</li><li>Qué probar</li><li>Mini reto</li></ol>
+<div class="portada-datos"><div class="dato"><b>20–25 min</b><span>tiempo sugerido (el reloj de arriba cuenta)</span></div><div class="dato"><b><span data-total-retos>0</span> retos</b><span>para ganar XP</span></div><div class="dato"><b>3 estrellas</b><span>al final según tu XP</span></div></div>
+<p class="prereq"><b>Antes de empezar:</b> basta con conocer funciones, componentes y <code class="inline">useState</code>. Lo que haga falta se recuerda en cada paso.</p>
+                <div class="portada-botones">
+                    <button class="btn" data-siguiente>Empezar →</button>
+                    <button class="btn btn-sec" data-musica-toggle data-texto-off="Encender música (mejor con audífonos)" data-texto-on="Música encendida · apagar" aria-pressed="false">Encender música (mejor con audífonos)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== TUTORIAL ===================== -->
+        <section class="slide" id="s-tutorial" data-reto data-emote="tip"
+            data-ayuda="Pulsa el botón que brilla. Después haz clic en la ficha pelicula, luego en el hueco, y pulsa Comprobar."
+            data-nova="Soy Verek, de soporte. Antes de empezar, un minuto de práctica. Lo que brilla en amarillo es lo siguiente que debes tocar, y el globito amarillo te dice qué hacer. Haz los dos retos de la derecha."
+            data-nova-fin="Eso es todo. En cada reto, sigue el brillo amarillo y los pasos numerados. Si fallas dos veces aparece «Ver solución»; el botón Pista de abajo te repite qué hacer.">
+            <div class="marco">
+                <span class="etiqueta">ANTES DE EMPEZAR · CÓMO SE JUEGA</span>
+                <h2>Calentamiento de un minuto</h2>
+                <div class="dos-col">
+                    <ul class="leyenda">
+                        <li><b class="etq brillo">Brillo amarillo</b><span>Es lo siguiente que debes tocar. El globito te dice qué hacer.</span></li>
+                        <li><b class="etq">RETO 1 DE 2</b><span>Los retos se hacen en orden. El que todavía no toca se ve apagado.</span></li>
+                        <li><b class="etq">Pista</b><span>Botón de abajo a la derecha. Te repite qué hacer en la slide.</span></li>
+                        <li><b class="etq">Ver solución</b><span>Aparece después de dos errores en un reto. Da menos XP.</span></li>
+                        <li><b class="etq">← →</b><span>Las flechas del teclado cambian de slide. «Siguiente» se activa al terminar los retos.</span></li>
+                    </ul>
+                    <div>
+                        <div class="reto-caja reto-texto tarea reto-fila" id="reto-tut-1" data-xp="5" style="margin:0 0 14px">
+                            <ol class="pasos"><li>Pulsa el botón que brilla.</li></ol>
+                            <button class="btn" id="tut-btn" data-guia="clic aquí">Probar el botón</button>
+                        </div>
+                        <div class="w-huecos reto-caja" data-xp="5" data-pista="La ficha correcta es `pelicula`: el cartel muestra una sola película.">
+                            <ol class="pasos">
+                                <li>Haz clic en la ficha <b>pelicula</b> y luego en el hueco. También puedes arrastrarla.</li>
+                                <li>Pulsa <b>Comprobar</b>.</li>
+                            </ol>
+                            <script type="text/x-jsx">
+                                <Cartel pelicula={[[pelicula]]} />
+                            </script>
+                            <div class="fichas">
+                                <span class="ficha">pelicula</span>
+                                <span class="ficha">peliculas</span>
+                            </div>
+                            <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+<section class="slide" id="s-herramientas" data-reto data-emote="idea" data-ayuda="Lleva cada tarea a la herramienta que la hace y pulsa Comprobar. Después aparece la pregunta." data-nova="Paso 1: un test es como un detector de humo. Mide una sola cosa y suena cuando esa cosa pasa. Para escribirlos se instalan varias herramientas. Lleva cada tarea a la suya." data-nova-fin="Vitest busca y corre los tests. React Testing Library pinta componentes. user-event hace clic y escribe como una persona.">
+<div class="marco">
+<span class="etiqueta">PASO 1 · LAS HERRAMIENTAS</span>
+<h2>Quién hace qué</h2>
+<div class="col-ancha"><div><div class="w-clasificar reto-caja " id="r-herramientas1" data-xp="15" data-pista="Vitest corre y cuenta. React Testing Library pinta. user-event imita a la persona.">
+    <ol class="pasos"><li>Lleva cada ficha a su caja: arrastra, o haz clic en la ficha y luego en la caja.</li><li>Pulsa <b>Comprobar</b>.</li></ol><div class="clasif-pool"><span class="item" data-cat="r">Pinta un componente</span><span class="item" data-cat="v">Busca los archivos <code class="inline">.test.js</code></span><span class="item" data-cat="u">Hace clic en un botón</span><span class="item" data-cat="v">Dice cuántos tests pasaron</span><span class="item" data-cat="u">Escribe en una caja</span></div><div class="cubos tres"><div class="cubo" data-cat="v"><h4><code class="inline">vitest</code></h4><div class="cubo-zona"></div></div><div class="cubo" data-cat="r"><h4>React Testing Library</h4><div class="cubo-zona"></div></div><div class="cubo" data-cat="u"><h4><code class="inline">user-event</code></h4><div class="cubo-zona"></div></div></div><div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-herramientas"><div class="nota"><h3>Instalar y correr</h3><pre class="codigo codigo-chico" data-codigo="pnpm add -D vitest jsdom
+pnpm test"></pre><p>Vitest queda esperando cambios. Con la tecla <code class="inline">q</code> se cierra.</p><p><code class="inline">jsdom</code> imita un navegador dentro de la terminal.</p></div></div>
+<div class="w-quiz reto-caja  oculto" id="r-herramientas2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol><p class="w-pregunta">¿Qué hace la <code class="inline">-D</code> en <code class="inline">pnpm add -D vitest</code>?</p><div class="w-opciones"><button class="w-opcion" data-ok>La guarda como herramienta de desarrollo: se usa al programar</button><button class="w-opcion" data-pista="`pnpm add` ya trae la más nueva. La `-D` dice dónde se anota.">Descarga la versión más nueva</button><button class="w-opcion" data-pista="No borra archivos. Solo cambia dónde se anota el paquete en `package.json`.">Borra los tests al publicar</button><button class="w-opcion" data-pista="Los tests se corren con `pnpm test`.">Corre los tests al instalar</button></div><p class="w-explica">Queda en <code class="inline">devDependencies</code>. Quien visita la app publicada nunca la descarga.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-primero" data-reto data-emote="tip" data-ayuda="Completa el nombre de la función, la llamada y la comprobación. Pulsa Comprobar. Después aparece la pregunta." data-nova="Paso 2: un test tiene tres momentos. Preparar los datos, actuar llamando al código y comprobar el resultado. `calcularTotal` recibe la cantidad de entradas y devuelve el total." data-nova-fin="`expect(total).toBe(30)` se lee: espero que el total sea 30. Si da otro valor, el test falla.">
+<div class="marco">
+<span class="etiqueta">PASO 2 · EL PRIMER TEST</span>
+<h2>Preparar, actuar, comprobar</h2>
+<div class="col-ancha"><div><div class="w-huecos reto-caja " id="r-primero1" data-xp="15" data-pista="`test` recibe un texto y una función. Al final va `expect(...).toBe(...)`.">
+    <ol class="pasos"><li>Prueba que 3 entradas cuestan 30.</li><li>Pon cada ficha en su hueco y pulsa <b>Comprobar</b>.</li></ol>
+    <script type="text/x-jsx">
+import { expect, test } from "vitest";
+import { calcularTotal } from "../precios.js";
+
+[[test]]("3 entradas cuestan 30", () => {
+    // Preparar
+    const cantidad = 3;
+
+    // Actuar
+    const total = [[calcularTotal(cantidad)]];
+
+    // Comprobar
+    [[expect]](total).[[toBe]](30);
+});
+    </script>
+    <div class="fichas"><span class="ficha">expect</span><span class="ficha">toBe</span><span class="ficha">calcularTotal</span><span class="ficha">test</span><span class="ficha">calcularTotal(cantidad)</span><span class="ficha">equals</span></div>
+    <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-primero"><div class="nota"><h3>El precio</h3><p>Una entrada vale 10 dólares.</p><p>El test vive en <code class="inline">src/pruebas/precios.test.js</code>.</p></div></div>
+<div class="w-quiz reto-caja  oculto" id="r-primero2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol><p class="w-pregunta">El test falla dentro de dos meses. ¿Qué nombre te ayuda más?</p><div class="w-opciones"><button class="w-opcion" data-ok>"con 5 entradas, una es gratis"</button><button class="w-opcion" data-pista="Te obliga a abrir el archivo para saber qué revisaba.">"test 1"</button><button class="w-opcion" data-pista="Ya falló, y no sabes qué parte. Cuenta el caso.">"funciona bien"</button><button class="w-opcion" data-pista="Dice qué función es. Falta decir qué debía pasar.">"calcularTotal"</button></div><p class="w-explica">El nombre cuenta el caso y el resultado. Es lo primero que se lee en la terminal.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-rojo" data-reto data-emote="advertencia" data-ayuda="Pulsa Correr los tests con la condición de ahora. Después elige la otra condición y corre otra vez." data-nova="Paso 3: el cine regala una entrada por cada 5. El caso que más revela es el número exacto, 5. Corre los tests, mira el que falla y corrige la condición." data-nova-fin="Con `cantidad &gt; 5`, el 5 exacto se queda sin regalo. Con `&gt;=` entra. El test se queda en el proyecto y avisa si alguien lo vuelve a cambiar.">
+<div class="marco">
+<span class="etiqueta">PASO 3 · UN TEST EN ROJO</span>
+<h2>El caso del borde</h2>
+<div class="dos-col"><div><div class="reto-texto reto-caja tarea lab" id="r-rojo1" data-xp="15">
+    <ol class="pasos"><li data-obj="rojo">Pulsa <b>Correr los tests</b> con <code class="inline">cantidad &gt; 5</code>.</li><li data-obj="verde">Cambia a <code class="inline">cantidad &gt;= 5</code> y corre otra vez.</li></ol><div class="controles"><label><input type="radio" name="rj" value="mal" checked> <code class="inline">if (cantidad &gt; 5)</code></label><label><input type="radio" name="rj" value="bien"> <code class="inline">if (cantidad &gt;= 5)</code></label></div><div class="controles"><button class="btn" id="rj-run" data-guia="corre los tests">Correr los tests</button></div><div class="consola-log terminal" id="rj-log" role="log"></div>
+</div></div>
+<div><div id="n-rojo"><div class="nota"><h3>Los dos tests</h3><pre class="codigo codigo-chico" data-codigo="test(&quot;3 entradas cuestan 30&quot;, () =&gt; {
+    expect(calcularTotal(3)).toBe(30);
+});
+
+test(&quot;con 5 entradas, una es gratis&quot;, () =&gt; {
+    expect(calcularTotal(5)).toBe(40);
+});"></pre></div></div>
+<div class="w-quiz reto-caja  oculto" id="r-rojo2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol><p class="w-pregunta">La terminal dice <code class="inline">expected 50 to be 40</code>. ¿Qué significa?</p><div class="w-opciones"><button class="w-opcion" data-ok>La función devolvió 50 y el test pedía 40</button><button class="w-opcion" data-pista="Es al revés. El primer número es lo que llegó.">La función devolvió 40 y el test pedía 50</button><button class="w-opcion" data-pista="El test corrió completo. Lo que no coincide es el resultado.">Hay un error de escritura en el test</button><button class="w-opcion" data-pista="Son dólares, y compara lo que salió con lo que se esperaba.">Faltan 10 entradas por vender</button></div><p class="w-explica"><code class="inline">Received</code> es lo que salió (50) y <code class="inline">Expected</code> es lo que pediste (40).</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-componente" data-reto data-emote="tip" data-ayuda="Completa cómo se pinta, dónde se busca y qué se comprueba. Pulsa Comprobar. Después aparece la pregunta." data-nova="Paso 4: `SelectorEntradas` empieza mostrando &quot;1 entrada&quot;. `render` lo pinta en un navegador imitado y `screen` es esa pantalla. Ahí se busca el texto." data-nova-fin="`getByText` busca por el texto que lee la persona. `toBeInTheDocument` comprueba que está en la página.">
+<div class="marco">
+<span class="etiqueta">PASO 4 · PROBAR UN COMPONENTE</span>
+<h2><code class="inline">render</code> y <code class="inline">screen</code></h2>
+<div class="col-ancha"><div><div class="w-huecos reto-caja " id="r-componente1" data-xp="15" data-pista="Primero se pinta con `render`. Después se busca en `screen` por el texto.">
+    <ol class="pasos"><li>Comprueba que el componente empieza con una entrada.</li><li>Pon cada ficha en su hueco y pulsa <b>Comprobar</b>.</li></ol>
+    <script type="text/x-jsx">
+import { render, screen } from "@testing-library/react";
+import SelectorEntradas from "../componentes/SelectorEntradas.jsx";
+
+test("empieza con una entrada", () => {
+    [[render]](<SelectorEntradas />);
+
+    expect(
+        [[screen]].[[getByText]]("1 entrada")
+    ).[[toBeInTheDocument]]();
+});
+    </script>
+    <div class="fichas"><span class="ficha">getByText</span><span class="ficha">toBe</span><span class="ficha">screen</span><span class="ficha">render</span><span class="ficha">toBeInTheDocument</span><span class="ficha">createRoot</span></div>
+    <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-componente"><div class="nota"><h3>Lo que pinta</h3><pre class="codigo codigo-chico" data-codigo="&lt;span&gt;1 entrada&lt;/span&gt;
+&lt;button&gt;Agregar una&lt;/button&gt;
+&lt;strong&gt;Total: $10&lt;/strong&gt;"></pre><p>El test termina en <code class="inline">.test.jsx</code> porque tiene JSX.</p></div></div>
+<div class="w-quiz reto-caja  oculto" id="r-componente2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol><p class="w-pregunta">El componente cambió y ahora dice "1 boleto". ¿Qué hace el test?</p><div class="w-opciones"><button class="w-opcion" data-ok>Falla, y la terminal muestra el HTML que sí había</button><button class="w-opcion" data-pista="El test busca &quot;1 entrada&quot; exacto. Ese texto ya no está.">Pasa, porque el componente se pintó</button><button class="w-opcion" data-pista="Un test nunca se corrige solo. Avisa y tú decides.">Cambia el texto en el test</button><button class="w-opcion" data-pista="Todo pasa en la terminal, con el navegador imitado.">Abre el navegador para que revises</button></div><p class="w-explica">Si <code class="inline">getByText</code> no encuentra el texto, lanza un error y el test queda en rojo.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-clic" data-reto data-emote="idea" data-ayuda="Completa la palabra de la función, la espera, la búsqueda y el nombre. Pulsa Comprobar. Después aparece la pregunta." data-nova="Paso 5: `userEvent` hace clic como una persona. El botón se busca por su rol, que dice qué es, y por el texto que se lee en él. El clic tarda un momento, así que hay que esperarlo." data-nova-fin="El test no menciona clases de CSS ni nombres de estados. Puedes cambiar los estilos completos y sigue pasando.">
+<div class="marco">
+<span class="etiqueta">PASO 5 · HACER CLIC</span>
+<h2><code class="inline">userEvent</code> y el rol</h2>
+<div class="col-ancha"><div><div class="w-huecos reto-caja " id="r-clic1" data-xp="15" data-pista="`await` solo funciona en una función `async`. El nombre es el texto del botón.">
+    <ol class="pasos"><li>Agrega una entrada y comprueba que el total sube.</li><li>Pon cada ficha en su hueco y pulsa <b>Comprobar</b>.</li></ol>
+    <script type="text/x-jsx">
+test("al agregar una entrada sube el total", [[async]] () => {
+    render(<SelectorEntradas />);
+
+    [[await]] userEvent.click(
+        screen.[[getByRole]]("button", { name: [["Agregar una"]] })
+    );
+
+    expect(screen.getByText("Total: $20")).toBeInTheDocument();
+});
+    </script>
+    <div class="fichas"><span class="ficha">"btn-agregar"</span><span class="ficha">await</span><span class="ficha">getByRole</span><span class="ficha">"Agregar una"</span><span class="ficha">async</span><span class="ficha">return</span></div>
+    <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-clic"><div class="nota"><h3>Roles comunes</h3><p><code class="inline">button</code>: un botón.</p><p><code class="inline">link</code>: un enlace.</p><p><code class="inline">heading</code>: un título.</p><p><code class="inline">textbox</code>: una caja de texto.</p></div></div>
+<div class="w-quiz reto-caja  oculto" id="r-clic2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol><p class="w-pregunta">Falta el <code class="inline">await</code> antes del clic. ¿Qué puede pasar?</p><div class="w-opciones"><button class="w-opcion" data-ok>El test revisa la pantalla antes de que el clic termine, y falla</button><button class="w-opcion" data-pista="Se hace una vez. El problema es que nadie lo espera.">El clic se hace dos veces</button><button class="w-opcion" data-pista="El botón sigue ahí. Lo que cambia es cuándo se revisa la pantalla.">El botón desaparece</button><button class="w-opcion" data-pista="Sin `await`, la línea siguiente corre de una vez.">Nada, <code class="inline">await</code> es decoración</button></div><p class="w-explica">El componente está bien y el test sale en rojo. Revisa el <code class="inline">await</code> antes de tocar el componente.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-ausente" data-reto data-emote="recuerda" data-ayuda="Completa la búsqueda y la palabra que niega. Pulsa Comprobar. Después aparece la pregunta." data-nova="Paso 6: a veces hay que comprobar que algo falta. Mientras quedan entradas, el cartel &quot;Agotado&quot; no debe salir. Para eso se usa `queryByText`, que devuelve `null` cuando no encuentra nada." data-nova-fin="`getBy` es para lo que tiene que estar. `queryBy` es para comprobar que algo falta.">
+<div class="marco">
+<span class="etiqueta">PASO 6 · LO QUE NO DEBE ESTAR</span>
+<h2><code class="inline">queryByText</code></h2>
+<div class="col-ancha"><div><div class="w-huecos reto-caja " id="r-ausente1" data-xp="15" data-pista="Se busca con `queryByText` y se niega con `not`.">
+    <ol class="pasos"><li>Comprueba que el cartel no aparece.</li><li>Pon cada ficha en su hueco y pulsa <b>Comprobar</b>.</li></ol>
+    <script type="text/x-jsx">
+test("con entradas a la venta no dice Agotado", () => {
+    render(<SelectorEntradas />);
+
+    expect(
+        screen.[[queryByText]]([["Agotado"]])
+    ).[[not]].toBeInTheDocument();
+});
+    </script>
+    <div class="fichas"><span class="ficha">not</span><span class="ficha">"Agotado"</span><span class="ficha">getByText</span><span class="ficha">queryByText</span><span class="ficha">null</span><span class="ficha">"1 entrada"</span></div>
+    <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-ausente"><div class="nota"><h3>Las dos familias</h3><p><code class="inline">getByText</code>, <code class="inline">getByRole</code>: si no lo encuentran, el test falla.</p><p><code class="inline">queryByText</code>, <code class="inline">queryByRole</code>: si no lo encuentran, devuelven <code class="inline">null</code> y el test sigue.</p></div></div>
+<div class="w-quiz reto-caja  oculto" id="r-ausente2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol><p class="w-pregunta">El mismo test, pero con <code class="inline">getByText("Agotado")</code>. El cartel no está. ¿Qué pasa?</p><div class="w-opciones"><button class="w-opcion" data-ok>El test falla en la búsqueda, aunque la pantalla esté bien</button><button class="w-opcion" data-pista="No alcanza a llegar al `not`. La búsqueda ya lanzó el error.">Pasa, porque tiene <code class="inline">not</code></button><button class="w-opcion" data-pista="Eso lo hace `queryByText`.">Devuelve <code class="inline">null</code> y sigue</button><button class="w-opcion" data-pista="Un test solo mira la pantalla. No agrega cosas.">Pinta el cartel</button></div><p class="w-explica"><code class="inline">getBy</code> lanza un error cuando no encuentra. Para lo que falta se usa <code class="inline">queryBy</code>.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-que" data-reto data-emote="tip" data-ayuda="Lleva cada caso a su caja y pulsa Comprobar. Después aparece la pregunta." data-nova="Paso 7: no hace falta un test por cada línea. Se empieza por las reglas con números, por lo que la gente hace siempre y por los errores que ya aparecieron. Clasifica los casos." data-nova-fin="Regla con números: caso normal y borde. Acción de todos los días: un clic. Error que ya pasó: un test que lo vigile.">
+<div class="marco">
+<span class="etiqueta">PASO 7 · QUÉ PROBAR</span>
+<h2>Por dónde empezar</h2>
+<div class="col-ancha"><div><div class="w-clasificar reto-caja " id="r-que1" data-xp="15" data-pista="React ya prueba `useState`. Los colores cambian seguido. Prueba reglas, acciones y errores conocidos.">
+    <ol class="pasos"><li>Lleva cada ficha a su caja: arrastra, o haz clic en la ficha y luego en la caja.</li><li>Pulsa <b>Comprobar</b>.</li></ol><div class="clasif-pool"><span class="item" data-cat="s">5 entradas exactas</span><span class="item" data-cat="n">El tono del fondo</span><span class="item" data-cat="s">Agregar una entrada</span><span class="item" data-cat="n">Que <code class="inline">useState</code> funcione</span><span class="item" data-cat="s">Un error que ya pasó</span></div><div class="cubos"><div class="cubo" data-cat="s"><h4>Vale la pena</h4><div class="cubo-zona"></div></div><div class="cubo" data-cat="n"><h4>Puede esperar</h4><div class="cubo-zona"></div></div></div><div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-que"><div class="nota"><h3>El borde</h3><p>Es el valor justo donde la regla cambia: el 5 exacto, el cero, la lista vacía.</p><p>Ahí se confunden <code class="inline">&gt;</code> y <code class="inline">&gt;=</code>.</p></div></div>
+<div class="w-quiz reto-caja  oculto" id="r-que2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol><p class="w-pregunta">Un cliente reporta que con 0 entradas el total sale mal. ¿Qué haces primero?</p><div class="w-opciones"><button class="w-opcion" data-ok>Un test con 0 entradas, y lo veo fallar</button><button class="w-opcion" data-pista="Puede servir hoy. Sin un test, nadie se entera si el error vuelve.">Cambio la función y miro si se arregló</button><button class="w-opcion" data-pista="Los otros vigilan casos que siguen valiendo.">Borro los otros tests</button><button class="w-opcion" data-pista="El cliente va a seguir poniendo 0. El error sigue ahí.">Quito el 0 de los datos</button></div><p class="w-explica">El test reproduce el error. Después se arregla la función, y el verde confirma.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-mini" data-reto data-emote="idea" data-ayuda="En cada recuadro hay una línea con el error. Haz clic en ella (con teclado: Tab y Enter)." data-nova="Mini reto: tres tests que están mal escritos. Una palabra que falta, un valor de otro tipo y una búsqueda equivocada. Marca la línea en cada uno." data-nova-fin="`await` pide `async`, `toBe` distingue un número de un texto y lo que falta se busca con `queryBy`.">
+<div class="marco"><span class="etiqueta">MINI RETO · ERRORES TÍPICOS</span><h2>Encuentra la línea con el error</h2>
+<ol class="pasos" style="margin:0 0 8px"><li>Haz clic en la línea con el error de cada recuadro (con teclado: Tab y Enter).</li></ol>
+<div class="bug-grid tres-bugs"><div class="w-bug reto-caja" data-xp="10" data-pista="`await` necesita algo en la función que lo contiene."><p class="w-pregunta">1 · Vitest no puede leer el archivo por culpa de un <code class="inline">await</code></p><div class="codigo bug-codigo"><div class="bug-linea" data-bug>test("sube el total", () =&gt; {</div><div class="bug-linea">    render(&lt;SelectorEntradas /&gt;);</div><div class="bug-linea">    await userEvent.click(boton);</div><div class="bug-linea">    expect(total).toBeInTheDocument();</div><div class="bug-linea">});</div></div><p class="w-explica">Falta <code class="inline">async</code>: <code class="inline">async () =&gt; {</code>.</p></div>
+<div class="w-bug reto-caja" data-xp="10" data-pista="Compara los dos valores del mensaje. Uno tiene comillas."><p class="w-pregunta">2 · Dice <code class="inline">expected 30 to be '30'</code></p><div class="codigo bug-codigo"><div class="bug-linea">test("3 entradas cuestan 30", () =&gt; {</div><div class="bug-linea">    const total = calcularTotal(3);</div><div class="bug-linea" data-bug>    expect(total).toBe("30");</div><div class="bug-linea">});</div></div><p class="w-explica">La función devuelve un número. Va <code class="inline">toBe(30)</code>, sin comillas.</p></div>
+<div class="w-bug reto-caja" data-xp="10" data-pista="¿Qué hace esa búsqueda cuando no encuentra el texto?"><p class="w-pregunta">3 · El cartel no está, y aun así el test falla</p><div class="codigo bug-codigo"><div class="bug-linea">test("no dice Agotado", () =&gt; {</div><div class="bug-linea">    render(&lt;SelectorEntradas /&gt;);</div><div class="bug-linea" data-bug>    const aviso = screen.getByText("Agotado");</div><div class="bug-linea">    expect(aviso).not.toBeInTheDocument();</div><div class="bug-linea">});</div></div><p class="w-explica"><code class="inline">getByText</code> lanza un error. Va <code class="inline">queryByText</code>.</p></div>
+</div></div>
+</section>
+<section class="slide" id="s-final" data-final data-emote="celebra" data-nova="Misión completa. En el ejercicio OR-201 usas esto en Órbita: escribes tests para la comida de la estación, atrapas un error con ellos y pruebas un botón con un clic.">
+<div class="marco final"><span class="etiqueta">MISIÓN COMPLETA</span><h2>Código que se defiende solo</h2><div class="final-estrellas"></div><div class="final-xp"></div>
+<p class="mini-ayuda" style="margin:2px 0 0">Tiempo: <b data-tiempo-final>0:00</b></p>
+<a class="btn" href="../../index.html" style="text-decoration:none;display:inline-block;margin-top:10px">← Volver al hangar</a>
+<p class="receta-titulo">Tu lista de repaso para el ejercicio de la semana</p>
+<div class="checklist"><div title="Volver a este paso" data-ir="s-herramientas">1 · Vitest corre los tests. React Testing Library pinta y user-event hace clic.</div><div title="Volver a este paso" data-ir="s-primero">2 · Un test prepara los datos, actúa y comprueba con <code class="inline">expect(...).toBe(...)</code>.</div><div title="Volver a este paso" data-ir="s-rojo">3 · Primero se ve el rojo, después se arregla. El borde (el 5 exacto) revela errores.</div><div title="Volver a este paso" data-ir="s-componente">4 · <code class="inline">render</code> pinta, <code class="inline">screen.getByText</code> busca y <code class="inline">toBeInTheDocument</code> comprueba.</div><div title="Volver a este paso" data-ir="s-clic">5 · <code class="inline">await userEvent.click(...)</code> hace el clic. <code class="inline">getByRole</code> busca por rol y texto.</div><div title="Volver a este paso" data-ir="s-ausente">6 · Para comprobar que algo falta: <code class="inline">queryByText</code> con <code class="inline">.not</code>.</div><div title="Volver a este paso" data-ir="s-que">7 · Se prueban las reglas con números, las acciones comunes y los errores conocidos.</div></div></div>
+</section>
+    </main>
+
+    <footer class="nova-dock">
+        <div class="nova-retrato"></div>
+        <div class="nova-globo"><b>VEREK</b><p class="nova-texto"></p></div>
+        <div class="nav">
+            <button class="btn btn-sec nav-anterior" aria-label="Slide anterior">←</button>
+            <button class="btn btn-sec nav-pista" hidden>Pista</button>
+            <button class="btn nav-siguiente">Siguiente →</button>
+        </div>
+    </footer>
+</div>
+
+<script src="../../assets/vendor/three.min.js"></script>
+<script src="../../assets/js/fondo-espacio.js"></script>
+<script src="../../assets/js/audio.js"></script>
+<script src="../../assets/js/motor.js"></script>
+<script src="../../assets/js/guia.js"></script>
+<script src="mision.js"></script>
+</body>
+</html>

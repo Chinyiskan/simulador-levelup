@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tu superpoder · Simulador</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%23f08a4b' stroke-width='16' stroke-dasharray='18 8'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%23f08a4b'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="../../assets/css/fuentes.css">
+    <link rel="stylesheet" href="../../assets/css/base.css">
+    <link rel="stylesheet" href="../../assets/css/mision.css">
+    <link rel="stylesheet" href="../../assets/css/guia.css">
+    <link rel="stylesheet" href="mision.css">
+</head>
+<body class="mision" data-raiz="../../" data-personaje="verek" data-fase="oficio">
+<div id="fondo-espacio"></div>
+<a class="saltar" href="#escenario">Saltar al contenido</a>
+<div class="aviso-pantalla">La ventana es muy angosta. Agrándala o ponla en pantalla completa para jugar la misión.</div>
+
+<div class="capa app">
+    <header class="hud">
+        <a class="hud-volver" href="../../index.html">← Hangar</a>
+        <div class="hud-titulo">Tu superpoder <small>Módulo 4 · Semana 1</small></div>
+        <div class="hud-progreso"><div class="hud-barra"><span></span></div><span class="hud-paso">1 / 11</span></div>
+        <div class="hud-xp"><b>0</b> XP</div>
+        <button class="hud-sonido" title="Sonido (efectos y música)" aria-label="Silenciar todo el sonido"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button class="hud-musica" title="Música de fondo" aria-label="Encender la música"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 17V5l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.7" fill="currentColor"/><circle cx="17.5" cy="15.5" r="2.7" fill="currentColor"/></svg></button>
+        <input class="hud-vol" type="range" min="0" max="50" value="14" title="Volumen de la música" aria-label="Volumen de la música">
+    </header>
+
+    <main class="escenario" id="escenario" tabindex="-1">
+
+<section class="slide" id="s-portada" data-emote="hola" data-nova="Cadete, ahora trabajo en Órbita, una estación nueva. Hoy escribes hooks propios: juntas estado, efectos y funciones en un archivo y los usas en cualquier componente. Practicamos con una app de apuntes.">
+<div class="portada"><div class="mision-num">MÓDULO 4 · SEMANA 1</div><h1>Tu superpoder</h1><p class="lead">Escribes la lógica una vez y la usas en muchos componentes. Practicas con una app de apuntes, línea por línea.</p>
+<ol class="ruta" aria-label="Pasos de la misión"><li>Lo repetido</li><li>Crear el hook</li><li>Usarlo</li><li>Dos reglas</li><li>Cada estado</li><li>Con efecto</li><li>Envolver</li><li>Mini reto</li></ol>
+<div class="portada-datos"><div class="dato"><b>20–25 min</b><span>tiempo sugerido (el reloj de arriba cuenta)</span></div><div class="dato"><b><span data-total-retos>0</span> retos</b><span>para ganar XP</span></div><div class="dato"><b>3 estrellas</b><span>al final según tu XP</span></div></div>
+<p class="prereq"><b>Antes de empezar:</b> basta con conocer <code class="inline">useState</code> y <code class="inline">useEffect</code>. Lo que haga falta se recuerda en cada paso.</p>
+                <div class="portada-botones">
+                    <button class="btn" data-siguiente>Empezar →</button>
+                    <button class="btn btn-sec" data-musica-toggle data-texto-off="Encender música (mejor con audífonos)" data-texto-on="Música encendida · apagar" aria-pressed="false">Encender música (mejor con audífonos)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== TUTORIAL ===================== -->
+        <section class="slide" id="s-tutorial" data-reto data-emote="tip"
+            data-ayuda="Pulsa el botón que brilla. Después haz clic en la ficha apunte, luego en el hueco, y pulsa Comprobar."
+            data-nova="Soy Verek, de soporte. Antes de empezar, un minuto de práctica. Lo que brilla en amarillo es lo siguiente que debes tocar, y el globito amarillo te dice qué hacer. Haz los dos retos de la derecha."
+            data-nova-fin="Eso es todo. En cada reto, sigue el brillo amarillo y los pasos numerados. Si fallas dos veces aparece «Ver solución»; el botón Pista de abajo te repite qué hacer.">
+            <div class="marco">
+                <span class="etiqueta">ANTES DE EMPEZAR · CÓMO SE JUEGA</span>
+                <h2>Calentamiento de un minuto</h2>
+                <div class="dos-col">
+                    <ul class="leyenda">
+                        <li><b class="etq brillo">Brillo amarillo</b><span>Es lo siguiente que debes tocar. El globito te dice qué hacer.</span></li>
+                        <li><b class="etq">RETO 1 DE 2</b><span>Los retos se hacen en orden. El que todavía no toca se ve apagado.</span></li>
+                        <li><b class="etq">Pista</b><span>Botón de abajo a la derecha. Te repite qué hacer en la slide.</span></li>
+                        <li><b class="etq">Ver solución</b><span>Aparece después de dos errores en un reto. Da menos XP.</span></li>
+                        <li><b class="etq">← →</b><span>Las flechas del teclado cambian de slide. «Siguiente» se activa al terminar los retos.</span></li>
+                    </ul>
+                    <div>
+                        <div class="reto-caja reto-texto tarea reto-fila" id="reto-tut-1" data-xp="5" style="margin:0 0 14px">
+                            <ol class="pasos"><li>Pulsa el botón que brilla.</li></ol>
+                            <button class="btn" id="tut-btn" data-guia="clic aquí">Probar el botón</button>
+                        </div>
+                        <div class="w-huecos reto-caja" data-xp="5" data-pista="La ficha correcta es `apunte`: la tarjeta muestra un solo apunte.">
+                            <ol class="pasos">
+                                <li>Haz clic en la ficha <b>apunte</b> y luego en el hueco. También puedes arrastrarla.</li>
+                                <li>Pulsa <b>Comprobar</b>.</li>
+                            </ol>
+                            <script type="text/x-jsx">
+                                <Tarjeta apunte={[[apunte]]} />
+                            </script>
+                            <div class="fichas">
+                                <span class="ficha">apunte</span>
+                                <span class="ficha">apuntes</span>
+                            </div>
+                            <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+<section class="slide" id="s-repetida" data-reto data-emote="idea" data-ayuda="Lleva cada línea a su caja y pulsa Comprobar. Después aparece la pregunta." data-nova="Paso 1: la app de apuntes tiene un menú que se abre y se cierra. En su componente hay dos cosas mezcladas: la lógica, que decide, y la pantalla, que se pinta. Sepáralas." data-nova-fin="La lógica son el estado y las funciones. La pantalla es el JSX. Un hook propio se lleva la lógica y deja la pantalla en el componente.">
+<div class="marco">
+<span class="etiqueta">PASO 1 · LO QUE SE REPITE</span>
+<h2>Lógica y pantalla</h2>
+<div class="dos-col"><div><div class="w-clasificar reto-caja " id="r-repetida1" data-xp="15" data-pista="Lo que lleva etiquetas `&lt; &gt;` se pinta. El estado y las funciones que lo cambian son lógica.">
+    <ol class="pasos"><li>Lleva cada ficha a su caja: arrastra, o haz clic en la ficha y luego en la caja.</li><li>Pulsa <b>Comprobar</b>.</li></ol><div class="clasif-pool"><span class="item" data-cat="l"><code class="inline">useState(false)</code></span><span class="item" data-cat="p"><code class="inline">&lt;nav&gt;</code></span><span class="item" data-cat="l"><code class="inline">function alternar()</code></span><span class="item" data-cat="p"><code class="inline">&lt;button&gt;Menú&lt;/button&gt;</code></span><span class="item" data-cat="l"><code class="inline">setAbierto(!abierto)</code></span></div><div class="cubos"><div class="cubo" data-cat="l"><h4>Lógica: decide</h4><div class="cubo-zona"></div></div><div class="cubo" data-cat="p"><h4>Pantalla: se pinta</h4><div class="cubo-zona"></div></div></div><div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-repetida"><div class="nota"><h3>El menú completo</h3><pre class="codigo codigo-chico" data-codigo="function Menu() {
+    const [abierto, setAbierto] = useState(false);
+
+    function alternar() {
+        setAbierto(!abierto);
+    }
+
+    return (
+        &lt;nav&gt;
+            &lt;button onClick={alternar}&gt;Menú&lt;/button&gt;
+            {abierto &amp;&amp; &lt;a href=&quot;/notas&quot;&gt;Mis apuntes&lt;/a&gt;}
+        &lt;/nav&gt;
+    );
+}"></pre></div></div>
+<div class="w-quiz reto-caja  oculto" id="r-repetida2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol><p class="w-pregunta"><code class="inline">Pregunta</code> muestra y esconde una respuesta. ¿Qué tiene igual al menú?</p><pre class="codigo codigo-chico" data-codigo="const [visible, setVisible] = useState(false);
+
+function alternar() {
+    setVisible(!visible);
+}"></pre><div class="w-opciones"><button class="w-opcion" data-ok>La lógica: un estado que empieza en <code class="inline">false</code> y una función que lo pone al revés</button><button class="w-opcion" data-pista="`Pregunta` pinta un párrafo. Compara lo que está antes del `return`.">La pantalla: los dos pintan un <code class="inline">&lt;nav&gt;</code></button><button class="w-opcion" data-pista="`abierto` y `visible` son nombres. Mira qué hace cada línea.">Nada, porque los nombres de las variables cambian</button><button class="w-opcion" data-pista="Los textos son distintos. Mira el estado y la función.">El texto del botón</button></div><p class="w-explica">Es la misma lógica con otros nombres. Copiada dos veces, se corrige dos veces.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-crear" data-reto data-emote="tip" data-ayuda="Completa el nombre, el estado y lo que devuelve. Pulsa Comprobar. Después aparece la pregunta." data-nova="Paso 2: un hook propio es una función que empieza por `use` y llama a otros hooks. Va en la carpeta `src/hooks`, en un archivo con su mismo nombre. Completa este." data-nova-fin="Adentro van el estado y la función. El `return` entrega lo que el componente necesita.">
+<div class="marco">
+<span class="etiqueta">PASO 2 · CREAR EL HOOK</span>
+<h2><code class="inline">useInterruptor</code></h2>
+<div class="col-ancha"><div><div class="w-huecos reto-caja " id="r-crear1" data-xp="15" data-pista="El nombre empieza por `use`. Al final se entregan el valor y la función que lo cambia.">
+    <ol class="pasos"><li>Mueve la lógica del menú a un hook.</li><li>Pon cada ficha en su hueco y pulsa <b>Comprobar</b>.</li></ol>
+    <script type="text/x-jsx">
+import { useState } from "react";
+
+export function [[useInterruptor]]() {
+    const [activo, setActivo] = [[useState]](false);
+
+    function alternar() {
+        setActivo(!activo);
+    }
+
+    [[return]] { activo, [[alternar]] };
+}
+    </script>
+    <div class="fichas"><span class="ficha">alternar</span><span class="ficha">useState</span><span class="ficha">interruptor</span><span class="ficha">useInterruptor</span><span class="ficha">return</span><span class="ficha">setActivo</span></div>
+    <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-crear"><div class="nota"><h3>El archivo</h3><p>Se llama <code class="inline">src/hooks/useInterruptor.js</code>.</p><p>Termina en <code class="inline">.js</code> porque no tiene JSX. La pantalla la pinta el componente.</p></div></div>
+<div class="w-quiz reto-caja  oculto" id="r-crear2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol><p class="w-pregunta">El hook quedó sin la línea del <code class="inline">return</code>. El menú escribe <code class="inline">const { activo } = useInterruptor()</code>. ¿Qué pasa?</p><div class="w-opciones"><button class="w-opcion" data-ok>Hay un error: el hook devolvió <code class="inline">undefined</code> y de ahí no se puede sacar <code class="inline">activo</code></button><button class="w-opcion" data-pista="El `false` se quedó dentro del hook. Sin `return` no sale."><code class="inline">activo</code> llega con el valor <code class="inline">false</code></button><button class="w-opcion" data-pista="React no adivina qué quieres usar. Sale lo que diga el `return`.">React busca el estado dentro del hook</button><button class="w-opcion" data-pista="La página ni siquiera llega a pintarse.">El menú se pinta abierto</button></div><p class="w-explica">Una función sin <code class="inline">return</code> devuelve <code class="inline">undefined</code>. Lo que el componente usa tiene que salir por ahí.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-usar" data-reto data-emote="tip" data-ayuda="Completa el import, los nombres y la llamada. Pulsa Comprobar. Después aparece la pregunta." data-nova="Paso 3: el componente importa el hook, lo llama en la primera línea y usa lo que recibe. `useInterruptor` devuelve un objeto, así que los valores se sacan por su nombre, entre llaves." data-nova-fin="Objeto: los valores se sacan por nombre, con `{ }`. Arreglo: se sacan por posición, con `[ ]`, igual que en `useState`.">
+<div class="marco">
+<span class="etiqueta">PASO 3 · USAR EL HOOK</span>
+<h2>El menú queda corto</h2>
+<div class="col-ancha"><div><div class="w-huecos reto-caja " id="r-usar1" data-xp="15" data-pista="El hook se llama con paréntesis. En `onClick` va la función, sin paréntesis.">
+    <ol class="pasos"><li>Usa el hook en el menú.</li><li>Pon cada ficha en su hueco y pulsa <b>Comprobar</b>.</li></ol>
+    <script type="text/x-jsx">
+import { useInterruptor } from "../hooks/useInterruptor.js";
+
+function Menu() {
+    const { [[activo]], alternar } = [[useInterruptor()]];
+
+    return (
+        <nav>
+            <button onClick={[[alternar]]}>Menú</button>
+            {activo && <a href="/notas">Mis apuntes</a>}
+        </nav>
+    );
+}
+    </script>
+    <div class="fichas"><span class="ficha">useInterruptor</span><span class="ficha">alternar</span><span class="ficha">abierto</span><span class="ficha">useInterruptor()</span><span class="ficha">activo</span><span class="ficha">alternar()</span></div>
+    <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-usar"><div class="nota"><h3>Lo que devuelve el hook</h3><pre class="codigo codigo-chico" data-codigo="return { activo, alternar };"></pre><p>Es un objeto con dos cosas: un valor y una función.</p></div></div>
+<div class="w-quiz reto-caja  oculto" id="r-usar2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol><p class="w-pregunta">Otra versión del hook termina con <code class="inline">return [activo, alternar]</code>. ¿Cómo la usa el menú?</p><div class="w-opciones"><button class="w-opcion" data-ok><code class="inline">const [abierto, alternar] = useInterruptor()</code></button><button class="w-opcion" data-pista="Las llaves sacan valores de un objeto. Aquí llegó un arreglo."><code class="inline">const { activo, alternar } = useInterruptor()</code></button><button class="w-opcion" data-pista="Así no se escribe en JavaScript. Faltan los corchetes."><code class="inline">const abierto, alternar = useInterruptor()</code></button><button class="w-opcion" data-pista="En un arreglo manda la posición: primero el valor, después la función."><code class="inline">const [alternar, abierto] = useInterruptor()</code></button></div><p class="w-explica">Con un arreglo, el primer nombre recibe el primer valor. Por eso puedes llamarlo <code class="inline">abierto</code>.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-reglas" data-reto data-emote="advertencia" data-ayuda="Lleva cada caso a su caja y pulsa Comprobar. Después aparece la pregunta." data-nova="Paso 4: hay dos reglas. El nombre empieza por `use`, y el hook se llama arriba en el componente. Nunca dentro de un `if`, de un ciclo ni de la función de un clic. Clasifica los casos." data-nova-fin="React reconoce cada estado por el orden en que se llaman los hooks. Por eso todos se llaman siempre, en el mismo orden.">
+<div class="marco">
+<span class="etiqueta">PASO 4 · DOS REGLAS</span>
+<h2>El nombre y el lugar</h2>
+<div class="col-ancha"><div><div class="w-clasificar reto-caja " id="r-reglas1" data-xp="15" data-pista="El nombre empieza por `use`. Se llama arriba, en el componente o en otro hook, siempre.">
+    <ol class="pasos"><li>Lleva cada ficha a su caja: arrastra, o haz clic en la ficha y luego en la caja.</li><li>Pulsa <b>Comprobar</b>.</li></ol><div class="clasif-pool"><span class="item" data-cat="b">Llamarlo en la primera línea</span><span class="item" data-cat="m">Llamarlo en un <code class="inline">if</code></span><span class="item" data-cat="b">Llamarlo en otro hook propio</span><span class="item" data-cat="m">Llamarlo en <code class="inline">onClick</code></span><span class="item" data-cat="m">Llamarse <code class="inline">interruptor</code></span></div><div class="cubos"><div class="cubo" data-cat="b"><h4>Cumple las reglas</h4><div class="cubo-zona"></div></div><div class="cubo" data-cat="m"><h4>Rompe una regla</h4><div class="cubo-zona"></div></div></div><div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-reglas"><div class="nota"><h3>Por qué arriba</h3><p>Un componente se ejecuta muchas veces. React guarda sus estados en una lista: primero, segundo, tercero.</p><p>Si un hook a veces se salta, la lista se corre y React muestra un error.</p></div></div>
+<div class="w-quiz reto-caja  oculto" id="r-reglas2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol><p class="w-pregunta">El menú solo se muestra si <code class="inline">conMenu</code> es <code class="inline">true</code>. ¿Cómo se arregla?</p><pre class="codigo codigo-chico" data-codigo="if (conMenu) {
+    const { activo } = useInterruptor();
+}"></pre><div class="w-opciones"><button class="w-opcion" data-ok>El hook va arriba, sin condición. La condición va en el JSX: <code class="inline">{conMenu &amp;&amp; ...}</code></button><button class="w-opcion" data-pista="Sigue dentro de una condición. Tiene que quedar fuera del `if`.">Se agrega un <code class="inline">else</code> que también llame al hook</button><button class="w-opcion" data-pista="Un ciclo rompe la misma regla.">Se cambia el <code class="inline">if</code> por un <code class="inline">while</code></button><button class="w-opcion" data-pista="La función de un clic tampoco es el lugar. Va arriba, en el componente.">Se llama el hook dentro de <code class="inline">onClick</code></button></div><p class="w-explica">El hook se llama siempre. Lo que cambia con la condición es la pantalla.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-estado" data-reto data-emote="idea" data-ayuda="Pulsa el botón Envíos y mira los dos valores. Después pulsa Pagos." data-nova="Paso 5: la página de ayuda llama a `useInterruptor` dos veces, una para Envíos y otra para Pagos. Abre uno y fíjate en el otro." data-nova-fin="El hook es como el plano de un interruptor. Con el mismo plano se instalan dos, y cada uno prende su propia luz.">
+<div class="marco">
+<span class="etiqueta">PASO 5 · CADA LLAMADA</span>
+<h2>Dos llamadas, dos estados</h2>
+<div class="dos-col"><div><div class="reto-texto reto-caja tarea lab" id="r-estado1" data-xp="15">
+    <ol class="pasos"><li data-obj="envio">Pulsa <b>Envíos</b> y mira los dos valores.</li><li data-obj="pagos">Pulsa <b>Pagos</b>.</li></ol><div class="controles"><button class="btn" id="es-envio" data-guia="abre Envíos">Envíos</button><button class="btn" id="es-pagos">Pagos</button></div><div class="lab-paneles"><div class="lab-panel"><h4>envio.activo</h4><p id="es-v1">false</p></div><div class="lab-panel"><h4>pagos.activo</h4><p id="es-v2">false</p></div></div><p class="mini-ayuda" id="es-msg">Los dos empiezan cerrados.</p>
+</div></div>
+<div><div id="n-estado"><div class="nota"><h3>El código</h3><pre class="codigo codigo-chico" data-codigo="function Ayuda() {
+    const envio = useInterruptor();
+    const pagos = useInterruptor();
+
+    return (
+        &lt;section&gt;
+            &lt;button onClick={envio.alternar}&gt;Envíos&lt;/button&gt;
+            {envio.activo &amp;&amp; &lt;p&gt;Llegan en 3 días.&lt;/p&gt;}
+
+            &lt;button onClick={pagos.alternar}&gt;Pagos&lt;/button&gt;
+            {pagos.activo &amp;&amp; &lt;p&gt;Con tarjeta.&lt;/p&gt;}
+        &lt;/section&gt;
+    );
+}"></pre></div></div>
+<div class="w-quiz reto-caja  oculto" id="r-estado2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol><p class="w-pregunta">El encabezado y el perfil necesitan el nombre del mismo usuario. ¿Qué se usa para compartir ese dato?</p><div class="w-opciones"><button class="w-opcion" data-ok>Un Context, o el estado en el componente padre</button><button class="w-opcion" data-pista="Cada llamada crea su propio estado. Tendrías dos usuarios separados.">El mismo hook con <code class="inline">useState</code> en los dos componentes</button><button class="w-opcion" data-pista="El nombre no une los estados. Cada llamada es aparte.">Un hook con el mismo nombre en cada archivo</button><button class="w-opcion" data-pista="Cuando cambie el usuario, habría que cambiarlo en cada lugar.">Copiar el nombre a mano en los dos</button></div><p class="w-explica">El hook comparte las instrucciones. El dato se comparte con Context o desde el padre.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-efecto" data-reto data-emote="recuerda" data-ayuda="Completa las dos líneas de localStorage y la dependencia. Pulsa Comprobar. Después aparece la prueba." data-nova="Paso 6: `localStorage` guarda texto en el navegador y no se borra al recargar. Este hook lee el apunte al empezar y lo guarda cada vez que cambia. Lleva `useState` y `useEffect` adentro." data-nova-fin="El componente usa `useApunte` igual que `useState`. Leer y guardar quedó dentro del hook.">
+<div class="marco">
+<span class="etiqueta">PASO 6 · VARIOS HOOKS ADENTRO</span>
+<h2><code class="inline">useApunte</code>: recuerda lo escrito</h2>
+<div class="col-ancha"><div><div class="w-huecos reto-caja " id="r-efecto1" data-xp="15" data-pista="`getItem` lee y `setItem` guarda. El efecto depende del valor que se guarda.">
+    <ol class="pasos"><li>Lee al empezar y guarda cuando el texto cambie.</li><li>Pon cada ficha en su hueco y pulsa <b>Comprobar</b>.</li></ol>
+    <script type="text/x-jsx">
+export function useApunte() {
+    const [texto, setTexto] = useState(
+        () => localStorage.[[getItem]]("apunte") ?? ""
+    );
+
+    useEffect(() => {
+        localStorage.[[setItem]]("apunte", texto);
+    }, [ [[texto]] ]);
+
+    return [texto, [[setTexto]]];
+}
+    </script>
+    <div class="fichas"><span class="ficha">setItem</span><span class="ficha">texto</span><span class="ficha">getItem</span><span class="ficha">setTexto</span><span class="ficha">removeItem</span><span class="ficha">"apunte"</span></div>
+    <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-efecto"><div class="nota"><h3>Dos detalles</h3><p><code class="inline">useState(() =&gt; ...)</code>: React llama esa función una sola vez, al montar el componente.</p><p><code class="inline">?? ""</code>: si no hay nada guardado, <code class="inline">getItem</code> da <code class="inline">null</code> y el apunte empieza vacío.</p></div></div>
+<div class="reto-texto reto-caja tarea lab oculto" id="r-efecto2" data-xp="15">
+    <ol class="pasos"><li data-obj="con">Escribe algo y pulsa <b>Recargar</b> con <code class="inline">useApunte</code>.</li><li data-obj="sin">Cambia a <code class="inline">useState("")</code>, escribe algo y recarga.</li></ol><div class="controles"><label><input type="radio" name="ap" value="hook" checked> <code class="inline">useApunte()</code></label><label><input type="radio" name="ap" value="state"> <code class="inline">useState("")</code></label></div><div style="margin-top:8px"><textarea id="ap-texto" rows="2" placeholder="Escribe un apunte" aria-label="Apunte" data-guia="escribe algo"></textarea></div><div class="controles"><button class="btn" id="ap-f5">Recargar (F5)</button></div><p class="mini-ayuda" id="ap-msg">La caja está vacía.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-envolver" data-reto data-emote="tip" data-ayuda="Completa los dos hooks. Pulsa Comprobar. Después aparece la pregunta." data-nova="Paso 7: un hook propio también le pone nombre corto a algo largo. `useLibros` guarda una consulta de TanStack Query y `useIdioma` lee un Context." data-nova-fin="Los componentes escriben `useLibros()` y `useIdioma()`. El detalle vive en un solo archivo.">
+<div class="marco">
+<span class="etiqueta">PASO 7 · UN NOMBRE CORTO</span>
+<h2>Envolver otros hooks</h2>
+<div class="col-ancha"><div><div class="w-huecos reto-caja " id="r-envolver1" data-xp="15" data-pista="`queryFn` recibe la función sin paréntesis. Un Context se lee con `useContext`.">
+    <ol class="pasos"><li>Completa los dos hooks que envuelven a otros.</li><li>Pon cada ficha en su hueco y pulsa <b>Comprobar</b>.</li></ol>
+    <script type="text/x-jsx">
+export function useLibros() {
+    [[return]] useQuery({
+        queryKey: ["libros"],
+        queryFn: [[pedirLibros]],
+    });
+}
+
+export function [[useIdioma]]() {
+    return [[useContext]](IdiomaContext);
+}
+    </script>
+    <div class="fichas"><span class="ficha">useContext</span><span class="ficha">pedirLibros()</span><span class="ficha">return</span><span class="ficha">idioma</span><span class="ficha">pedirLibros</span><span class="ficha">useIdioma</span></div>
+    <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-envolver"><div class="nota"><h3>Cuándo sacar un hook</h3><p>Cuando la misma lógica aparece por segunda vez.</p><p>Cuando un componente tiene tanto código arriba que cuesta encontrar el <code class="inline">return</code>.</p><p>Si son dos líneas y se usan una vez, se quedan donde están.</p></div></div>
+<div class="w-quiz reto-caja  oculto" id="r-envolver2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol><p class="w-pregunta">Seis componentes usan <code class="inline">useLibros()</code>. La clave cambia de <code class="inline">["libros"]</code> a <code class="inline">["catalogo"]</code>. ¿Cuántos archivos tocas?</p><div class="w-opciones"><button class="w-opcion" data-ok>Uno: <code class="inline">useLibros.js</code></button><button class="w-opcion" data-pista="Los componentes solo escriben `useLibros()`. La clave no aparece en ellos.">Seis, uno por componente</button><button class="w-opcion" data-pista="Los componentes no conocen la clave. Se queda dentro del hook.">Siete, los seis y el hook</button><button class="w-opcion" data-pista="Alguien tiene que cambiar la clave donde está escrita.">Ninguno, React lo actualiza solo</button></div><p class="w-explica">La clave está escrita una sola vez, dentro del hook.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-mini" data-reto data-emote="idea" data-ayuda="En cada recuadro hay una línea con el error. Haz clic en ella (con teclado: Tab y Enter)." data-nova="Mini reto: tres errores que salen al escribir hooks propios. Un nombre, una forma de recibir los valores y una dependencia. Marca la línea en cada uno." data-nova-fin="El nombre empieza por `use`, un objeto se recibe con llaves y el efecto depende del valor que guarda.">
+<div class="marco"><span class="etiqueta">MINI RETO · ERRORES TÍPICOS</span><h2>Encuentra la línea con el error</h2>
+<ol class="pasos" style="margin:0 0 8px"><li>Haz clic en la línea con el error de cada recuadro (con teclado: Tab y Enter).</li></ol>
+<div class="bug-grid tres-bugs"><div class="w-bug reto-caja" data-xp="10" data-pista="`useState` está bien escrito. Mira cómo se llama la función."><p class="w-pregunta">1 · El editor avisa que esta función no puede usar hooks</p><div class="codigo bug-codigo"><div class="bug-linea">import { useState } from "react";</div><div class="bug-linea" data-bug>export function interruptor() {</div><div class="bug-linea">    const [activo, setActivo] = useState(false);</div><div class="bug-linea">    return { activo, setActivo };</div><div class="bug-linea">}</div></div><p class="w-explica">El nombre tiene que empezar por <code class="inline">use</code>: <code class="inline">useInterruptor</code>.</p></div>
+<div class="w-bug reto-caja" data-xp="10" data-pista="¿El hook devuelve un objeto o un arreglo?"><p class="w-pregunta">2 · El hook devuelve <code class="inline">{ activo, alternar }</code> y la página falla</p><div class="codigo bug-codigo"><div class="bug-linea">function Menu() {</div><div class="bug-linea" data-bug>    const [activo, alternar] = useInterruptor();</div><div class="bug-linea"></div><div class="bug-linea">    return &lt;button onClick={alternar}&gt;Menú&lt;/button&gt;;</div><div class="bug-linea">}</div></div><p class="w-explica">Un objeto se recibe con llaves: <code class="inline">const { activo, alternar }</code>.</p></div>
+<div class="w-bug reto-caja" data-xp="10" data-pista="¿Cuándo corre un efecto con esa lista?"><p class="w-pregunta">3 · El apunte solo se guarda una vez, al abrir la página</p><div class="codigo bug-codigo"><div class="bug-linea">useEffect(() =&gt; {</div><div class="bug-linea">    localStorage.setItem("apunte", texto);</div><div class="bug-linea" data-bug>}, []);</div><div class="bug-linea"></div><div class="bug-linea">return [texto, setTexto];</div></div><p class="w-explica">Con <code class="inline">[]</code> corre al montar y ya. Va <code class="inline">[texto]</code>.</p></div>
+</div></div>
+</section>
+<section class="slide" id="s-final" data-final data-emote="celebra" data-nova="Misión completa. En el ejercicio OR-101 usas esto en Órbita: tres hooks propios para que la partida quede guardada, para dejar corto `App.jsx` y para leer la sesión desde un solo lugar.">
+<div class="marco final"><span class="etiqueta">MISIÓN COMPLETA</span><h2>Tu superpoder</h2><div class="final-estrellas"></div><div class="final-xp"></div>
+<p class="mini-ayuda" style="margin:2px 0 0">Tiempo: <b data-tiempo-final>0:00</b></p>
+<a class="btn" href="../../index.html" style="text-decoration:none;display:inline-block;margin-top:10px">← Volver al hangar</a>
+<p class="receta-titulo">Tu lista de repaso para el ejercicio de la semana</p>
+<div class="checklist"><div title="Volver a este paso" data-ir="s-repetida">1 · La lógica repetida (estado y funciones) sale a un hook. El JSX se queda.</div><div title="Volver a este paso" data-ir="s-crear">2 · Un hook propio empieza por <code class="inline">use</code>, vive en <code class="inline">src/hooks</code> y entrega valores con <code class="inline">return</code>.</div><div title="Volver a este paso" data-ir="s-usar">3 · Objeto: <code class="inline">const { activo } = ...</code>. Arreglo: <code class="inline">const [activo] = ...</code>.</div><div title="Volver a este paso" data-ir="s-reglas">4 · El nombre empieza por <code class="inline">use</code> y se llama arriba, fuera de <code class="inline">if</code>, ciclos y clics.</div><div title="Volver a este paso" data-ir="s-estado">5 · Cada llamada al hook crea su propio estado.</div><div title="Volver a este paso" data-ir="s-efecto">6 · Un hook propio puede llevar varios hooks: <code class="inline">useApunte</code> lee y guarda en <code class="inline">localStorage</code>.</div><div title="Volver a este paso" data-ir="s-envolver">7 · Un hook puede envolver una consulta o un Context y darle un nombre corto.</div></div></div>
+</section>
+    </main>
+
+    <footer class="nova-dock">
+        <div class="nova-retrato"></div>
+        <div class="nova-globo"><b>VEREK</b><p class="nova-texto"></p></div>
+        <div class="nav">
+            <button class="btn btn-sec nav-anterior" aria-label="Slide anterior">←</button>
+            <button class="btn btn-sec nav-pista" hidden>Pista</button>
+            <button class="btn nav-siguiente">Siguiente →</button>
+        </div>
+    </footer>
+</div>
+
+<script src="../../assets/vendor/three.min.js"></script>
+<script src="../../assets/js/fondo-espacio.js"></script>
+<script src="../../assets/js/audio.js"></script>
+<script src="../../assets/js/motor.js"></script>
+<script src="../../assets/js/guia.js"></script>
+<script src="mision.js"></script>
+</body>
+</html>

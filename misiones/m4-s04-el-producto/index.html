@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>El producto · Simulador</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%23f08a4b' stroke-width='16' stroke-dasharray='18 8'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%23f08a4b'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="../../assets/css/fuentes.css">
+    <link rel="stylesheet" href="../../assets/css/base.css">
+    <link rel="stylesheet" href="../../assets/css/mision.css">
+    <link rel="stylesheet" href="../../assets/css/guia.css">
+    <link rel="stylesheet" href="mision.css">
+</head>
+<body class="mision" data-raiz="../../" data-personaje="verek" data-fase="oficio">
+<div id="fondo-espacio"></div>
+<a class="saltar" href="#escenario">Saltar al contenido</a>
+<div class="aviso-pantalla">La ventana es muy angosta. Agrándala o ponla en pantalla completa para jugar la misión.</div>
+
+<div class="capa app">
+    <header class="hud">
+        <a class="hud-volver" href="../../index.html">← Hangar</a>
+        <div class="hud-titulo">El producto <small>Módulo 4 · Semana 4</small></div>
+        <div class="hud-progreso"><div class="hud-barra"><span></span></div><span class="hud-paso">1 / 10</span></div>
+        <div class="hud-xp"><b>0</b> XP</div>
+        <button class="hud-sonido" title="Sonido (efectos y música)" aria-label="Silenciar todo el sonido"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button class="hud-musica" title="Música de fondo" aria-label="Encender la música"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 17V5l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.7" fill="currentColor"/><circle cx="17.5" cy="15.5" r="2.7" fill="currentColor"/></svg></button>
+        <input class="hud-vol" type="range" min="0" max="50" value="14" title="Volumen de la música" aria-label="Volumen de la música">
+    </header>
+
+    <main class="escenario" id="escenario" tabindex="-1">
+
+<section class="slide" id="s-portada" data-emote="hola" data-nova="Cadete, última lección de la fase. Hoy miras una app con los ojos de quien la abre por primera vez. Practicamos con Turno Fijo, que sirve para pedir hora en una peluquería. Avanza con el botón o con la flecha →.">
+<div class="portada"><div class="mision-num">MÓDULO 4 · SEMANA 4</div><h1>El producto</h1><p class="lead">Revisas una app como la vería una persona que nunca la ha usado: sus pasos, su pantalla, sus mensajes y su README.</p>
+<ol class="ruta" aria-label="Pasos de la misión"><li>El flujo</li><li>La pantalla</li><li>Mirar</li><li>El README</li><li>Contarlo</li><li>Lo que sigue</li><li>Mini reto</li></ol>
+<div class="portada-datos"><div class="dato"><b>20–25 min</b><span>tiempo sugerido (el reloj de arriba cuenta)</span></div><div class="dato"><b><span data-total-retos>0</span> retos</b><span>para ganar XP</span></div><div class="dato"><b>3 estrellas</b><span>al final según tu XP</span></div></div>
+<p class="prereq"><b>Antes de empezar:</b> haber usado alguna app y haberte perdido en ella. Hoy casi no hay código nuevo.</p>
+                <div class="portada-botones">
+                    <button class="btn" data-siguiente>Empezar →</button>
+                    <button class="btn btn-sec" data-musica-toggle data-texto-off="Encender música (mejor con audífonos)" data-texto-on="Música encendida · apagar" aria-pressed="false">Encender música (mejor con audífonos)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== TUTORIAL ===================== -->
+        <section class="slide" id="s-tutorial" data-reto data-emote="tip"
+            data-ayuda="Pulsa el botón que brilla. Después haz clic en la ficha servicio, luego en el hueco, y pulsa Comprobar."
+            data-nova="Soy Verek, de soporte. Antes de empezar, un minuto de práctica. Lo que brilla en amarillo es lo siguiente que debes tocar, y el globito amarillo te dice qué hacer. Haz los dos retos de la derecha."
+            data-nova-fin="Eso es todo. En cada reto, sigue el brillo amarillo y los pasos numerados. Si fallas dos veces aparece «Ver solución»; el botón Pista de abajo te repite qué hacer.">
+            <div class="marco">
+                <span class="etiqueta">ANTES DE EMPEZAR · CÓMO SE JUEGA</span>
+                <h2>Calentamiento de un minuto</h2>
+                <div class="dos-col">
+                    <ul class="leyenda">
+                        <li><b class="etq brillo">Brillo amarillo</b><span>Es lo siguiente que debes tocar. El globito te dice qué hacer.</span></li>
+                        <li><b class="etq">RETO 1 DE 2</b><span>Los retos se hacen en orden. El que todavía no toca se ve apagado.</span></li>
+                        <li><b class="etq">Pista</b><span>Botón de abajo a la derecha. Te repite qué hacer en la slide.</span></li>
+                        <li><b class="etq">Ver solución</b><span>Aparece después de dos errores en un reto. Da menos XP.</span></li>
+                        <li><b class="etq">← →</b><span>Las flechas del teclado cambian de slide. «Siguiente» se activa al terminar los retos.</span></li>
+                    </ul>
+                    <div>
+                        <div class="reto-caja reto-texto tarea reto-fila" id="reto-tut-1" data-xp="5" style="margin:0 0 14px">
+                            <ol class="pasos"><li>Pulsa el botón que brilla.</li></ol>
+                            <button class="btn" id="tut-btn" data-guia="clic aquí">Probar el botón</button>
+                        </div>
+                        <div class="w-huecos reto-caja" data-xp="5" data-pista="La ficha correcta es `servicio`: la tarjeta muestra un solo servicio.">
+                            <ol class="pasos">
+                                <li>Haz clic en la ficha <b>servicio</b> y luego en el hueco. También puedes arrastrarla.</li>
+                                <li>Pulsa <b>Comprobar</b>.</li>
+                            </ol>
+                            <script type="text/x-jsx">
+                                <Tarjeta servicio={[[servicio]]} />
+                            </script>
+                            <div class="fichas">
+                                <span class="ficha">servicio</span>
+                                <span class="ficha">servicios</span>
+                            </div>
+                            <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+<section class="slide" id="s-flujo" data-reto data-emote="idea" data-ayuda="Ordena los pasos desde que la persona abre la app hasta que termina. Pulsa Comprobar." data-nova="Paso 1: un flujo de usuario es la lista de pasos que alguien da para lograr algo. Una persona quiere hora para cortarse el pelo. Ordena lo que hace." data-nova-fin="En cada paso se pregunta: si la persona sabe qué hacer, si el paso hace falta y qué pasa cuando algo sale mal.">
+<div class="marco">
+<span class="etiqueta">PASO 1 · FLUJO DE USUARIO</span>
+<h2>Los pasos de una persona</h2>
+<div class="col-ancha"><div><div class="w-ordenar reto-caja " id="r-flujo1" data-xp="15" data-pista="Sin saber el servicio no se sabe cuánto dura. Las horas dependen del día.">
+    <ol class="pasos"><li>Ordena los pasos, del primero al último.</li><li>Arrastra las líneas para moverlas y pulsa <b>Comprobar</b>.</li></ol><ul class="lineas"><li class="linea" data-pos="1">Abrir la app</li><li class="linea" data-pos="2">Elegir el servicio</li><li class="linea" data-pos="3">Elegir el día</li><li class="linea" data-pos="4">Elegir la hora</li><li class="linea" data-pos="5">Confirmar</li></ul><div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-flujo"><div class="nota"><h3>Turno Fijo</h3><p>Es la app de la peluquería del barrio.</p><p>Cada servicio dura distinto, y las horas libres cambian según el día.</p></div></div>
+<div class="w-quiz reto-caja  oculto" id="r-flujo2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol><p class="w-pregunta">La primera versión pedía crear una cuenta antes de mostrar los precios. ¿Dónde se piden los datos?</p><div class="w-opciones"><button class="w-opcion" data-ok>Al confirmar, cuando la persona ya eligió su hora</button><button class="w-opcion" data-pista="Son dos pasos antes de ver un precio. Mucha gente cierra ahí.">Al abrir, para saber quién es</button><button class="w-opcion" data-pista="La peluquería necesita saber a nombre de quién va la hora.">Nunca, no hacen falta</button><button class="w-opcion" data-pista="Pedir lo mismo varias veces cansa. Una vez alcanza.">En cada paso, por si se va</button></div><p class="w-explica">La persona llega a lo que vino a buscar y da sus datos cuando ya le sirven.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-limpia" data-reto data-emote="tip" data-ayuda="Marca las tres casillas, una por una, y mira cómo cambia la pantalla." data-nova="Paso 2: esta pantalla es ruidosa, porque todo pide atención al mismo tiempo. Aplica los tres arreglos uno por uno y mira qué cambia." data-nova-fin="Un botón principal, un color con significado y espacio entre los grupos. Con los ojos entrecerrados, lo primero que se ve es Pedir hora.">
+<div class="marco">
+<span class="etiqueta">PASO 2 · PANTALLA LIMPIA</span>
+<h2>Que se note lo importante</h2>
+<div class="dos-col"><div><div class="reto-texto reto-caja tarea lab" id="r-limpia1" data-xp="15">
+    <ol class="pasos"><li data-obj="uno">Marca <b>Un solo botón principal</b>.</li><li data-obj="color">Marca <b>Un color para lo importante</b>.</li><li data-obj="aire">Marca <b>Espacio entre grupos</b>.</li></ol><div class="controles partes"><label><input type="checkbox" id="li-uno" data-guia="aplica un arreglo"> Un solo botón principal</label><label><input type="checkbox" id="li-color"> Un color para lo importante</label><label><input type="checkbox" id="li-aire"> Espacio entre grupos</label></div><div class="turno" id="li-app"><p class="t-tit">Turno Fijo</p><p class="t-sub">Corte · 12 dólares · 30 minutos</p><div class="t-bot"><span class="t-b t1">Pedir hora</span><span class="t-b t2">Ver servicios</span><span class="t-b t3">Contacto</span><span class="t-b t4">Ayuda</span></div></div>
+</div></div>
+<div><div id="n-limpia"><div class="nota"><h3>La prueba de los ojos</h3><p>Mira la pantalla con los ojos entrecerrados. Lo que todavía se distingue es lo que la persona ve primero.</p><p>Si una pantalla se siente llena, quita cosas antes de agregar letreros.</p></div></div>
+<div class="w-quiz reto-caja  oculto" id="r-limpia2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol><p class="w-pregunta">Dos personas piden la misma hora. ¿Qué mensaje ayuda más?</p><div class="w-opciones"><button class="w-opcion" data-ok>"Esa hora ya está ocupada. Elige otra."</button><button class="w-opcion" data-pista="Eso lo entiende la base de datos. La persona no sabe qué hacer.">"Error 23505"</button><button class="w-opcion" data-pista="No dice qué pasó ni cómo seguir.">"Algo salió mal"</button><button class="w-opcion" data-pista="La persona va a pulsar cinco veces y se va a ir.">Ninguno, el botón no hace nada</button></div><p class="w-explica">Un mensaje útil dice qué pasó y qué hacer ahora.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-mirar" data-reto data-emote="advertencia" data-ayuda="Lleva cada frase a su caja y pulsa Comprobar. Después aparece la pregunta." data-nova="Paso 3: le das una tarea a alguien, &quot;pide una hora para el sábado&quot;, y te quedas callado mirando. Se anota lo que la persona hace. Separa las opiniones de las observaciones." data-nova-fin="Con una observación se sabe qué arreglar. Si tocó el precio tres veces, el precio parece un botón.">
+<div class="marco">
+<span class="etiqueta">PASO 3 · MIRAR SIN AYUDAR</span>
+<h2>Opinión y observación</h2>
+<div class="col-ancha"><div><div class="w-clasificar reto-caja " id="r-mirar1" data-xp="15" data-pista="Una observación cuenta algo que la persona hizo. Se podría ver en un video.">
+    <ol class="pasos"><li>Lleva cada ficha a su caja: arrastra, o haz clic en la ficha y luego en la caja.</li><li>Pulsa <b>Comprobar</b>.</li></ol><div class="clasif-pool"><span class="item" data-cat="o">Me gustó</span><span class="item" data-cat="v">Tocó el precio 3 veces</span><span class="item" data-cat="o">Está un poco confusa</span><span class="item" data-cat="v">Tardó 40 segundos en hallar el día</span><span class="item" data-cat="v">Volvió atrás al ver el formulario</span></div><div class="cubos"><div class="cubo" data-cat="o"><h4>Opinión</h4><div class="cubo-zona"></div></div><div class="cubo" data-cat="v"><h4>Observación</h4><div class="cubo-zona"></div></div></div><div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-mirar"><div class="nota"><h3>Cómo se hace</h3><p>1. Se le da una tarea, sin decirle cómo.</p><p>2. Se le pide que diga en voz alta lo que piensa.</p><p>3. Se anota lo que hace.</p></div></div>
+<div class="w-quiz reto-caja  oculto" id="r-mirar2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol><p class="w-pregunta">La persona lleva 10 segundos buscando cómo cambiar el día. ¿Qué haces?</p><div class="w-opciones"><button class="w-opcion" data-ok>Espero en silencio y anoto el tiempo</button><button class="w-opcion" data-pista="Con la ayuda ya no sabes si lo habría encontrado.">Le digo "arriba a la derecha"</button><button class="w-opcion" data-pista="Entonces lo hiciste tú. Falta saber si la app se entiende.">Tomo el mouse y se lo muestro</button><button class="w-opcion" data-pista="Lo más útil está pasando justo ahora.">Termino la prueba</button></div><p class="w-explica">Se cuenta hasta 20. Si no lo encuentra en 20 segundos, ya tienes qué arreglar.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-readme" data-reto data-emote="tip" data-ayuda="Ordena las partes del README. Lo que sirve para probar la app va arriba. Pulsa Comprobar." data-nova="Paso 4: quien llega a tu repositorio lee el README antes que el código. En 30 segundos debería saber qué es y dónde probarlo. Ordena este." data-nova-fin="Qué es, dónde se prueba, cómo se ve, con qué está hecho y cómo se corre. El enlace va arriba.">
+<div class="marco">
+<span class="etiqueta">PASO 4 · LA PORTADA</span>
+<h2>El README del proyecto</h2>
+<div class="col-ancha"><div><div class="w-ordenar reto-caja " id="r-readme1" data-xp="15" data-pista="Primero el nombre y para quién es. El enlace va antes que las capturas, y lo técnico al final.">
+    <ol class="pasos"><li>Ordena el README, de arriba hacia abajo.</li><li>Arrastra las líneas para moverlas y pulsa <b>Comprobar</b>.</li></ol><ul class="lineas"><li class="linea" data-pos="1"># Turno Fijo</li><li class="linea" data-pos="2">Para pedir hora en la peluquería sin llamar.</li><li class="linea" data-pos="3">**Probar:** https://turno-fijo.vercel.app</li><li class="linea" data-pos="4">## Capturas</li><li class="linea" data-pos="5">## Con qué está hecho</li><li class="linea" data-pos="6">## Cómo se corre</li></ul><div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-readme"><div class="nota"><h3>Un comienzo flojo</h3><pre class="codigo codigo-chico" data-codigo="# proyecto-final-v2
+Este es mi proyecto de React."></pre><p>No dice qué hace, para quién es ni dónde se prueba.</p></div></div>
+<div class="w-quiz reto-caja  oculto" id="r-readme2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol><p class="w-pregunta">Tu proyecto empezó con un kit del curso. ¿Qué pones en el README?</p><div class="w-opciones"><button class="w-opcion" data-ok>Qué venía en el kit y qué hiciste tú</button><button class="w-opcion" data-pista="Se nota al abrir el código, y queda mal.">Nada, para que no se note</button><button class="w-opcion" data-pista="Te van a preguntar por una parte que no escribiste.">Que lo hiciste todo tú</button><button class="w-opcion" data-pista="Ese explica el ejercicio. El tuyo explica tu app.">Una copia del README del kit</button></div><p class="w-explica">Quien lee sabe qué parte es tuya y puede preguntarte por ella.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-contar" data-reto data-emote="idea" data-ayuda="Lleva cada frase a la parte de la presentación que le toca y pulsa Comprobar." data-nova="Paso 5: un proyecto se cuenta en este orden: el problema, la demo, una decisión, lo que costó y lo que sigue. Lleva cada frase a su parte." data-nova-fin="La demo se ensaya con la app publicada y con datos creíbles. Ten una captura lista por si se cae el internet.">
+<div class="marco">
+<span class="etiqueta">PASO 5 · CINCO MINUTOS</span>
+<h2>Contar el proyecto</h2>
+<div class="col-ancha"><div><div class="w-clasificar reto-caja " id="r-contar1" data-xp="15" data-pista="El problema pasaba antes de la app. Una decisión la tomaste tú. Lo que costó es algo que falló mientras la hacías.">
+    <ol class="pasos"><li>Lleva cada ficha a su caja: arrastra, o haz clic en la ficha y luego en la caja.</li><li>Pulsa <b>Comprobar</b>.</li></ol><div class="clasif-pool"><span class="item" data-cat="p">Anotaban en papel</span><span class="item" data-cat="d">La regla va en la base</span><span class="item" data-cat="c">La hora salía mal</span><span class="item" data-cat="p">Daban la hora dos veces</span><span class="item" data-cat="d">Pido datos al final</span></div><div class="cubos tres"><div class="cubo" data-cat="p"><h4>El problema</h4><div class="cubo-zona"></div></div><div class="cubo" data-cat="d"><h4>Una decisión</h4><div class="cubo-zona"></div></div><div class="cubo" data-cat="c"><h4>Lo que costó</h4><div class="cubo-zona"></div></div></div><div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-contar"><div class="nota"><h3>El tiempo</h3><p>El problema: 30 segundos.</p><p>La demo: 2 minutos.</p><p>Una decisión: 1 minuto.</p><p>Lo que costó: 1 minuto.</p><p>Lo que sigue: 30 segundos.</p></div></div>
+<div class="w-quiz reto-caja  oculto" id="r-contar2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol><p class="w-pregunta">Te preguntan algo de tu código y no lo sabes. ¿Qué respondes?</p><div class="w-opciones"><button class="w-opcion" data-ok>"No lo sé. Lo revisaría en tal archivo."</button><button class="w-opcion" data-pista="La siguiente pregunta lo descubre.">Invento algo que suene bien</button><button class="w-opcion" data-pista="Si está en tu proyecto, respondes tú por ese código.">"Eso lo hizo la IA"</button><button class="w-opcion" data-pista="Se nota. Decir dónde lo buscarías es una respuesta completa.">Cambio de tema</button></div><p class="w-explica">Decir que no lo sabes y dónde lo buscarías muestra que conoces el proyecto.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-sigue" data-reto data-emote="recuerda" data-ayuda="Lleva cada frase a su herramienta y pulsa Comprobar. Después aparece la pregunta." data-nova="Paso 6: con lo que sabes ya puedes publicar una app completa. Estas dos herramientas salen en muchas ofertas de trabajo y se aprenden bien desde aquí. Clasifica las frases." data-nova-fin="Una a la vez, y en un proyecto pequeño. Las dos funcionan sobre el React que ya conoces.">
+<div class="marco">
+<span class="etiqueta">PASO 6 · DESPUÉS DEL CURSO</span>
+<h2>TypeScript y Tailwind</h2>
+<div class="col-ancha"><div><div class="w-clasificar reto-caja " id="r-sigue1" data-xp="15" data-pista="Una trata de los datos y otra de los estilos.">
+    <ol class="pasos"><li>Lleva cada ficha a su caja: arrastra, o haz clic en la ficha y luego en la caja.</li><li>Pulsa <b>Comprobar</b>.</li></ol><div class="clasif-pool"><span class="item" data-cat="t">JavaScript con tipos</span><span class="item" data-cat="w">Clases ya hechas para estilos</span><span class="item" data-cat="w"><code class="inline">className="p-4 font-bold"</code></span><span class="item" data-cat="t">Avisa si pasas un texto por un número</span><span class="item" data-cat="t"><code class="inline">precio: number</code></span></div><div class="cubos"><div class="cubo" data-cat="t"><h4>TypeScript</h4><div class="cubo-zona"></div></div><div class="cubo" data-cat="w"><h4>Tailwind CSS</h4><div class="cubo-zona"></div></div></div><div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-sigue"><div class="nota"><h3>El proyecto de graduación</h3><p>Cada quien elige el tema, el nombre y el diseño.</p><p>Todo lo de hoy sirve para ese proyecto: el flujo, la pantalla, la prueba con una persona y el README.</p></div></div>
+<div class="w-quiz reto-caja  oculto" id="r-sigue2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol><p class="w-pregunta">En este código, ¿qué hace TypeScript?</p><pre class="codigo codigo-chico" data-codigo="function conDescuento(precio: number) {
+    return precio * 0.9;
+}
+
+conDescuento(&quot;doce&quot;);"></pre><div class="w-opciones"><button class="w-opcion" data-ok>Subraya <code class="inline">"doce"</code> en el editor, antes de correr la app</button><button class="w-opcion" data-pista="Los tipos avisan. No convierten valores.">Convierte <code class="inline">"doce"</code> en 12</button><button class="w-opcion" data-pista="El aviso sale mientras escribes.">Nada, hasta que un cliente lo use</button><button class="w-opcion" data-pista="Solo la señala. Tú la corriges.">Borra la línea</button></div><p class="w-explica">La función espera un número y recibió un texto. El editor lo dice de una vez.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-mini" data-reto data-emote="idea" data-ayuda="En cada recuadro hay una línea con el error. Haz clic en ella (con teclado: Tab y Enter)." data-nova="Mini reto: tres descuidos antes de mostrar una app. Uno en los botones, uno en el README y uno en la prueba con una persona. Marca la línea en cada uno." data-nova-fin="La misma acción se llama igual en toda la app, el enlace es el publicado y en la prueba no se dan pistas.">
+<div class="marco"><span class="etiqueta">MINI RETO · ERRORES TÍPICOS</span><h2>Encuentra la línea con el error</h2>
+<ol class="pasos" style="margin:0 0 8px"><li>Haz clic en la línea con el error de cada recuadro (con teclado: Tab y Enter).</li></ol>
+<div class="bug-grid tres-bugs"><div class="w-bug reto-caja" data-xp="10" data-pista="¿Cuál no dice qué hace?"><p class="w-pregunta">1 · Tres pantallas de la misma app guardan algo</p><div class="codigo bug-codigo"><div class="bug-linea">&lt;button&gt;Guardar servicio&lt;/button&gt;</div><div class="bug-linea">&lt;button&gt;Guardar día&lt;/button&gt;</div><div class="bug-linea" data-bug>&lt;button&gt;OK&lt;/button&gt;</div></div><p class="w-explica">La misma acción se llama igual en toda la app: "Guardar hora".</p></div>
+<div class="w-bug reto-caja" data-xp="10" data-pista="¿Esa dirección funciona en otro computador?"><p class="w-pregunta">2 · Nadie puede abrir la app desde el README</p><div class="codigo bug-codigo"><div class="bug-linea"># Turno Fijo</div><div class="bug-linea">Para pedir hora sin llamar.</div><div class="bug-linea" data-bug>**Probar:** http://localhost:5173</div><div class="bug-linea">## Capturas</div></div><p class="w-explica"><code class="inline">localhost</code> es tu propio computador. Va el enlace de Vercel.</p></div>
+<div class="w-bug reto-caja" data-xp="10" data-pista="¿Qué frase le hace el trabajo a la persona?"><p class="w-pregunta">3 · La prueba no sirvió para saber si la app se entiende</p><div class="codigo bug-codigo"><div class="bug-linea">Pide una hora para el sábado.</div><div class="bug-linea">Di en voz alta lo que piensas.</div><div class="bug-linea" data-bug>El botón está arriba a la derecha.</div><div class="bug-linea">Yo voy a tomar notas.</div></div><p class="w-explica">Eso es una pista. Se da la tarea y se espera en silencio.</p></div>
+</div></div>
+</section>
+<section class="slide" id="s-final" data-final data-emote="celebra" data-nova="Misión completa. En el ejercicio OR-401 usas esto en Órbita: publicas tu estación, miras a otra persona jugar sin ayudarle y arreglas una cosa que no entendió.">
+<div class="marco final"><span class="etiqueta">MISIÓN COMPLETA</span><h2>El producto</h2><div class="final-estrellas"></div><div class="final-xp"></div>
+<p class="mini-ayuda" style="margin:2px 0 0">Tiempo: <b data-tiempo-final>0:00</b></p>
+<a class="btn" href="../../index.html" style="text-decoration:none;display:inline-block;margin-top:10px">← Volver al hangar</a>
+<p class="receta-titulo">Tu lista de repaso para el ejercicio de la semana</p>
+<div class="checklist"><div title="Volver a este paso" data-ir="s-flujo">1 · El flujo es la lista de pasos de una persona. Cada paso tiene que hacer falta.</div><div title="Volver a este paso" data-ir="s-limpia">2 · Una pantalla limpia tiene un botón principal. Un mensaje dice qué pasó y qué hacer.</div><div title="Volver a este paso" data-ir="s-mirar">3 · Se da una tarea y se mira en silencio. Se anota lo que la persona hizo.</div><div title="Volver a este paso" data-ir="s-readme">4 · El README dice qué es, dónde se prueba, cómo se ve y cómo se corre.</div><div title="Volver a este paso" data-ir="s-contar">5 · Problema, demo, una decisión, lo que costó y lo que sigue. Cinco minutos.</div><div title="Volver a este paso" data-ir="s-sigue">6 · TypeScript agrega tipos a JavaScript. Tailwind trae clases para los estilos.</div></div></div>
+</section>
+    </main>
+
+    <footer class="nova-dock">
+        <div class="nova-retrato"></div>
+        <div class="nova-globo"><b>VEREK</b><p class="nova-texto"></p></div>
+        <div class="nav">
+            <button class="btn btn-sec nav-anterior" aria-label="Slide anterior">←</button>
+            <button class="btn btn-sec nav-pista" hidden>Pista</button>
+            <button class="btn nav-siguiente">Siguiente →</button>
+        </div>
+    </footer>
+</div>
+
+<script src="../../assets/vendor/three.min.js"></script>
+<script src="../../assets/js/fondo-espacio.js"></script>
+<script src="../../assets/js/audio.js"></script>
+<script src="../../assets/js/motor.js"></script>
+<script src="../../assets/js/guia.js"></script>
+<script src="mision.js"></script>
+</body>
+</html>

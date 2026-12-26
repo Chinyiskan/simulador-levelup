@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tu droide de apoyo · Simulador</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%23f08a4b' stroke-width='16' stroke-dasharray='18 8'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%23f08a4b'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="../../assets/css/fuentes.css">
+    <link rel="stylesheet" href="../../assets/css/base.css">
+    <link rel="stylesheet" href="../../assets/css/mision.css">
+    <link rel="stylesheet" href="../../assets/css/guia.css">
+    <link rel="stylesheet" href="mision.css">
+</head>
+<body class="mision" data-raiz="../../" data-personaje="verek" data-fase="oficio">
+<div id="fondo-espacio"></div>
+<a class="saltar" href="#escenario">Saltar al contenido</a>
+<div class="aviso-pantalla">La ventana es muy angosta. Agrándala o ponla en pantalla completa para jugar la misión.</div>
+
+<div class="capa app">
+    <header class="hud">
+        <a class="hud-volver" href="../../index.html">← Hangar</a>
+        <div class="hud-titulo">Tu droide de apoyo <small>Módulo 4 · Semana 3</small></div>
+        <div class="hud-progreso"><div class="hud-barra"><span></span></div><span class="hud-paso">1 / 11</span></div>
+        <div class="hud-xp"><b>0</b> XP</div>
+        <button class="hud-sonido" title="Sonido (efectos y música)" aria-label="Silenciar todo el sonido"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button class="hud-musica" title="Música de fondo" aria-label="Encender la música"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 17V5l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.7" fill="currentColor"/><circle cx="17.5" cy="15.5" r="2.7" fill="currentColor"/></svg></button>
+        <input class="hud-vol" type="range" min="0" max="50" value="14" title="Volumen de la música" aria-label="Volumen de la música">
+    </header>
+
+    <main class="escenario" id="escenario" tabindex="-1">
+
+<section class="slide" id="s-portada" data-emote="hola" data-nova="Cadete, hoy recibes un ayudante en la terminal: OpenCode, un agente que lee tu proyecto, cambia archivos y corre comandos. Practicamos con una lista de compras. Aprendes a pedir y a revisar.">
+<div class="portada"><div class="mision-num">MÓDULO 4 · SEMANA 3</div><h1>Tu droide de apoyo</h1><p class="lead">Trabajas con un agente de código: le das reglas, le pides un plan, lees cada cambio y corres los tests.</p>
+<ol class="ruta" aria-label="Pasos de la misión"><li>El agente</li><li>Las reglas</li><li>Pedir bien</li><li>El plan</li><li>El diff</li><li>Los tests</li><li>Una skill</li><li>Mini reto</li></ol>
+<div class="portada-datos"><div class="dato"><b>20–25 min</b><span>tiempo sugerido (el reloj de arriba cuenta)</span></div><div class="dato"><b><span data-total-retos>0</span> retos</b><span>para ganar XP</span></div><div class="dato"><b>3 estrellas</b><span>al final según tu XP</span></div></div>
+<p class="prereq"><b>Antes de empezar:</b> basta con saber abrir la terminal en tu proyecto y correr <code class="inline">pnpm test</code>. Aquí no se instala nada: todo se practica en la página.</p>
+                <div class="portada-botones">
+                    <button class="btn" data-siguiente>Empezar →</button>
+                    <button class="btn btn-sec" data-musica-toggle data-texto-off="Encender música (mejor con audífonos)" data-texto-on="Música encendida · apagar" aria-pressed="false">Encender música (mejor con audífonos)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== TUTORIAL ===================== -->
+        <section class="slide" id="s-tutorial" data-reto data-emote="tip"
+            data-ayuda="Pulsa el botón que brilla. Después haz clic en la ficha producto, luego en el hueco, y pulsa Comprobar."
+            data-nova="Soy Verek, de soporte. Antes de empezar, un minuto de práctica. Lo que brilla en amarillo es lo siguiente que debes tocar, y el globito amarillo te dice qué hacer. Haz los dos retos de la derecha."
+            data-nova-fin="Eso es todo. En cada reto, sigue el brillo amarillo y los pasos numerados. Si fallas dos veces aparece «Ver solución»; el botón Pista de abajo te repite qué hacer.">
+            <div class="marco">
+                <span class="etiqueta">ANTES DE EMPEZAR · CÓMO SE JUEGA</span>
+                <h2>Calentamiento de un minuto</h2>
+                <div class="dos-col">
+                    <ul class="leyenda">
+                        <li><b class="etq brillo">Brillo amarillo</b><span>Es lo siguiente que debes tocar. El globito te dice qué hacer.</span></li>
+                        <li><b class="etq">RETO 1 DE 2</b><span>Los retos se hacen en orden. El que todavía no toca se ve apagado.</span></li>
+                        <li><b class="etq">Pista</b><span>Botón de abajo a la derecha. Te repite qué hacer en la slide.</span></li>
+                        <li><b class="etq">Ver solución</b><span>Aparece después de dos errores en un reto. Da menos XP.</span></li>
+                        <li><b class="etq">← →</b><span>Las flechas del teclado cambian de slide. «Siguiente» se activa al terminar los retos.</span></li>
+                    </ul>
+                    <div>
+                        <div class="reto-caja reto-texto tarea reto-fila" id="reto-tut-1" data-xp="5" style="margin:0 0 14px">
+                            <ol class="pasos"><li>Pulsa el botón que brilla.</li></ol>
+                            <button class="btn" id="tut-btn" data-guia="clic aquí">Probar el botón</button>
+                        </div>
+                        <div class="w-huecos reto-caja" data-xp="5" data-pista="La ficha correcta es `producto`: la fila muestra un solo producto.">
+                            <ol class="pasos">
+                                <li>Haz clic en la ficha <b>producto</b> y luego en el hueco. También puedes arrastrarla.</li>
+                                <li>Pulsa <b>Comprobar</b>.</li>
+                            </ol>
+                            <script type="text/x-jsx">
+                                <Fila producto={[[producto]]} />
+                            </script>
+                            <div class="fichas">
+                                <span class="ficha">producto</span>
+                                <span class="ficha">productos</span>
+                            </div>
+                            <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+<section class="slide" id="s-agente" data-reto data-emote="idea" data-ayuda="Lleva cada frase a su caja y pulsa Comprobar. Después aparece la pregunta." data-nova="Paso 1: un chat de IA en el navegador conoce lo que le pegas. Un agente de código trabaja dentro de la carpeta del proyecto. Clasifica cada frase." data-nova-fin="El agente ve el proyecto y puede cambiarlo. Tú dices qué hacer, revisas y decides si se queda.">
+<div class="marco">
+<span class="etiqueta">PASO 1 · CHAT Y AGENTE</span>
+<h2>Un ayudante dentro del proyecto</h2>
+<div class="col-ancha"><div><div class="w-clasificar reto-caja " id="r-agente1" data-xp="15" data-pista="El chat vive en una página y depende de copiar y pegar. El agente vive en la carpeta.">
+    <ol class="pasos"><li>Lleva cada ficha a su caja: arrastra, o haz clic en la ficha y luego en la caja.</li><li>Pulsa <b>Comprobar</b>.</li></ol><div class="clasif-pool"><span class="item" data-cat="a">Lee tus archivos</span><span class="item" data-cat="c">Tú copias y pegas el código</span><span class="item" data-cat="a">Corre <code class="inline">pnpm test</code></span><span class="item" data-cat="c">Solo ve lo que le pegas</span><span class="item" data-cat="a">Escribe en <code class="inline">src/</code></span></div><div class="cubos"><div class="cubo" data-cat="c"><h4>Chat en el navegador</h4><div class="cubo-zona"></div></div><div class="cubo" data-cat="a"><h4>Agente en la terminal</h4><div class="cubo-zona"></div></div></div><div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-agente"><div class="nota"><h3>Abrir OpenCode</h3><pre class="codigo codigo-chico" data-codigo="cd lista-de-compras
+opencode"></pre><p>OpenCode es el programa. El <b>modelo</b> es la IA que piensa las respuestas, y se puede cambiar.</p></div></div>
+<div class="w-quiz reto-caja  oculto" id="r-agente2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol><p class="w-pregunta">El modelo gratis que usabas dejó de responder por hoy. ¿Qué haces?</p><div class="w-opciones"><button class="w-opcion" data-ok>Escribo <code class="inline">/models</code> y elijo otro que diga <b>Free</b></button><button class="w-opcion" data-pista="El programa está bien. Lo que se agotó es el modelo.">Desinstalo OpenCode</button><button class="w-opcion" data-pista="`/init` crea el archivo de reglas del proyecto.">Escribo <code class="inline">/init</code></button><button class="w-opcion" data-pista="Tu código no tiene que ver con el límite del modelo.">Borro el proyecto y empiezo de nuevo</button></div><p class="w-explica">Los modelos gratis tienen un límite diario. Con <code class="inline">/models</code> se cambia de modelo.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-reglas" data-reto data-emote="tip" data-ayuda="Lleva cada regla a su caja y pulsa Comprobar. Después aparece la pregunta." data-nova="Paso 2: el agente lee `AGENTS.md` al empezar cada conversación. `/init` escribe un borrador y tú lo corriges. Una regla sirve cuando se puede comprobar. Clasifica estas." data-nova-fin="Corta y comprobable: &quot;Usa solo pnpm&quot;. Si le corriges lo mismo dos veces, esa corrección va en `AGENTS.md`.">
+<div class="marco">
+<span class="etiqueta">PASO 2 · LAS REGLAS DE LA CASA</span>
+<h2><code class="inline">AGENTS.md</code></h2>
+<div class="col-ancha"><div><div class="w-clasificar reto-caja " id="r-reglas1" data-xp="15" data-pista="Pregúntate si podrías revisar la regla mirando un cambio. Con &quot;buen código&quot; no hay qué mirar.">
+    <ol class="pasos"><li>Lleva cada ficha a su caja: arrastra, o haz clic en la ficha y luego en la caja.</li><li>Pulsa <b>Comprobar</b>.</li></ol><div class="clasif-pool"><span class="item" data-cat="s">Usa solo pnpm</span><span class="item" data-cat="n">Escribe buen código</span><span class="item" data-cat="s">Nombres en español</span><span class="item" data-cat="n">Sé profesional</span><span class="item" data-cat="s">No instales sin preguntar</span></div><div class="cubos"><div class="cubo" data-cat="s"><h4>Se puede comprobar</h4><div class="cubo-zona"></div></div><div class="cubo" data-cat="n"><h4>No le dice nada</h4><div class="cubo-zona"></div></div></div><div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-reglas"><div class="nota"><h3>Un AGENTS.md corto</h3><pre class="codigo codigo-chico" data-codigo="# Lista de compras
+
+## Comandos
+- `pnpm test --run` corre los tests
+
+## Dónde está cada cosa
+- `src/componentes/`: lo que se ve
+- `src/lista.js`: agregar y borrar"></pre></div></div>
+<div class="w-quiz reto-caja  oculto" id="r-reglas2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol><p class="w-pregunta">Lo que lee el agente viaja a internet. ¿Qué no se le pasa nunca?</p><div class="w-opciones"><button class="w-opcion" data-ok>El archivo <code class="inline">.env</code>, con las llaves del proyecto</button><button class="w-opcion" data-pista="Los necesita para trabajar, y en un proyecto de práctica no hay problema.">Los archivos de <code class="inline">src/componentes/</code></button><button class="w-opcion" data-pista="Está escrito para que lo lea.">El archivo <code class="inline">AGENTS.md</code></button><button class="w-opcion" data-pista="Los tests le dicen qué tiene que cumplir.">Los tests</button></div><p class="w-explica">Llaves, contraseñas y datos personales se quedan fuera. Escríbelo también como regla.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-pedir" data-reto data-emote="idea" data-ayuda="Pulsa Enviar pedido con una sola casilla. Después marca las otras tres y envía otra vez." data-nova="Paso 3: quieres un botón para vaciar la lista. Un pedido corto deja que el agente decida el resto. Envía primero el corto. Después agrega las partes que faltan y compara lo que cambia." data-nova-fin="Qué quieres ver, dónde mirar, qué no debe tocar y cómo se sabe que quedó bien. Con esas cuatro cosas hace lo que imaginaste.">
+<div class="marco">
+<span class="etiqueta">PASO 3 · EL PEDIDO</span>
+<h2>Qué, dónde, qué no y cómo</h2>
+<div class="dos-col"><div><div class="reto-texto reto-caja tarea lab" id="r-pedir1" data-xp="15">
+    <ol class="pasos"><li data-obj="corto">Pulsa <b>Enviar pedido</b> solo con la primera parte.</li><li data-obj="completo">Marca las otras tres y envía otra vez.</li></ol><div class="controles partes"><label><input type="checkbox" checked disabled> <b>Qué:</b> un botón Vaciar lista</label><label><input type="checkbox" id="pe-donde"> <b>Dónde:</b> usa <code class="inline">src/lista.js</code></label><label><input type="checkbox" id="pe-no"> <b>Qué no:</b> los otros botones quedan igual</label><label><input type="checkbox" id="pe-como"> <b>Cómo:</b> con un test que pase</label></div><div class="controles"><button class="btn" id="pe-enviar" data-guia="envía el pedido">Enviar pedido</button></div><div class="consola-log agente" id="pe-log" role="log"></div>
+</div></div>
+<div><div id="n-pedir"><div class="nota"><h3>Las cuatro partes</h3><p><b>Qué:</b> el resultado que se ve en pantalla.</p><p><b>Dónde:</b> el archivo que tiene que mirar.</p><p><b>Qué no:</b> lo que se queda igual.</p><p><b>Cómo:</b> la prueba que dice que quedó bien.</p></div></div>
+<div class="w-quiz reto-caja  oculto" id="r-pedir2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol><p class="w-pregunta">"Agrega un buscador arriba de la lista. Usa <code class="inline">src/lista.js</code>. No cambies los estilos." ¿Qué parte falta?</p><div class="w-opciones"><button class="w-opcion" data-ok>Cómo se sabe que quedó bien</button><button class="w-opcion" data-pista="Está al principio: un buscador arriba de la lista.">Qué se quiere</button><button class="w-opcion" data-pista="Nombra el archivo `src/lista.js`.">Dónde mirar</button><button class="w-opcion" data-pista="Lo dice al final: los estilos.">Qué no debe tocar</button></div><p class="w-explica">Falta la prueba. Por ejemplo: "Al escribir <code class="inline">pan</code> solo se ven los productos con pan".</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-plan" data-reto data-emote="advertencia" data-ayuda="Lleva cada línea del plan a su caja y pulsa Comprobar. Después aparece la pregunta." data-nova="Paso 4: en modo Plan el agente lee y propone, sin tocar archivos. En modo Build escribe. Pediste el botón de vaciar la lista y propuso cinco cosas. Decide cuáles aceptas." data-nova-fin="Un plan se lee en diez segundos. Corregirlo cuesta una frase. Corregir el código ya escrito cuesta mucho más.">
+<div class="marco">
+<span class="etiqueta">PASO 4 · PRIMERO EL PLAN</span>
+<h2>Plan y Build</h2>
+<div class="col-ancha"><div><div class="w-clasificar reto-caja " id="r-plan1" data-xp="15" data-pista="El pedido es un botón que vacía la lista. Instalar o reescribir es más de lo que pediste.">
+    <ol class="pasos"><li>Lleva cada ficha a su caja: arrastra, o haz clic en la ficha y luego en la caja.</li><li>Pulsa <b>Comprobar</b>.</li></ol><div class="clasif-pool"><span class="item" data-cat="s">Función <code class="inline">vaciarLista</code></span><span class="item" data-cat="n">Instalar una librería</span><span class="item" data-cat="s">Pintar el botón</span><span class="item" data-cat="n">Reescribir <code class="inline">App.jsx</code></span><span class="item" data-cat="s">Un test del botón</span></div><div class="cubos"><div class="cubo" data-cat="s"><h4>Hace falta para el botón</h4><div class="cubo-zona"></div></div><div class="cubo" data-cat="n"><h4>Sobra: se corrige</h4><div class="cubo-zona"></div></div></div><div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-plan"><div class="nota"><h3>Los dos modos</h3><p><b>Plan:</b> lee, piensa y responde.</p><p><b>Build:</b> escribe archivos y corre comandos.</p><p>Se cambia con <code class="inline">Shift + Tab</code>.</p></div></div>
+<div class="w-quiz reto-caja  oculto" id="r-plan2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol><p class="w-pregunta">El plan quedó como lo querías. ¿Qué sigue?</p><div class="w-opciones"><button class="w-opcion" data-ok>Paso a Build con <code class="inline">Shift + Tab</code> y le digo que lo haga</button><button class="w-opcion" data-pista="El plan son frases. El agente lo convierte en código en modo Build.">Copio el plan en mi código</button><button class="w-opcion" data-pista="En modo Plan no cambió ningún archivo.">Cierro OpenCode y ya queda aplicado</button><button class="w-opcion" data-pista="`/models` cambia la IA que responde. Aquí se cambia de modo.">Escribo <code class="inline">/models</code></button></div><p class="w-explica">Primero Plan, después Build. El código se escribe cuando el plan ya está bien.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-diff" data-reto data-emote="tip" data-ayuda="Busca la línea con + que cambia algo que nadie pidió y haz clic en ella. Después aparece la pregunta." data-nova="Paso 5: un diff muestra qué cambió. Lo que tiene `-` se va y lo que tiene `+` entra. Pediste una función para vaciar la lista, y el agente tocó algo más. Encuéntralo." data-nova-fin="Tres preguntas al leer un diff: si cambió solo lo del plan, si entiendes cada línea nueva y si borró algo que necesitabas.">
+<div class="marco">
+<span class="etiqueta">PASO 5 · LEER EL CAMBIO</span>
+<h2>Un diff línea por línea</h2>
+<div class="col-ancha"><div><div class="w-bug reto-caja " id="r-diff1" data-xp="15" data-pista="Pediste `vaciarLista`. ¿Qué línea con `+` está en otra función?">
+    <ol class="pasos"><li>Haz clic en la línea que <b>entra</b> (con <code class="inline">+</code>) y que nadie pidió.</li></ol><div class="codigo bug-codigo"><div class="bug-linea"> export function borrarProducto(lista, id) {</div><div class="bug-linea">-    return lista.filter((p) =&gt; p.id !== id);</div><div class="bug-linea" data-bug>+    return lista.filter((p) =&gt; p.nombre !== id);</div><div class="bug-linea"> }</div><div class="bug-linea"></div><div class="bug-linea">+export function vaciarLista() {</div><div class="bug-linea">+    return [];</div><div class="bug-linea">+}</div></div><p class="w-explica">Compara el nombre con un id: la función de borrar quedó dañada, y no era parte del pedido.</p>
+</div></div>
+<div><div id="n-diff"><div class="nota"><h3>Antes de abrir el agente</h3><p>Siempre un commit. Es el punto al que puedes volver.</p><p><code class="inline">git diff</code> muestra lo que cambió desde ahí.</p></div></div>
+<div class="w-quiz reto-caja  oculto" id="r-diff2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol><p class="w-pregunta">Hiciste un commit antes de empezar. ¿Cómo devuelves los archivos a como estaban?</p><div class="w-opciones"><button class="w-opcion" data-ok><code class="inline">git restore .</code></button><button class="w-opcion" data-pista="`push` sube los commits a GitHub. No devuelve archivos."><code class="inline">git push</code></button><button class="w-opcion" data-pista="`add` prepara los cambios para guardarlos. Aquí quieres quitarlos."><code class="inline">git add .</code></button><button class="w-opcion" data-pista="Eso escribe el borrador de `AGENTS.md`."><code class="inline">/init</code></button></div><p class="w-explica"><code class="inline">git restore .</code> devuelve los archivos que ya existían al último commit.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-tests" data-reto data-emote="oops" data-ayuda="Corre los tests, pide la corrección y corre los tests otra vez." data-nova="Paso 6: el agente dice que ya quedó. Suena muy seguro, y se equivoca con el mismo tono. Corre los tests antes de creerle." data-nova-fin="`--run` corre los tests una vez y termina. Si el agente dice &quot;listo&quot; y un test está en rojo, manda el test.">
+<div class="marco">
+<span class="etiqueta">PASO 6 · COMPROBAR</span>
+<h2>Mandan los tests</h2>
+<div class="dos-col"><div><div class="reto-texto reto-caja tarea lab" id="r-tests1" data-xp="15">
+    <ol class="pasos"><li data-obj="corre">Pulsa <b>Correr los tests</b>.</li><li data-obj="pide">Pulsa <b>Pasarle el error</b>.</li><li data-obj="verde">Corre los tests otra vez.</li></ol><div class="controles"><button class="btn" id="te-run" data-guia="comprueba">Correr los tests</button><button class="btn btn-sec" id="te-pedir">Pasarle el error</button></div><div class="consola-log agente" id="te-log" role="log"></div>
+</div></div>
+<div><div id="n-tests"><div class="nota"><h3>El comando</h3><pre class="codigo codigo-chico" data-codigo="pnpm test --run"></pre><p>Sin <code class="inline">--run</code>, Vitest se queda esperando cambios y el agente se queda esperando con él.</p></div></div>
+<div class="w-quiz reto-caja  oculto" id="r-tests2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol><p class="w-pregunta">El agente propone cambiar el test para que pase. ¿Qué respondes?</p><div class="w-opciones"><button class="w-opcion" data-ok>Que deje el test igual y arregle el código</button><button class="w-opcion" data-pista="Quedaría en verde con el error adentro.">Que sí, así queda en verde</button><button class="w-opcion" data-pista="Sin el test nadie se entera de que el botón falla.">Que borre el test</button><button class="w-opcion" data-pista="El modelo da igual. Lo que hay que cuidar es el test.">Que cambie de modelo</button></div><p class="w-explica">El test dice qué debe pasar. Si el código no lo cumple, se arregla el código.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-skill" data-reto data-emote="recuerda" data-ayuda="Completa el nombre, la descripción y el comando. Pulsa Comprobar. Después aparece la pregunta." data-nova="Paso 7: una skill es una receta que el agente sigue cuando la tarea coincide. Vive en su carpeta, dentro de `.opencode/skills/`, en un archivo que siempre se llama `SKILL.md`." data-nova-fin="`name` es igual al nombre de la carpeta. `description` le dice al agente cuándo usarla. Los pasos van en orden.">
+<div class="marco">
+<span class="etiqueta">PASO 7 · LA RECETA</span>
+<h2>Una skill: <code class="inline">SKILL.md</code></h2>
+<div class="col-ancha"><div><div class="w-huecos reto-caja " id="r-skill1" data-xp="15" data-pista="Arriba van `name` y `description`. El último paso comprueba con los tests.">
+    <ol class="pasos"><li>Completa la skill que crea componentes. Su carpeta se llama <code class="inline">componente-nuevo</code>.</li><li>Pon cada ficha en su hueco y pulsa <b>Comprobar</b>.</li></ol>
+    <script type="text/x-jsx">
+---
+[[name]]: [[componente-nuevo]]
+[[description]]: Pasos para crear un componente de React
+---
+
+1. Crea el archivo en src/componentes/.
+2. Escribe un test que busque su texto principal.
+3. Corre [[pnpm test --run]].
+    </script>
+    <div class="fichas"><span class="ficha">description</span><span class="ficha">pnpm test --run</span><span class="ficha">name</span><span class="ficha">title</span><span class="ficha">componente-nuevo</span><span class="ficha">pnpm dev</span></div>
+    <div class="w-acciones"><button class="btn w-comprobar">Comprobar</button></div>
+</div></div>
+<div><div id="n-skill"><div class="nota"><h3>Dónde vive</h3><pre class="codigo codigo-chico" data-codigo=".opencode/
+  skills/
+    componente-nuevo/
+      SKILL.md"></pre></div></div>
+<div class="w-quiz reto-caja  oculto" id="r-skill2" data-xp="15">
+    <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol><p class="w-pregunta">"Usamos solo pnpm" vale para todo lo que haga el agente. ¿Dónde lo escribes?</p><div class="w-opciones"><button class="w-opcion" data-ok>En <code class="inline">AGENTS.md</code>, porque se lee siempre</button><button class="w-opcion" data-pista="Una skill se lee solo cuando la tarea coincide. Esta regla vale siempre.">En una skill, para que la recuerde</button><button class="w-opcion" data-pista="Ahí van los paquetes y los comandos del proyecto.">En <code class="inline">package.json</code></button><button class="w-opcion" data-pista="Funciona, y te toca repetirlo cada vez.">En cada pedido</button></div><p class="w-explica"><code class="inline">AGENTS.md</code> se lee en cada conversación. Una skill se lee cuando hace falta.</p>
+</div></div></div>
+</div>
+</section>
+
+<section class="slide" id="s-mini" data-reto data-emote="idea" data-ayuda="En cada recuadro hay una línea con el error. Haz clic en ella (con teclado: Tab y Enter)." data-nova="Mini reto: tres descuidos al trabajar con un agente. Uno en las reglas, uno en el orden de trabajo y uno en el pedido. Marca la línea en cada uno." data-nova-fin="Reglas que se pueden comprobar, un diff leído antes de aceptar y un pedido sin frases sueltas.">
+<div class="marco"><span class="etiqueta">MINI RETO · ERRORES TÍPICOS</span><h2>Encuentra la línea con el error</h2>
+<ol class="pasos" style="margin:0 0 8px"><li>Haz clic en la línea con el error de cada recuadro (con teclado: Tab y Enter).</li></ol>
+<div class="bug-grid tres-bugs"><div class="w-bug reto-caja" data-xp="10" data-pista="¿Cuál no podrías revisar mirando un cambio?"><p class="w-pregunta">1 · Una de estas reglas no sirve</p><div class="codigo bug-codigo"><div class="bug-linea">## Reglas</div><div class="bug-linea">- Nombres en español</div><div class="bug-linea">- No leer el archivo .env</div><div class="bug-linea" data-bug>- Escribe código bonito</div><div class="bug-linea">- Usar solo pnpm</div></div><p class="w-explica">"Bonito" no se puede comprobar. Se cambia por algo concreto.</p></div>
+<div class="w-bug reto-caja" data-xp="10" data-pista="¿En qué paso se mira lo que cambió?"><p class="w-pregunta">2 · El botón quedó mal y nadie se dio cuenta</p><div class="codigo bug-codigo"><div class="bug-linea">1. git commit</div><div class="bug-linea">2. Pedir el plan</div><div class="bug-linea">3. Pasar a Build</div><div class="bug-linea" data-bug>4. Aceptar sin leer el diff</div><div class="bug-linea">5. pnpm test --run</div></div><p class="w-explica">El diff se lee antes de aceptar.</p></div>
+<div class="w-bug reto-caja" data-xp="10" data-pista="¿Qué frase deja que decida lo que quiera?"><p class="w-pregunta">3 · El agente cambió los colores de toda la app</p><div class="codigo bug-codigo"><div class="bug-linea">Agrega un botón Vaciar lista.</div><div class="bug-linea">Va debajo de los productos.</div><div class="bug-linea" data-bug>Mejora también el diseño.</div><div class="bug-linea">Agrega un test que lo pruebe.</div></div><p class="w-explica">Esa frase no dice qué, ni dónde, ni hasta dónde.</p></div>
+</div></div>
+</section>
+<section class="slide" id="s-final" data-final data-emote="celebra" data-nova="Misión completa. En el ejercicio OR-301 usas esto en Órbita: escribes las reglas del proyecto y una skill, y le pides al agente los paneles solares. Unos tests en rojo dicen cuándo quedó bien.">
+<div class="marco final"><span class="etiqueta">MISIÓN COMPLETA</span><h2>Tu droide de apoyo</h2><div class="final-estrellas"></div><div class="final-xp"></div>
+<p class="mini-ayuda" style="margin:2px 0 0">Tiempo: <b data-tiempo-final>0:00</b></p>
+<a class="btn" href="../../index.html" style="text-decoration:none;display:inline-block;margin-top:10px">← Volver al hangar</a>
+<p class="receta-titulo">Tu lista de repaso para el ejercicio de la semana</p>
+<div class="checklist"><div title="Volver a este paso" data-ir="s-agente">1 · El agente trabaja dentro del proyecto. <code class="inline">/models</code> cambia la IA que responde.</div><div title="Volver a este paso" data-ir="s-reglas">2 · <code class="inline">AGENTS.md</code> guarda reglas cortas que se pueden comprobar.</div><div title="Volver a este paso" data-ir="s-pedir">3 · Un buen pedido dice qué, dónde, qué no y cómo se comprueba.</div><div title="Volver a este paso" data-ir="s-plan">4 · Se empieza en Plan. Se pasa a Build con <code class="inline">Shift + Tab</code> cuando el plan está bien.</div><div title="Volver a este paso" data-ir="s-diff">5 · En un diff, <code class="inline">-</code> se va y <code class="inline">+</code> entra. Antes de empezar, un commit.</div><div title="Volver a este paso" data-ir="s-tests">6 · Después de cada cambio, <code class="inline">pnpm test --run</code>. Si hay rojo, falta trabajo.</div><div title="Volver a este paso" data-ir="s-skill">7 · Una skill es una receta en <code class="inline">SKILL.md</code>. Se usa cuando la tarea coincide.</div></div></div>
+</section>
+    </main>
+
+    <footer class="nova-dock">
+        <div class="nova-retrato"></div>
+        <div class="nova-globo"><b>VEREK</b><p class="nova-texto"></p></div>
+        <div class="nav">
+            <button class="btn btn-sec nav-anterior" aria-label="Slide anterior">←</button>
+            <button class="btn btn-sec nav-pista" hidden>Pista</button>
+            <button class="btn nav-siguiente">Siguiente →</button>
+        </div>
+    </footer>
+</div>
+
+<script src="../../assets/vendor/three.min.js"></script>
+<script src="../../assets/js/fondo-espacio.js"></script>
+<script src="../../assets/js/audio.js"></script>
+<script src="../../assets/js/motor.js"></script>
+<script src="../../assets/js/guia.js"></script>
+<script src="mision.js"></script>
+</body>
+</html>
