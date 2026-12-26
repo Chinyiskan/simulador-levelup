@@ -571,6 +571,8 @@ var Motor = (function () {
                 var n = sumarError(w, aciertos > 0);
                 if (w.dataset.pista) retro(w, w.dataset.pista);
                 if (n >= 2) botonSolucion(w, function () {
+                    // Se sueltan los aciertos ya marcados para que su ficha cuente como disponible y ningún hueco quede vacío
+                    limpiarEstados();
                     w.querySelectorAll(".hueco").forEach(function (h) {
                         var correcta = null;
                         w.querySelectorAll(".ficha").forEach(function (f) {
