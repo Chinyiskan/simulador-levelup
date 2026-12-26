@@ -17,10 +17,10 @@ const ABRE = {
   "m3-s03-auth-en-react": "2027-01-03T17:00:00-05:00",
   "m3-s04-cada-quien-sus-datos": "2027-01-10T17:00:00-05:00",
   "m3-s05-donde-vive-la-sesion": "2027-01-17T17:00:00-05:00",
-  "m4-s01-tu-superpoder": "2027-01-24T17:00:00-05:00",
-  "m4-s02-codigo-que-se-defiende": "2027-01-31T17:00:00-05:00",
-  "m4-s03-tu-droide-de-apoyo": "2027-02-07T17:00:00-05:00",
-  "m4-s04-el-producto": "2027-02-14T17:00:00-05:00",
+  "m4-s01-tu-superpoder": "2027-02-07T17:00:00-05:00",
+  "m4-s02-codigo-que-se-defiende": "2027-02-14T17:00:00-05:00",
+  "m4-s03-tu-droide-de-apoyo": "2027-02-21T17:00:00-05:00",
+  "m4-s04-el-producto": "2027-02-28T17:00:00-05:00",
 };
 
 // La clave del profe vive solo en la variable de entorno PROFE_PASSWORD de Vercel.
