@@ -183,7 +183,7 @@ Motor.al("s-rls", function (slide, api) {
         visto[(rls ? "1" : "0") + (pol ? "1" : "0")] = true;
     });
     pistasPorFicha(h, {
-        "insert": "`insert` cubre las escrituras. Para permitir leer, la política es `for select`.",
+        "insert": "`insert` cubre las filas nuevas. Para permitir leer, la política es `for select`.",
         "false": "`using (false)` no deja pasar ninguna fila. Para que se vean todas, la condición es `true`.",
         "admin": "`admin` no es un rol de Supabase. La llave publishable sin sesión usa el rol `anon`."
     });

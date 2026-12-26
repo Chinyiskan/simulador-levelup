@@ -179,7 +179,7 @@ useEffect(() => {
     <ol class="pasos"><li>Lee la pregunta.</li><li>Elige la respuesta.</li></ol>
     <p class="w-pregunta">¿Para qué está el <code class="inline">return</code> con <code class="inline">unsubscribe()</code>?</p>
     <div class="w-opciones"><button class="w-opcion" data-ok>Para dejar de escuchar cuando el componente desaparece</button><button class="w-opcion" data-pista="La sesión se cierra con `signOut`. Esto solo apaga el aviso.">Para cerrar la sesión de Lucía</button><button class="w-opcion" data-pista="Nada de este código toca la cuenta.">Para borrar la cuenta</button><button class="w-opcion" data-pista="La limpieza corre al final, cuando el componente se va.">Para que el aviso llegue más rápido</button></div>
-    <p class="w-explica">Es la limpieza de <code class="inline">useEffect</code> que vieron con los intervalos. Sin ella quedan avisos repetidos.</p>
+    <p class="w-explica">Es la limpieza de <code class="inline">useEffect</code> que viste con los intervalos. Sin ella quedan avisos repetidos.</p>
 </div></div></div>
 </div>
 </section>
@@ -240,7 +240,7 @@ function SalaDeLectura() {
 <section class="slide" id="s-dos" data-reto data-emote="idea" data-ayuda="Lleva cada tarea a su caja y pulsa Comprobar. Después aparece la pregunta." data-nova="Paso 7: la ruta privada corre en el navegador, y cada persona controla el suyo. Las políticas RLS corren en la base de datos. Clasifica quién se encarga de cada cosa." data-nova-fin="Se usan las dos: la ruta para que la página se sienta bien hecha y RLS para que los datos ajenos no salgan de la base.">
 <div class="marco">
 <span class="etiqueta">PASO 7 · DOS PROTECCIONES</span>
-<h2>La ruta esconde. RLS protege</h2>
+<h2>La ruta cuida la pantalla y RLS cuida los datos</h2>
 <div class="col-ancha"><div><div class="w-clasificar reto-caja " id="r-dos1" data-xp="15" data-pista="React corre en el navegador y decide qué se ve. RLS corre en la base de datos y decide qué filas salen.">
     <ol class="pasos"><li>Lleva cada tarea a su caja.</li><li>Pulsa <b>Comprobar</b>.</li></ol>
     <div class="clasif-pool"><span class="item" data-cat="r">Decide qué página se ve</span><span class="item" data-cat="p">Decide qué filas se entregan</span><span class="item" data-cat="r">Corre en el navegador</span><span class="item" data-cat="p">Corre en la base de datos</span></div>

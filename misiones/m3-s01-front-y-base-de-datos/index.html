@@ -346,7 +346,7 @@
                         <div class="nota" id="rl-nota">
                             <h3>Una política</h3>
                             <p>Es una regla escrita en SQL, por tabla. <code class="inline">for select</code> cubre las lecturas, y <code class="inline">to anon</code> aplica a quien usa la llave publishable sin haber iniciado sesión.</p>
-                            <p>Esta lección solo usa políticas de lectura. Escribir datos llega en la Misión 46.</p>
+                            <p>Esta lección solo usa políticas de lectura. Agregar datos llega en la Misión 44.</p>
                         </div>
                     </div>
                 </div>
@@ -401,7 +401,7 @@
                             <div class="w-opciones">
                                 <button class="w-opcion" data-ok><code class="inline">data</code> llega <code class="inline">null</code>, <code class="inline">libros</code> queda <code class="inline">null</code> y <code class="inline">libros.length</code> lanza un <code class="inline">TypeError</code></button>
                                 <button class="w-opcion" data-pista="supabase no lanza excepciones: devuelve el problema en error. Sin el if, nadie lo lee.">Supabase lanza una excepción y la pantalla muestra el error</button>
-                                <button class="w-opcion" data-pista="Cuando falla, data vale null, no un arreglo vacío.">La pantalla muestra "el álbum está vacío" sin ningún error</button>
+                                <button class="w-opcion" data-pista="Cuando falla, data vale null, no un arreglo vacío.">La pantalla muestra "la lista está vacía" sin ningún error</button>
                                 <button class="w-opcion" data-pista="La consulta falla sola: el que no se entera es tu código, que no revisa error.">Todo funciona normal</button>
                             </div>
                             <p class="w-explica">Con un error, <code class="inline">data</code> vale <code class="inline">null</code>. Sin el <code class="inline">if (error)</code> ese <code class="inline">null</code> llega al estado y <code class="inline">libros.length</code> falla.</p>
